@@ -1,0 +1,846 @@
+/* ========================================
+   EDUAI - CALIFICACIONES DOCENTE
+======================================== */
+
+.edu-calificaciones {
+  font-family: 'Sora', sans-serif;
+}
+
+/* BANNER COMPACTO */
+
+#root .eduai-cosmic .edu-calificaciones .cal-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  height: 160px;
+  min-height: 160px;
+  padding: 25px 40px;
+
+  display: flex;
+  align-items: center;
+
+  border-radius: 24px;
+  border: 1px solid #a0eaff;
+
+  background:
+    radial-gradient(
+      ellipse at 65% 0%,
+      #51cbe599,
+      transparent 60%
+    ),
+    linear-gradient(
+      115deg,
+      #142344,
+      #254c83 48%,
+      #6843b1
+    ) !important;
+
+  box-shadow:
+    0 0 20px #79dfff99,
+    0 10px 30px #243c8055;
+}
+
+.cal-content {
+  position: relative;
+  z-index: 3;
+}
+
+/* TITULO */
+
+#root .eduai-cosmic .edu-calificaciones h1.cal-title {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(32px, 4vw, 50px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -1.5px !important;
+
+  background: linear-gradient(
+    100deg,
+    #ffffff,
+    #a7f3ff,
+    #5ad9f5
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  margin: 0;
+
+  text-shadow: 0 0 20px #a9eaff33;
+}
+
+/* LINEA LUMINOSA */
+
+.cal-line {
+  width: 180px;
+  height: 4px;
+  margin-top: 12px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    90deg,
+    #67e8f9,
+    #c2b0ff,
+    transparent
+  );
+
+  box-shadow: 0 0 12px #83eaff;
+}
+
+/* PNG */
+
+.cal-illustration {
+  position: absolute;
+  right: 30px;
+  bottom: 0;
+
+  width: 40%;
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cal-illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 15px #8ceaff66);
+
+  animation: calFloat 5s ease-in-out infinite;
+}
+
+@keyframes calFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* ESTRELLAS */
+
+.cal-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cal-stars span {
+  position: absolute;
+  color: #d5f8ff;
+
+  text-shadow:
+    0 0 8px #ffffff,
+    0 0 18px #64ddff;
+
+  animation: calTwinkle 3s ease-in-out infinite;
+}
+
+.cal-stars span:nth-child(1) {
+  top: 15%;
+  left: 43%;
+  font-size: 20px;
+}
+
+.cal-stars span:nth-child(2) {
+  top: 12%;
+  right: 8%;
+  font-size: 23px;
+  animation-delay: .5s;
+}
+
+.cal-stars span:nth-child(3) {
+  bottom: 15%;
+  right: 42%;
+  font-size: 18px;
+  animation-delay: 1s;
+}
+
+.cal-stars span:nth-child(4) {
+  bottom: 12%;
+  right: 5%;
+  font-size: 22px;
+}
+
+.cal-stars span:nth-child(5) {
+  top: 40%;
+  right: 32%;
+  font-size: 12px;
+  animation-delay: 1.5s;
+}
+
+.cal-stars span:nth-child(6) {
+  bottom: 15%;
+  left: 33%;
+  font-size: 14px;
+  animation-delay: .8s;
+}
+
+@keyframes calTwinkle {
+  0%, 100% {
+    opacity: .45;
+    transform: scale(.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* ========================================
+   SOLICITUDES DE NOTA
+======================================== */
+
+#root .eduai-cosmic .edu-calificaciones
+> header + :is(div, section) {
+  background: linear-gradient(
+    125deg,
+    #ffffff,
+    #e9e7ff,
+    #d5eaff
+  ) !important;
+
+  border: 1px solid #c9edff !important;
+  border-radius: 22px !important;
+
+  box-shadow: 0 6px 20px #243c8033;
+
+  transition:
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+#root .eduai-cosmic .edu-calificaciones
+> header + :is(div, section):hover {
+  border-color: #a4efff !important;
+
+  box-shadow:
+    0 0 15px #9deaff88,
+    0 8px 25px #243c8033;
+}
+
+/* TITULOS INTERNOS */
+
+#root .eduai-cosmic .edu-calificaciones
+:is(h1, h2, h3, h4, h5):not(.cal-title) {
+  font-family: 'Sora', sans-serif !important;
+  font-weight: 700 !important;
+  color: #24365c !important;
+}
+
+#root .eduai-cosmic .edu-calificaciones
+h1:not(.cal-title) {
+  font-size: 24px !important;
+}
+
+#root .eduai-cosmic .edu-calificaciones h2,
+#root .eduai-cosmic .edu-calificaciones h3 {
+  font-size: 19px !important;
+}
+
+#root .eduai-cosmic .edu-calificaciones h5 {
+  font-size: 14px !important;
+}
+
+/* ========================================
+   NOTAS DE MIS ESTUDIANTES
+======================================== */
+
+#root .eduai-cosmic .edu-calificaciones
+> div:has(input[type="text"]):has(> div > select) {
+  position: relative;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #e9e7ff,
+    #d5eaff
+  ) !important;
+
+  border: 1px solid #d4edff !important;
+  border-radius: 22px !important;
+
+  padding: 25px !important;
+
+  box-shadow: 0 6px 20px #243c8033;
+}
+
+/* BUSCADOR Y SELECTORES */
+
+#root .eduai-cosmic .edu-calificaciones
+:is(input, select, textarea) {
+  background: #ffffff !important;
+
+  border: 1px solid #d3dff3 !important;
+  border-radius: 11px !important;
+
+  color: #24365c !important;
+
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease,
+    background .3s ease;
+}
+
+#root .eduai-cosmic .edu-calificaciones
+:is(input, select, textarea):hover {
+  border-color: #9bb4ee !important;
+
+  box-shadow: 0 0 12px #8ceaff66;
+}
+
+#root .eduai-cosmic .edu-calificaciones
+:is(input, select, textarea):focus {
+  outline: none !important;
+
+  border-color: #64cfe9 !important;
+
+  box-shadow:
+    0 0 0 3px #9eeaff44,
+    0 0 15px #a6caff55 !important;
+}
+
+/* ========================================
+   BOTONES PRINCIPALES
+======================================== */
+
+#root .eduai-cosmic .edu-calificaciones
+button:has(> svg.lucide-plus),
+
+#root .eduai-cosmic .edu-calificaciones
+button:has(> svg.lucide-download),
+
+#root .eduai-cosmic .edu-calificaciones
+button:has(> svg.lucide-save) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: linear-gradient(
+    120deg,
+    #3767db,
+    #655bdc,
+    #9259df
+  ) !important;
+
+  background-size: 200% 200% !important;
+
+  border: 1px solid #b8dfff !important;
+  border-radius: 12px !important;
+
+  color: #ffffff !important;
+
+  box-shadow: 0 4px 12px #5145bc44;
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    background-position .5s ease;
+}
+
+/* BRILLO EN MOVIMIENTO */
+
+.edu-calificaciones
+button:has(> svg:is(.lucide-plus, .lucide-download, .lucide-save))::after {
+  content: "";
+
+  position: absolute;
+  top: -50%;
+  left: -80%;
+
+  width: 45%;
+  height: 200%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff55,
+    transparent
+  );
+
+  transform: skewX(-25deg);
+
+  pointer-events: none;
+
+  transition: left .6s ease;
+}
+
+#root .eduai-cosmic .edu-calificaciones
+button:has(> svg:is(.lucide-plus, .lucide-download, .lucide-save)):not(:disabled):hover {
+  background-position: 100% 100% !important;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 0 12px #8deaff,
+    0 0 25px #9c80ff88;
+}
+
+.edu-calificaciones
+button:has(> svg:is(.lucide-plus, .lucide-download, .lucide-save)):not(:disabled):hover::after {
+  left: 150%;
+}
+
+.edu-calificaciones button:disabled {
+  opacity: .5 !important;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ========================================
+   TABLA DE CALIFICACIONES
+======================================== */
+
+#root .eduai-cosmic .edu-calificaciones
+div:has(> table) {
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #e9eaff,
+    #d5e5ff
+  ) !important;
+
+  border: 1px solid #c8eaff !important;
+  border-radius: 22px !important;
+
+  box-shadow: 0 8px 25px #243c8033;
+}
+
+/* ENCABEZADO OSCURO */
+
+#root .eduai-cosmic .edu-calificaciones
+table thead {
+  background: linear-gradient(
+    110deg,
+    #192b50,
+    #31588f,
+    #6345a4
+  ) !important;
+
+  color: #ffffff !important;
+}
+
+#root .eduai-cosmic .edu-calificaciones
+table thead :is(th, span) {
+  color: #ffffff !important;
+
+  font-family: 'Sora', sans-serif !important;
+  font-weight: 600 !important;
+}
+
+#root .edu-calificaciones table thead th {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+/* FILAS */
+
+#root .eduai-cosmic .edu-calificaciones
+table tbody tr {
+  transition:
+    background .35s ease,
+    box-shadow .35s ease;
+}
+
+#root .eduai-cosmic .edu-calificaciones
+table tbody tr.cursor-pointer:hover {
+  background: linear-gradient(
+    110deg,
+    #e8fcff,
+    #cce9ff,
+    #d9d1ff
+  ) !important;
+
+  box-shadow: inset 4px 0 0 #6f83e9;
+}
+
+/* FILA SELECCIONADA */
+
+#root .eduai-cosmic .edu-calificaciones
+table tbody tr.bg-blue-50 {
+  background: linear-gradient(
+    110deg,
+    #e0f7ff,
+    #c8ddff,
+    #d8cfff
+  ) !important;
+
+  box-shadow: inset 4px 0 0 #7466e5;
+}
+
+/* TEXTO OSCURO DURANTE EL HOVER */
+
+#root .eduai-cosmic .edu-calificaciones
+table tbody tr.cursor-pointer:hover :is(td, p) {
+  color: #202938 !important;
+}
+
+/* AVATAR DE CADA ESTUDIANTE */
+
+#root .eduai-cosmic .edu-calificaciones
+table tbody td > div.rounded-full {
+  background: linear-gradient(
+    135deg,
+    #487ce4,
+    #8755d9
+  ) !important;
+
+  color: #ffffff !important;
+
+  box-shadow: 0 0 10px #8e91ff66;
+
+  transition: transform .35s ease;
+}
+
+.edu-calificaciones
+table tbody tr:hover td > div.rounded-full {
+  transform: scale(1.1);
+}
+
+/* NOTAS EDITABLES */
+
+#root .eduai-cosmic .edu-calificaciones
+table input[type="number"] {
+  min-height: 34px;
+
+  font-family: 'Sora', sans-serif !important;
+  font-weight: 600;
+
+  background: #ffffff !important;
+  border: 1px solid #cbd9f4 !important;
+  border-radius: 9px !important;
+}
+
+/* ========================================
+   DETALLE DEL ESTUDIANTE
+======================================== */
+
+#root .eduai-cosmic .edu-calificaciones
+div.sticky.top-6 {
+  position: sticky;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #e9e7ff,
+    #d5eaff
+  ) !important;
+
+  border: 1px solid #c8edff !important;
+  border-radius: 22px !important;
+
+  box-shadow: 0 8px 25px #243c8033;
+
+  transition:
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+#root .eduai-cosmic .edu-calificaciones
+div.sticky.top-6:hover {
+  border-color: #a0efff !important;
+
+  box-shadow:
+    0 0 18px #9deaff77,
+    0 8px 25px #243c8033;
+}
+
+/* AVATAR PRINCIPAL */
+
+#root .eduai-cosmic .edu-calificaciones
+div.sticky.top-6 div.rounded-full.mx-auto {
+  background: linear-gradient(
+    135deg,
+    #3d76e4,
+    #6c61df,
+    #a076f4
+  ) !important;
+
+  border: 2px solid #c7f4ff;
+
+  color: #ffffff !important;
+
+  box-shadow:
+    0 0 15px #8dcbff88,
+    0 0 25px #a08aff55;
+
+  transition:
+    transform .4s ease,
+    box-shadow .4s ease;
+}
+
+#root .edu-calificaciones
+div.sticky.top-6 div.rounded-full.mx-auto:hover {
+  transform: scale(1.08);
+
+  box-shadow:
+    0 0 15px #7eeaff,
+    0 0 30px #9b80ff;
+}
+
+/* ========================================
+   PROMEDIO DEL ESTUDIANTE
+======================================== */
+
+#root .eduai-cosmic .edu-calificaciones
+div.sticky.top-6 div.inline-block.bg-eduai-light {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #e3e7ff,
+    #c9e9ff
+  ) !important;
+
+  border: 1px solid #b5d8ff !important;
+  border-radius: 18px !important;
+
+  padding: 18px 30px !important;
+
+  box-shadow: 0 5px 15px #5876c233;
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+#root .edu-calificaciones
+div.sticky.top-6 div.inline-block.bg-eduai-light::before {
+  content: "";
+
+  position: absolute;
+  width: 150px;
+  height: 150px;
+
+  right: -65px;
+  bottom: -100px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #a18af366,
+    #61cfff66
+  );
+
+  z-index: -1;
+  pointer-events: none;
+
+  transition: transform .4s ease;
+}
+
+#root .edu-calificaciones
+div.sticky.top-6 div.inline-block.bg-eduai-light:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 0 18px #8ceaff99;
+}
+
+#root .edu-calificaciones
+div.sticky.top-6 div.inline-block.bg-eduai-light:hover::before {
+  transform: scale(1.5);
+}
+
+/* ========================================
+   COMENTARIOS MOTIVACIONALES
+======================================== */
+
+#root .eduai-cosmic .edu-calificaciones
+div.sticky.top-6 div.border-yellow-100 {
+  background: linear-gradient(
+    135deg,
+    #f9f7ff,
+    #e8dfff,
+    #dceaff
+  ) !important;
+
+  border: 1px solid #c6c8f8 !important;
+  border-radius: 18px !important;
+
+  padding: 18px !important;
+
+  box-shadow: 0 4px 15px #6653bb22;
+
+  transition:
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+#root .eduai-cosmic .edu-calificaciones
+div.sticky.top-6 div.border-yellow-100:hover {
+  border-color: #b0b7ff !important;
+
+  box-shadow: 0 0 18px #ad9aff66;
+}
+
+#root .eduai-cosmic .edu-calificaciones
+div.sticky.top-6 h5 svg.lucide-message-circle {
+  color: #7654d9 !important;
+  fill: #bca9f5 !important;
+}
+
+/* ========================================
+   VENTANA AGREGAR ACTIVIDAD
+======================================== */
+
+#root .eduai-cosmic .edu-calificaciones
+form[role="dialog"] {
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #eceaff,
+    #d8eaff
+  ) !important;
+
+  border: 1px solid #c1edff !important;
+  border-radius: 24px !important;
+
+  box-shadow:
+    0 0 25px #8ceaff66,
+    0 20px 60px #15234466;
+
+  animation: calModal .3s ease-out;
+}
+
+@keyframes calModal {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ========================================
+   MODO OSCURO
+======================================== */
+
+.dark #root .eduai-cosmic .edu-calificaciones
+> header + :is(div, section),
+
+.dark #root .eduai-cosmic .edu-calificaciones
+> div:has(input[type="text"]):has(> div > select),
+
+.dark #root .eduai-cosmic .edu-calificaciones
+div:has(> table),
+
+.dark #root .eduai-cosmic .edu-calificaciones
+div.sticky.top-6,
+
+.dark #root .eduai-cosmic .edu-calificaciones
+form[role="dialog"] {
+  background: linear-gradient(
+    135deg,
+    #192b4c,
+    #303f70,
+    #48346e
+  ) !important;
+
+  border-color: #6c83bd !important;
+  color: #ffffff !important;
+}
+
+.dark #root .eduai-cosmic .edu-calificaciones
+:is(h1, h2, h3, h4, h5):not(.cal-title) {
+  color: #ffffff !important;
+}
+
+.dark #root .eduai-cosmic .edu-calificaciones
+:is(.text-gray-500, .text-gray-600, .text-gray-700, .text-gray-800) {
+  color: #dce6ff !important;
+}
+
+.dark #root .eduai-cosmic .edu-calificaciones
+:is(input, select, textarea) {
+  background: #172944 !important;
+  color: #ffffff !important;
+  border-color: #52668e !important;
+}
+
+.dark #root .eduai-cosmic .edu-calificaciones
+table tbody tr.cursor-pointer:hover,
+
+.dark #root .eduai-cosmic .edu-calificaciones
+table tbody tr.bg-blue-50 {
+  background: linear-gradient(
+    120deg,
+    #294b75,
+    #514c91
+  ) !important;
+}
+
+.dark #root .eduai-cosmic .edu-calificaciones
+table tbody tr.cursor-pointer:hover :is(td, p) {
+  color: #ffffff !important;
+}
+
+.dark #root .eduai-cosmic .edu-calificaciones
+div.sticky.top-6 div.inline-block.bg-eduai-light,
+
+.dark #root .eduai-cosmic .edu-calificaciones
+div.sticky.top-6 div.border-yellow-100 {
+  background: linear-gradient(
+    135deg,
+    #233759,
+    #44386e
+  ) !important;
+
+  border-color: #7286bd !important;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+  #root .eduai-cosmic .edu-calificaciones .cal-banner {
+    height: 145px;
+    min-height: 145px;
+    padding: 20px;
+  }
+
+  #root .eduai-cosmic .edu-calificaciones h1.cal-title {
+    font-size: clamp(22px, 5vw, 30px) !important;
+  }
+
+  .cal-illustration {
+    width: 35%;
+    right: 0;
+  }
+
+  .cal-line {
+    width: 110px;
+  }
+
+  #root .edu-calificaciones div.sticky.top-6 {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-calificaciones *,
+  .edu-calificaciones *::before,
+  .edu-calificaciones *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,109 @@
+
+/* =========================================
+   EDUAI - MIS CALIFICACIONES
+========================================= */
+
+/* BANNER */
+
+#root .eduai-cosmic .mcal-banner {
+  height: 220px;
+}
+
+/* TIPOGRAFÍA DEL TÍTULO */
+
+#root .eduai-cosmic .mcal-banner h1.mh-title,
+#root .eduai-cosmic .mcal-banner h1.mh-title * {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(32px, 3.2vw, 52px) !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  letter-spacing: -2px !important;
+  line-height: 1.2 !important;
+}
+
+/* DEGRADADO DE CALIFICACIONES */
+
+#root .eduai-cosmic .mcal-banner .mh-title-accent {
+  background: linear-gradient(
+    110deg,
+    #c5ffff,
+    #80eaff,
+    #50c8ee
+  ) !important;
+
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+
+  text-shadow: none !important;
+}
+
+/* ESPACIO DEL TEXTO */
+
+.mcal-banner .mh-banner-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ILUSTRACIÓN */
+
+.mcal-banner .mh-illustration {
+  width: 34%;
+  height: 180px;
+}
+
+.mcal-banner .mh-banner-image {
+  width: 100%;
+  height: 205px;
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 18px #8feaff60);
+}
+
+/* TRAZO LUMINOSO */
+
+.mcal-banner .mh-title-line {
+  width: 240px;
+}
+
+/* HOVER DE LA ILUSTRACIÓN */
+
+.mcal-banner:hover .mh-banner-image {
+  filter: drop-shadow(0 0 28px #8feaff90);
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 768px) {
+
+  #root .eduai-cosmic .mcal-banner {
+    height: auto;
+    min-height: 190px;
+  }
+
+  #root .eduai-cosmic .mcal-banner h1.mh-title,
+  #root .eduai-cosmic .mcal-banner h1.mh-title * {
+    font-size: 30px !important;
+    letter-spacing: -1px !important;
+  }
+
+  .mcal-banner .mh-banner-image {
+    height: 160px;
+  }
+
+  .mcal-banner .mh-illustration {
+    height: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .mcal-banner .mh-illustration {
+    width: 90%;
+    margin-top: 15px;
+  }
+
+  .mcal-banner .mh-title-line {
+    width: 180px;
+  }
+}

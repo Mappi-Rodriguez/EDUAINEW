@@ -1,0 +1,955 @@
+/* =========================================
+   EDUAI — RINCÓN MUSICAL
+   ========================================= */
+
+.edu-musical {
+  --ps-cyan: #76efff;
+  --ps-blue: #426cdb;
+  --ps-violet: #9254e8;
+  --ps-dark: #152447;
+
+  width: 100%;
+  padding: 12px 0 30px;
+  font-family: 'Sora', sans-serif;
+}
+
+/* =========================================
+   BANNER PRINCIPAL
+   ========================================= */
+
+.edu-musical .ps-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  height: 245px;
+  padding: 32px 38px;
+
+  overflow: visible !important;
+  isolation: isolate;
+
+  border-radius: 24px;
+  border: 1px solid #a8efff;
+
+  background:
+    radial-gradient(
+      ellipse at 65% 0%,
+      rgba(91, 226, 255, .58),
+      transparent 65%
+    ),
+    linear-gradient(
+      115deg,
+      #13213f 0%,
+      #244773 42%,
+      #4b419e 72%,
+      #7944bc 100%
+    ) !important;
+
+  box-shadow:
+    0 0 22px #83eaff88,
+    0 0 45px #75bfff44,
+    inset 0 0 28px #a5dfff22;
+
+  margin-bottom: 32px;
+}
+
+/* Resplandor interior */
+
+.ps-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at 85% 100%,
+    #b28bff44,
+    transparent 55%
+  );
+
+  z-index: -1;
+}
+
+/* =========================================
+   TEXTOS DEL BANNER
+   ========================================= */
+
+.ps-banner-content {
+  position: relative;
+  z-index: 5;
+  width: 65%;
+}
+
+#root .eduai-cosmic .edu-musical .ps-banner h1.ps-title,
+#root .eduai-cosmic .edu-musical .ps-banner h1.ps-title span {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(30px, 3.6vw, 52px) !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  letter-spacing: -1.8px !important;
+  line-height: 1.2 !important;
+}
+
+.edu-musical .ps-title {
+  color: #f3fbff !important;
+  margin: 0 !important;
+
+  text-shadow:
+    0 0 15px #a7eaff66,
+    0 0 30px #6cbaff44;
+}
+
+.edu-musical .ps-title span {
+  color: #83edff !important;
+
+  background: linear-gradient(
+    110deg,
+    #d2ffff,
+    #79efff,
+    #64c7ff
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Línea luminosa */
+
+.ps-line {
+  width: 230px;
+  max-width: 80%;
+  height: 4px;
+
+  margin: 20px 0;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    #ceffff,
+    #63eaff,
+    #ac8bff,
+    transparent
+  );
+
+  box-shadow: 0 0 15px #83edff99;
+}
+
+#root .eduai-cosmic .edu-musical .ps-banner h2.ps-phrase {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(16px, 1.7vw, 23px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.4px !important;
+
+  color: #f5f7ff !important;
+  margin: 0 0 10px !important;
+}
+
+.edu-musical .ps-description {
+  color: #dbeaff !important;
+  font-size: 15px !important;
+  line-height: 1.6;
+}
+
+/* =========================================
+   ILUSTRACIÓN PNG
+   ========================================= */
+
+.ps-illustration {
+  position: absolute;
+
+  right: 3%;
+  top: 50%;
+
+  width: 38%;
+  height: 115%;
+
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ps-banner-image {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(0 0 12px #62eaff66)
+    drop-shadow(0 0 24px #7964ff55);
+
+  animation: ps-image-float 5s ease-in-out infinite;
+}
+
+.ps-image-glow {
+  position: absolute;
+
+  width: 80%;
+  height: 75%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse,
+    #70f2ff55,
+    #9c68ff22,
+    transparent 70%
+  );
+
+  filter: blur(20px);
+}
+
+@keyframes ps-image-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* =========================================
+   NOTAS MUSICALES FLOTANTES
+   ========================================= */
+
+.ps-notes {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+  overflow: visible;
+  z-index: 4;
+}
+
+.ps-notes span {
+  position: absolute;
+
+  color: #b8faff;
+
+  font-family: Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+
+  text-shadow:
+    0 0 8px #83ffff,
+    0 0 18px #55dfff,
+    0 0 30px #9472ff;
+
+  animation: ps-note-float 4s ease-in-out infinite;
+}
+
+.ps-notes span:nth-child(1) {
+  top: -17px;
+  right: 28%;
+  font-size: 34px;
+}
+
+.ps-notes span:nth-child(2) {
+  top: 12%;
+  right: 2%;
+  animation-delay: -.8s;
+}
+
+.ps-notes span:nth-child(3) {
+  bottom: -16px;
+  right: 16%;
+  color: #dfbaff;
+  animation-delay: -1.5s;
+}
+
+.ps-notes span:nth-child(4) {
+  top: 15%;
+  left: 58%;
+  font-size: 21px;
+  animation-delay: -2s;
+}
+
+.ps-notes span:nth-child(5) {
+  bottom: 10%;
+  right: 40%;
+  font-size: 22px;
+  animation-delay: -2.5s;
+}
+
+.ps-notes span:nth-child(6) {
+  top: -8px;
+  right: 8%;
+  color: #d5baff;
+  animation-delay: -1s;
+}
+
+.ps-notes span:nth-child(7) {
+  top: 12%;
+  left: 48%;
+  font-size: 19px;
+  animation-delay: -3s;
+}
+
+.ps-notes span:nth-child(8) {
+  bottom: 18%;
+  right: 1%;
+  font-size: 20px;
+}
+
+.ps-notes span:nth-child(9) {
+  bottom: -8px;
+  left: 55%;
+  font-size: 19px;
+  animation-delay: -2s;
+}
+
+.ps-notes span:nth-child(10) {
+  top: 43%;
+  right: -10px;
+  font-size: 24px;
+  animation-delay: -3s;
+}
+
+.ps-notes span:nth-child(11) {
+  top: -12px;
+  left: 42%;
+  font-size: 20px;
+  color: #d2b5ff;
+  animation-delay: -1.8s;
+}
+
+.ps-notes span:nth-child(12) {
+  bottom: 5%;
+  right: 31%;
+  font-size: 17px;
+  animation-delay: -2.7s;
+}
+
+@keyframes ps-note-float {
+  0%, 100% {
+    transform: translateY(5px) rotate(-10deg);
+    opacity: .65;
+  }
+
+  50% {
+    transform: translateY(-17px) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   BLOQUES PRINCIPALES
+   PLAYLIST Y FAVORITOS
+   ========================================= */
+
+#root .eduai-cosmic .edu-musical section {
+  position: relative;
+
+  border: 1px solid #d0eaff !important;
+  border-radius: 22px !important;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff 0%,
+    #ebe8ff 30%,
+    #d5eaff 60%,
+    #e4d3ff 100%
+  ) !important;
+
+  background-size: 250% 250% !important;
+  background-position: 0% 50% !important;
+
+  box-shadow:
+    0 5px 18px #24236b22,
+    inset 0 0 12px #ffffff88;
+
+  transition:
+    background-position .65s ease,
+    box-shadow .4s ease,
+    border-color .4s ease,
+    transform .4s ease;
+}
+
+/* HOVER DEGRADADO ANIMADO */
+
+#root .eduai-cosmic .edu-musical section:hover {
+  background-position: 100% 70% !important;
+
+  border-color: #c1ffff !important;
+
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 0 20px #9ff7ffbb,
+    0 0 35px #ab83ff66,
+    0 12px 25px #30256c33;
+}
+
+/* =========================================
+   TÍTULOS DE LOS BLOQUES
+   ========================================= */
+
+#root .eduai-cosmic .edu-musical section h2 {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 21px !important;
+  font-weight: 750 !important;
+  letter-spacing: -.4px !important;
+
+  color: #263d75 !important;
+
+  transition: color .3s ease;
+}
+
+#root .eduai-cosmic .edu-musical section:hover h2 {
+  color: #5940b9 !important;
+}
+
+/* Iconos principales */
+
+.edu-musical section > div:first-child > span {
+  background: linear-gradient(
+    135deg,
+    #4d83ed,
+    #7954dc,
+    #a35ce8
+  ) !important;
+
+  color: white !important;
+
+  box-shadow: 0 4px 14px #775ad344;
+
+  transition:
+    transform .4s ease,
+    box-shadow .4s ease,
+    background .4s ease;
+}
+
+.edu-musical section:hover > div:first-child > span {
+  transform: rotate(-9deg) scale(1.1);
+
+  background: linear-gradient(
+    135deg,
+    #36d5ed,
+    #5079ef,
+    #a050ed
+  ) !important;
+
+  box-shadow:
+    0 0 15px #5edaff99,
+    0 0 22px #9472ff77;
+}
+
+/* =========================================
+   TARJETAS DE CANCIONES Y FAVORITOS
+   ========================================= */
+
+#root .eduai-cosmic .edu-musical article {
+  position: relative;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #e8efff,
+    #e8ddff,
+    #ccefff
+  ) !important;
+
+  background-size: 220% 220% !important;
+
+  border: 1px solid #cbdcf8 !important;
+  border-radius: 17px !important;
+
+  transition:
+    background-position .5s ease,
+    transform .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease;
+}
+
+#root .eduai-cosmic .edu-musical article:hover {
+  background-position: 100% 100% !important;
+
+  transform: translateY(-4px);
+
+  border-color: #86eaff !important;
+
+  box-shadow:
+    0 0 17px #76eaff77,
+    0 8px 18px #7756d333;
+
+  z-index: 5;
+}
+
+.edu-musical article h4 {
+  color: #253b70 !important;
+}
+
+/* =========================================
+   ESTACIONES MUSICALES
+   ========================================= */
+
+#root .eduai-cosmic .edu-musical > .grid > button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-height: 170px;
+
+  border: 1px solid #b6edff !important;
+  border-radius: 23px !important;
+
+  background: linear-gradient(
+    125deg,
+    #183c87,
+    #407ed5,
+    #694cce,
+    #3dc7dd
+  ) !important;
+
+  background-size: 250% 250% !important;
+
+  box-shadow: 0 5px 20px #243d8b44;
+
+  transition:
+    transform .4s ease,
+    background-position .6s ease,
+    box-shadow .4s ease;
+}
+
+#root .eduai-cosmic .edu-musical > .grid > button:nth-child(2) {
+  background: linear-gradient(
+    125deg,
+    #302565,
+    #6946c5,
+    #a25de3,
+    #447de4
+  ) !important;
+
+  background-size: 250% 250% !important;
+}
+
+#root .eduai-cosmic .edu-musical > .grid > button:hover {
+  background-position: 100% 100% !important;
+
+  transform: translateY(-7px) scale(1.015);
+
+  box-shadow:
+    0 0 25px #a0edffaa,
+    0 0 40px #ad75ff88,
+    0 10px 25px #25236b44;
+}
+
+/* Reflejo que atraviesa la tarjeta */
+
+.edu-musical > .grid > button::after {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    #ffffff44 50%,
+    transparent 75%
+  );
+
+  transform: translateX(-130%);
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+.edu-musical > .grid > button:hover::after {
+  transform: translateX(130%);
+  transition: transform .85s ease;
+}
+
+/* Decoración musical */
+
+.edu-musical > .grid > button::before {
+  content: '♫';
+
+  position: absolute;
+  right: 22px;
+  bottom: -25px;
+
+  font-size: 130px;
+  line-height: 1;
+
+  color: #ffffff15;
+
+  transform: rotate(-15deg);
+
+  pointer-events: none;
+  z-index: -1;
+
+  transition: transform .5s ease;
+}
+
+.edu-musical > .grid > button:hover::before {
+  transform: rotate(5deg) scale(1.15);
+}
+
+#root .eduai-cosmic .edu-musical > .grid > button h2 {
+  color: white !important;
+
+  font-family: 'Sora', sans-serif !important;
+  font-size: 22px !important;
+  font-weight: 750 !important;
+}
+
+.edu-musical > .grid > button svg {
+  transition:
+    transform .35s ease,
+    filter .35s ease;
+}
+
+.edu-musical > .grid > button:hover svg {
+  transform: scale(1.15);
+
+  filter: drop-shadow(0 0 7px #b8ffff);
+}
+
+/* Estación activa */
+
+.edu-musical > .grid > button[aria-pressed='true'] {
+  outline: 2px solid #a6ffff;
+
+  box-shadow:
+    0 0 20px #83f5ff,
+    0 0 35px #9b72ff88 !important;
+}
+
+/* =========================================
+   BOTONES Y HOVERS
+   ========================================= */
+
+.edu-musical button {
+  transition:
+    transform .25s ease,
+    background-position .4s ease,
+    box-shadow .3s ease,
+    color .3s ease;
+}
+
+.edu-musical button:not(:disabled):hover {
+  filter: brightness(1.06);
+}
+
+.edu-musical button:not(:disabled):active {
+  transform: scale(.97);
+}
+
+/* Botones principales */
+
+#root .eduai-cosmic .edu-musical button[type='submit'] {
+  color: white !important;
+
+  background: linear-gradient(
+    110deg,
+    #416cdb,
+    #8650df,
+    #30b9d9
+  ) !important;
+
+  background-size: 220% 220% !important;
+
+  border: 1px solid #a8c6ff !important;
+
+  box-shadow: 0 4px 12px #6356cf33;
+}
+
+#root .eduai-cosmic .edu-musical button[type='submit']:not(:disabled):hover {
+  background-position: 100% 50% !important;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 0 18px #74ddff99,
+    0 5px 15px #7953dd66;
+}
+
+/* Botones de reproducción */
+
+.edu-musical article button.rounded-full {
+  background: linear-gradient(
+    135deg,
+    #4b8aed,
+    #8a52dc
+  ) !important;
+
+  color: white !important;
+}
+
+.edu-musical article button.rounded-full:hover {
+  transform: scale(1.13);
+
+  box-shadow: 0 0 16px #67dfffaa;
+}
+
+/* =========================================
+   FORMULARIOS
+   ========================================= */
+
+#root .eduai-cosmic .edu-musical form {
+  background: linear-gradient(
+    120deg,
+    #f8faff,
+    #e6e8ff,
+    #d9edff
+  ) !important;
+
+  border: 1px solid #d4e4ff !important;
+
+  border-radius: 17px !important;
+
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.edu-musical form:focus-within {
+  border-color: #8bdfff !important;
+
+  box-shadow: 0 0 18px #86dcff66;
+}
+
+#root .eduai-cosmic .edu-musical input,
+#root .eduai-cosmic .edu-musical select {
+  background: #ffffffd9 !important;
+
+  border: 1px solid #c4d7f8 !important;
+
+  color: #263d75 !important;
+
+  outline: none;
+
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+#root .eduai-cosmic .edu-musical input:focus,
+#root .eduai-cosmic .edu-musical select:focus {
+  border-color: #63bde9 !important;
+
+  box-shadow:
+    0 0 0 3px #79dfff33,
+    0 0 12px #a6c9ff55;
+}
+
+.edu-musical button:focus-visible {
+  outline: 2px solid #63c9ff;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   CATEGORÍAS DE FAVORITOS
+   ========================================= */
+
+#root .eduai-cosmic .edu-musical section h3 {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.edu-musical section h3.bg-indigo-50 {
+  background: linear-gradient(
+    120deg,
+    #d6e6ff,
+    #d9d3ff
+  ) !important;
+}
+
+.edu-musical section h3.bg-fuchsia-50 {
+  background: linear-gradient(
+    120deg,
+    #f2dcff,
+    #dfd6ff
+  ) !important;
+}
+
+.edu-musical section h3.bg-teal-50 {
+  background: linear-gradient(
+    120deg,
+    #c9f4f6,
+    #d5e7ff
+  ) !important;
+}
+
+.edu-musical section h3:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 0 14px #96dfff88;
+}
+
+/* =========================================
+   AVISOS Y ERRORES
+   ========================================= */
+
+.edu-musical [role='alert'] {
+  position: relative;
+  color: #ad3349 !important;
+}
+
+.edu-musical [role='alert'] button {
+  color: #ad3349 !important;
+}
+
+/* =========================================
+   MODO OSCURO
+   ========================================= */
+
+#root .dark .edu-musical section,
+#root.dark .edu-musical section,
+.dark #root .edu-musical section {
+  background: linear-gradient(
+    125deg,
+    #172744,
+    #303363,
+    #45336c,
+    #24516b
+  ) !important;
+
+  background-size: 250% 250% !important;
+  border-color: #667eb3 !important;
+}
+
+.dark .edu-musical section h2,
+.dark .edu-musical section p,
+.dark .edu-musical section label {
+  color: #e0eaff !important;
+}
+
+#root .dark .edu-musical section h2,
+.dark #root .edu-musical section h2 {
+  color: #e0eaff !important;
+}
+
+#root .dark .edu-musical article,
+.dark #root .edu-musical article {
+  background: linear-gradient(
+    135deg,
+    #243553,
+    #42396e,
+    #26566e
+  ) !important;
+
+  background-size: 220% 220% !important;
+}
+
+.dark .edu-musical article h4 {
+  color: #edf5ff !important;
+}
+
+#root .dark .edu-musical form,
+.dark #root .edu-musical form {
+  background: linear-gradient(
+    120deg,
+    #243553,
+    #383560
+  ) !important;
+}
+
+#root .dark .edu-musical input,
+#root .dark .edu-musical select,
+.dark #root .edu-musical input,
+.dark #root .edu-musical select {
+  background: #182841 !important;
+  color: #edf5ff !important;
+  border-color: #6278a3 !important;
+}
+
+.dark .edu-musical [role='alert'],
+.dark .edu-musical [role='alert'] p,
+.dark .edu-musical [role='alert'] button {
+  color: #ffb9c4 !important;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  .edu-musical .ps-banner {
+    height: 215px;
+    padding: 24px;
+  }
+
+  .ps-banner-content {
+    width: 65%;
+  }
+
+  .ps-illustration {
+    width: 36%;
+    right: 1%;
+  }
+
+  .ps-line {
+    width: 160px;
+    margin: 14px 0;
+  }
+
+  .edu-musical .ps-description {
+    font-size: 12px !important;
+  }
+
+  .ps-notes span {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .edu-musical .ps-banner {
+    height: 340px;
+    align-items: flex-start;
+    padding: 24px 20px;
+  }
+
+  .ps-banner-content {
+    width: 100%;
+  }
+
+  .ps-illustration {
+    top: auto;
+    bottom: 0;
+    right: 10%;
+
+    width: 80%;
+    height: 52%;
+
+    transform: none;
+  }
+
+  .ps-notes span:nth-child(4),
+  .ps-notes span:nth-child(7),
+  .ps-notes span:nth-child(11) {
+    display: none;
+  }
+}
+
+/* Accesibilidad: reducir movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .edu-musical *,
+  .edu-musical *::before,
+  .edu-musical *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

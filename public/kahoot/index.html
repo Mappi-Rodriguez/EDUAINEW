@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edunix</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Montserrat (700, 800, 900), Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            kahoot: ['Montserrat', 'Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            kahoot: {
+              purple: '#1d4ed8',
+              dark: '#1e3a8a',
+              deep: '#0f172a',
+              red: '#E21B3C',
+              blue: '#1368CE',
+              amber: '#D89E00',
+              green: '#26890C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F2F2F2;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    .font-kahoot {
+      font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Fondos oficiales Kahoot! */
+    .kahoot-royal-bg {
+      background-color: #1d4ed8;
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(59, 130, 246, 0.58) 0%, transparent 48%),
+        radial-gradient(circle at 82% 82%, rgba(30, 58, 138, 0.88) 0%, transparent 56%);
+    }
+
+    .kahoot-arena-dark {
+      background-color: #0b1d3a;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(29, 78, 216, 0.6) 0px, transparent 52%),
+        radial-gradient(at 85% 85%, rgba(14, 165, 233, 0.28) 0px, transparent 52%),
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* Botones 3D táctiles de 4 respuestas */
+    .k-btn-red {
+      background-color: #E21B3C;
+      border-bottom: 6px solid #9E1028;
+    }
+    .k-btn-red:hover:not(:disabled) { background-color: #EC2445; transform: translateY(-1px); }
+    .k-btn-red:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
+
+    .k-btn-blue {
+      background-color: #1368CE;
+      border-bottom: 6px solid #0C468C;
+    }
+    .k-btn-blue:hover:not(:disabled) { background-color: #1974E0; transform: translateY(-1px); }
+    .k-btn-blue:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
+
+    .k-btn-amber {
+      background-color: #D89E00;
+      border-bottom: 6px solid #966D00;
+    }
+    .k-btn-amber:hover:not(:disabled) { background-color: #E5A800; transform: translateY(-1px); }
+    .k-btn-amber:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
+
+    .k-btn-green {
+      background-color: #26890C;
+      border-bottom: 6px solid #195C07;
+    }
+    .k-btn-green:hover:not(:disabled) { background-color: #2D9E0F; transform: translateY(-1px); }
+    .k-btn-green:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
+
+    /* Botón principal estilo Kahoot */
+    .k-btn-primary {
+      border-bottom: 4px solid rgba(0, 0, 0, 0.28);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .k-btn-primary:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .k-btn-primary:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+
+    /* Auras de avatar */
+    .aura-standard { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }
+    .aura-gold { box-shadow: 0 0 0 3px #FACC15, 0 0 18px rgba(250, 204, 21, 0.75); }
+    .aura-cyan { box-shadow: 0 0 0 3px #22D3EE, 0 0 18px rgba(34, 211, 238, 0.75); }
+    .aura-indigo { box-shadow: 0 0 0 3px #818CF8, 0 0 18px rgba(129, 140, 248, 0.75); }
+    .aura-prism {
+      box-shadow: 0 0 0 3px #F472B6, 0 0 22px rgba(232, 121, 249, 0.85);
+      animation: prismGlow 3s linear infinite;
+    }
+    @keyframes prismGlow {
+      0%   { box-shadow: 0 0 0 3px #818CF8, 0 0 20px rgba(129, 140, 248, 0.85); }
+      33%  { box-shadow: 0 0 0 3px #22D3EE, 0 0 20px rgba(34, 211, 238, 0.85); }
+      66%  { box-shadow: 0 0 0 3px #F472B6, 0 0 20px rgba(244, 114, 182, 0.85); }
+      100% { box-shadow: 0 0 0 3px #818CF8, 0 0 20px rgba(129, 140, 248, 0.85); }
+    }
+
+    /* Animaciones */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+    .animate-float-1 { animation: floatSlow 8s ease-in-out infinite; }
+    .animate-float-2 { animation: floatSlow 10s ease-in-out 2s infinite; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in { animation: popIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes spinShape {
+      0%   { transform: rotate(0deg) scale(0.86); }
+      50%  { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(0.86); }
+    }
+    .animate-spin-shape { animation: spinShape 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+
+    @keyframes podiumRise {
+      0% { opacity: 0; transform: translateY(55px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-podium-rise { animation: podiumRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .animate-urgent { animation: pulseUrgent 0.55s ease-in-out infinite; }
+
+    @keyframes reactionFloat {
+      0%   { opacity: 0; transform: translateY(18px) scale(0.6); }
+      15%  { opacity: 1; transform: translateY(0) scale(1.15); }
+      80%  { opacity: 1; transform: translateY(-150px) scale(1); }
+      100% { opacity: 0; transform: translateY(-210px) scale(0.85); }
+    }
+    .animate-reaction { animation: reactionFloat 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes confettiFall {
+      0%   { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0.2; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      width: 10px;
+      height: 16px;
+      z-index: 200;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#1d4ed8] selection:text-white">
+  <div id="app" class="flex-1 flex flex-col"></div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[250] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /* ==========================================================================
+       1. SEGURIDAD HTML Y NOTIFICACIONES TOAST
+       ========================================================================== */
+    let edunixLanguage = 'es';
+    function edunixText(es, en) { return edunixLanguage === 'en' ? en : es; }
+    const edunixLabels = {
+      'Todos': 'All', 'Cultura General': 'General knowledge', 'Ciencias': 'Science',
+      'Matemáticas': 'Mathematics', 'Historia': 'History',
+      'Zorro': 'Fox', 'Búho': 'Owl', 'Pingüino': 'Penguin', 'Tigre': 'Tiger',
+      'Clásico': 'Classic', 'Oro Real': 'Royal gold', 'Neón Cian': 'Cyan neon',
+      'Índigo': 'Indigo', 'Prisma Élite': 'Elite prism',
+      'Sin imagen / diagrama': 'No image / diagram',
+      'Planeta Tierra y Geografía': 'Earth and geography',
+      'Ciencia y Estructura Atómica': 'Science and atomic structure',
+      'Funciones y Geometría': 'Functions and geometry',
+      'Cultura General y Desafío': 'General knowledge and challenge'
+    };
+    function edunixLabel(value) { return edunixLanguage === 'en' ? (edunixLabels[value] || value) : value; }
+    window.addEventListener('message', event => {
+      if (event.origin !== window.location.origin || event.source !== window.parent || event.data?.type !== 'eduai-edunix-language') return;
+      const inputs = ['online-pin', 'online-nickname'].map(id => [id, document.getElementById(id)?.value]);
+      edunixLanguage = event.data.language === 'en' ? 'en' : 'es';
+      document.documentElement.lang = edunixLanguage;
+      render();
+      inputs.forEach(([id, value]) => {
+        const input = document.getElementById(id);
+        if (input && value !== undefined) input.value = value;
+      });
+    });
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, tone = 'dark') {
+      const box = document.getElementById('toast-container');
+      if (!box) return;
+      const styles = {
+        dark: 'bg-slate-900 text-white border-slate-700',
+        success: 'bg-[#26890C] text-white border-emerald-400',
+        warning: 'bg-[#D89E00] text-slate-950 border-amber-300',
+        error: 'bg-[#E21B3C] text-white border-rose-400'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold flex items-center gap-2.5 animate-pop-in ${styles[tone] || styles.dark}`;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-current opacity-85 shrink-0"></span><span>${escapeHTML(msg)}</span>`;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        el.style.transition = 'all 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 3000);
+    }
+
+    /* ==========================================================================
+       2. MOTOR DE AUDIO SINTETIZADO (MÚSICA DE LOBBY MULTI-PISTA + EFECTOS SFX)
+       ========================================================================== */
+    const KahootAudio = {
+      ctx: null,
+      track: 'classic', // 'classic' | 'disco' | 'space' | 'mute'
+      loopTimer: null,
+      step: 0,
+
+      ensure() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+
+      tone(freq, type = 'sine', dur = 0.14, vol = 0.08, delay = 0) {
+        if (this.track === 'mute') return;
+        try {
+          this.ensure();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        } catch (e) {}
+      },
+
+      setTrack(t) {
+        this.track = t;
+        if (t === 'mute') {
+          this.stopLobby();
+        } else if (STATE.arena.active && STATE.arena.stage === 'lobby') {
+          this.startLobby();
+        }
+      },
+
+      startLobby() {
+        this.stopLobby();
+        if (this.track === 'mute') return;
+        const patterns = {
+          classic: {
+            ms: 310,
+            bass: [146.83, 146.83, 220.0, 174.61, 196.0, 196.0, 261.63, 220.0],
+            lead: [587.33, 0, 659.25, 783.99, 659.25, 0, 523.25, 587.33],
+            wave: 'triangle'
+          },
+          disco: {
+            ms: 265,
+            bass: [130.81, 261.63, 155.56, 311.13, 174.61, 349.23, 196.0, 392.0],
+            lead: [523.25, 622.25, 783.99, 622.25, 698.46, 783.99, 932.33, 783.99],
+            wave: 'sine'
+          },
+          space: {
+            ms: 350,
+            bass: [110.0, 164.81, 130.81, 196.0, 146.83, 220.0, 164.81, 246.94],
+            lead: [440.0, 523.25, 659.25, 880.0, 783.99, 659.25, 587.33, 523.25],
+            wave: 'sine'
+          }
+        };
+        const cfg = patterns[this.track] || patterns.classic;
+        this.step = 0;
+        this.loopTimer = setInterval(() => {
+          if (this.track === 'mute' || !STATE.arena.active || STATE.arena.stage !== 'lobby') {
+            this.stopLobby();
+            return;
+          }
+          const idx = this.step % cfg.bass.length;
+          this.tone(cfg.bass[idx], cfg.wave, 0.18, 0.042, 0);
+          if (cfg.lead[idx] > 0) this.tone(cfg.lead[idx], 'sine', 0.14, 0.032, 0.04);
+          this.step += 1;
+        }, cfg.ms);
+      },
+
+      stopLobby() {
+        if (this.loopTimer) {
+          clearInterval(this.loopTimer);
+          this.loopTimer = null;
+        }
+      },
+
+      click() { this.tone(540, 'triangle', 0.07, 0.07); },
+      countdown(n) { this.tone(n === 1 ? 880 : n === 2 ? 659.25 : 523.25, 'triangle', 0.18, 0.11); },
+      reading() {
+        this.tone(440, 'sine', 0.12, 0.08, 0);
+        this.tone(659.25, 'sine', 0.16, 0.08, 0.08);
+      },
+      urgent() { this.tone(920, 'sine', 0.06, 0.07); },
+      correct() {
+        this.tone(523.25, 'triangle', 0.13, 0.1, 0);
+        this.tone(659.25, 'triangle', 0.13, 0.1, 0.08);
+        this.tone(783.99, 'triangle', 0.22, 0.11, 0.16);
+      },
+      wrong() {
+        this.tone(240, 'sawtooth', 0.16, 0.07, 0);
+        this.tone(190, 'sawtooth', 0.25, 0.07, 0.13);
+      },
+      fanfare() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, 'triangle', 0.24, 0.1, i * 0.12));
+      }
+    };
+
+    /* ==========================================================================
+       3. AVATARES PERSONALIZABLES Y DIAGRAMAS VISUALES SVG
+       ========================================================================== */
+    const AVATARS = [
+      { id: 'fox', name: 'Zorro', grad: 'from-orange-500 to-amber-600', svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><polygon points="14,26 19,8 30,22" fill="#EA580C"/><polygon points="50,26 45,8 34,22" fill="#EA580C"/><ellipse cx="32" cy="36" rx="19" ry="16" fill="#F97316"/><path d="M13 36 Q21 35 32 45 Q43 35 51 36 Q48 51 32 52 Q16 51 13 36 Z" fill="#FFF7ED"/><circle cx="24" cy="33" r="2.7" fill="#0F172A"/><circle cx="40" cy="33" r="2.7" fill="#0F172A"/><ellipse cx="32" cy="42" rx="3.2" ry="2.3" fill="#0F172A"/></svg>` },
+      { id: 'owl', name: 'Búho', grad: 'from-indigo-500 to-blue-600', svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="35" r="19" fill="#818CF8"/><circle cx="24" cy="33" r="7.5" fill="white"/><circle cx="40" cy="33" r="7.5" fill="white"/><circle cx="24" cy="33" r="3.4" fill="#0F172A"/><circle cx="40" cy="33" r="3.4" fill="#0F172A"/><polygon points="29,39 35,39 32,45" fill="#F59E0B"/></svg>` },
+      { id: 'llama', name: 'Llama', grad: 'from-emerald-500 to-teal-600', svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect x="20" y="7" width="6" height="17" rx="3" fill="#FEF3C7"/><rect x="38" y="7" width="6" height="17" rx="3" fill="#FEF3C7"/><rect x="18" y="20" width="28" height="32" rx="14" fill="#FFFBEB"/><circle cx="25" cy="32" r="2.6" fill="#0F172A"/><circle cx="39" cy="32" r="2.6" fill="#0F172A"/><ellipse cx="32" cy="41" rx="7" ry="5.5" fill="#FDE68A"/><circle cx="32" cy="39" r="2" fill="#78350F"/></svg>` },
+      { id: 'jaguar', name: 'Jaguar', grad: 'from-amber-400 to-orange-500', svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="17" cy="20" r="6" fill="#D97706"/><circle cx="47" cy="20" r="6" fill="#D97706"/><circle cx="32" cy="36" r="18" fill="#FBBF24"/><ellipse cx="32" cy="42" rx="7.5" ry="5.5" fill="#FEF3C7"/><circle cx="24.5" cy="33" r="2.6" fill="#0F172A"/><circle cx="39.5" cy="33" r="2.6" fill="#0F172A"/><polygon points="29.5,39 34.5,39 32,42.5" fill="#0F172A"/></svg>` },
+      { id: 'panda', name: 'Panda', grad: 'from-slate-600 to-slate-800', svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="17" cy="19" r="6.5" fill="#0F172A"/><circle cx="47" cy="19" r="6.5" fill="#0F172A"/><circle cx="32" cy="36" r="18.5" fill="white"/><ellipse cx="24" cy="33" rx="5.2" ry="4.2" fill="#0F172A"/><ellipse cx="40" cy="33" rx="5.2" ry="4.2" fill="#0F172A"/><circle cx="24.5" cy="32.5" r="1.8" fill="white"/><circle cx="39.5" cy="32.5" r="1.8" fill="white"/><ellipse cx="32" cy="41" rx="3" ry="2" fill="#0F172A"/></svg>` },
+      { id: 'penguin', name: 'Pingüino', grad: 'from-sky-500 to-blue-600', svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><ellipse cx="32" cy="35" rx="18" ry="19" fill="#1E293B"/><path d="M19 36 C19 25 27 24 32 30 C37 24 45 25 45 36 C45 46 39 51 32 51 C25 51 19 46 19 36 Z" fill="white"/><circle cx="25" cy="33" r="2.5" fill="#0F172A"/><circle cx="39" cy="33" r="2.5" fill="#0F172A"/><polygon points="28,39 36,39 32,44.5" fill="#F97316"/></svg>` },
+      { id: 'koala', name: 'Koala', grad: 'from-teal-500 to-cyan-600', svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="14" cy="26" r="8.5" fill="#94A3B8"/><circle cx="50" cy="26" r="8.5" fill="#94A3B8"/><circle cx="32" cy="36" r="17" fill="#CBD5E1"/><circle cx="24.5" cy="33" r="2.4" fill="#0F172A"/><circle cx="39.5" cy="33" r="2.4" fill="#0F172A"/><ellipse cx="32" cy="39.5" rx="4.2" ry="5.5" fill="#1E293B"/></svg>` },
+      { id: 'tiger', name: 'Tigre', grad: 'from-rose-500 to-orange-600', svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="17" cy="20" r="6" fill="#EA580C"/><circle cx="47" cy="20" r="6" fill="#EA580C"/><circle cx="32" cy="36" r="18" fill="#F97316"/><ellipse cx="32" cy="42.5" rx="7.5" ry="5" fill="#FFF7ED"/><circle cx="24.5" cy="33" r="2.5" fill="#0F172A"/><circle cx="39.5" cy="33" r="2.5" fill="#0F172A"/><polygon points="29.5,39.5 34.5,39.5 32,42.5" fill="#EC4899"/></svg>` }
+    ];
+
+    const AURAS = [
+      { id: 'standard', label: 'Clásico' },
+      { id: 'gold', label: 'Oro Real' },
+      { id: 'cyan', label: 'Neón Cian' },
+      { id: 'indigo', label: 'Índigo' },
+      { id: 'prism', label: 'Prisma Élite' }
+    ];
+
+    function renderAvatar(avatarId, auraId = 'standard', sizeCls = 'w-12 h-12') {
+      const av = AVATARS.find(a => a.id === avatarId) || AVATARS[0];
+      return `
+        <div class="${sizeCls} rounded-2xl bg-gradient-to-br ${av.grad} aura-${auraId} flex items-center justify-center shrink-0 overflow-hidden select-none">
+          ${av.svg}
+        </div>
+      `;
+    }
+
+    const SLIDE_VISUALS = {
+      none: { label: 'Sin imagen / diagrama', svg: '' },
+      globe: {
+        label: 'Planeta Tierra y Geografía',
+        svg: `<svg viewBox="0 0 320 140" class="w-full h-full"><rect width="320" height="140" rx="14" fill="#EFF6FF"/><circle cx="160" cy="70" r="48" fill="#3B82F6"/><path d="M135 45 Q155 55 148 75 Q138 92 125 82 Z" fill="#10B981"/><path d="M172 38 Q195 48 188 72 Q178 88 165 76 Z" fill="#10B981"/><circle cx="160" cy="70" r="54" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="6 4"/></svg>`
+      },
+      atom: {
+        label: 'Ciencia y Estructura Atómica',
+        svg: `<svg viewBox="0 0 320 140" class="w-full h-full"><rect width="320" height="140" rx="14" fill="#F5F3FF"/><ellipse cx="160" cy="70" rx="84" ry="26" fill="none" stroke="#6366F1" stroke-width="2.5"/><ellipse cx="160" cy="70" rx="84" ry="26" transform="rotate(60 160 70)" fill="none" stroke="#8B5CF6" stroke-width="2.5"/><ellipse cx="160" cy="70" rx="84" ry="26" transform="rotate(-60 160 70)" fill="none" stroke="#06B6D4" stroke-width="2.5"/><circle cx="160" cy="70" r="13" fill="#1d4ed8"/><circle cx="244" cy="70" r="5" fill="#E21B3C"/></svg>`
+      },
+      math: {
+        label: 'Funciones y Geometría',
+        svg: `<svg viewBox="0 0 320 140" class="w-full h-full"><rect width="320" height="140" rx="14" fill="#EEF2FF"/><line x1="160" y1="14" x2="160" y2="126" stroke="#64748B" stroke-width="1.5"/><line x1="30" y1="108" x2="290" y2="108" stroke="#64748B" stroke-width="1.5"/><path d="M95 22 Q160 176 225 22" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="round"/><circle cx="160" cy="99" r="5" fill="#E21B3C"/></svg>`
+      },
+      trophy: {
+        label: 'Cultura General y Desafío',
+        svg: `<svg viewBox="0 0 320 140" class="w-full h-full"><rect width="320" height="140" rx="14" fill="#FFFBEB"/><path d="M132 32 H188 V64 C188 82 174 94 160 94 C146 94 132 82 132 64 Z" fill="#F59E0B"/><rect x="153" y="94" width="14" height="16" fill="#D97706"/><rect x="138" y="110" width="44" height="10" rx="4" fill="#92400E"/><polygon points="160,44 164,54 175,54 166,60 169,70 160,64 151,70 154,60 145,54 156,54" fill="#FEF3C7"/></svg>`
+      }
+    };
+
+    /* ==========================================================================
+       4. ESTADO GLOBAL DE LA APLICACIÓN KAHOOT!
+       ========================================================================== */
+    const STATE = {
+      view: 'online', // 'online' | 'join' | 'discover' | 'library' | 'creator' | 'reports'
+      joinStep: 'pin', // 'pin' | 'nickname'
+      pinInput: '739 412',
+      nicknameInput: 'Ana Morales',
+      avatarInput: 'fox',
+      auraInput: 'gold',
+      selectedCategory: 'Todos',
+      discoverSearch: '',
+      qrModalOpen: false,
+
+      kahoots: [
+        {
+          id: 'k-1',
+          pin: '739 412',
+          title: 'Cultura General y Maravillas del Mundo',
+          category: 'Cultura General',
+          author: 'Edunix',
+          plays: '18.4k',
+          coverGrad: 'from-[#1d4ed8] to-[#1368CE]',
+          questions: [
+            { id: 'q1', type: 'quiz', text: '¿Cuál es el océano más grande y profundo del planeta Tierra?', timeLimit: 20, points: 1000, visual: 'globe', customImg: '', mystery: false, options: ['Océano Atlántico', 'Océano Pacífico', 'Océano Índico', 'Océano Ártico'], correctIndex: 1 },
+            { id: 'q2', type: 'tf', text: 'Verdadero o Falso: Machu Picchu fue declarada una de las Nuevas 7 Maravillas del Mundo en 2007.', timeLimit: 15, points: 1000, visual: 'trophy', customImg: '', mystery: false, options: ['Verdadero', 'Falso'], correctIndex: 0 },
+            { id: 'q3', type: 'quiz', text: '¿Qué planeta del Sistema Solar es conocido como el "Planeta Rojo"?', timeLimit: 20, points: 1000, visual: 'atom', customImg: '', mystery: true, options: ['Venus', 'Júpiter', 'Marte', 'Saturno'], correctIndex: 2 },
+            { id: 'q4', type: 'quiz', text: '¿En qué país se encuentra la ciudad antigua de Petra excavada en roca?', timeLimit: 20, points: 2000, visual: 'globe', customImg: '', mystery: false, options: ['Egipto', 'Jordania', 'Marruecos', 'Grecia'], correctIndex: 1 }
+          ]
+        },
+        {
+          id: 'k-2',
+          pin: '482 910',
+          title: 'Ciencia Express: Universo, Átomos y Energía',
+          category: 'Ciencias',
+          author: 'ScienceLab',
+          plays: '12.1k',
+          coverGrad: 'from-[#1368CE] to-[#0EA5E9]',
+          questions: [
+            { id: 'qc1', type: 'quiz', text: '¿Cuál es el símbolo químico del oro en la tabla periódica?', timeLimit: 15, points: 1000, visual: 'atom', customImg: '', mystery: false, options: ['Ag', 'Au', 'Fe', 'Or'], correctIndex: 1 },
+            { id: 'qc2', type: 'tf', text: 'Verdadero o Falso: La velocidad de la luz en el vacío es aproximadamente 300,000 km/s.', timeLimit: 15, points: 1000, visual: 'atom', customImg: '', mystery: false, options: ['Verdadero', 'Falso'], correctIndex: 0 },
+            { id: 'qc3', type: 'quiz', text: '¿Qué gas necesitan las plantas para realizar la fotosíntesis?', timeLimit: 20, points: 2000, visual: 'globe', customImg: '', mystery: false, options: ['Oxígeno', 'Nitrógeno', 'Dióxido de carbono (CO₂)', 'Helio'], correctIndex: 2 }
+          ]
+        },
+        {
+          id: 'k-3',
+          pin: '519 882',
+          title: 'Reto Matemático Relámpago',
+          category: 'Matemáticas',
+          author: 'MathPro',
+          plays: '9.7k',
+          coverGrad: 'from-[#26890C] to-[#059669]',
+          questions: [
+            { id: 'qm1', type: 'quiz', text: '¿Cuál es el valor de x en la ecuación 3x - 7 = 14?', timeLimit: 20, points: 1000, visual: 'math', customImg: '', mystery: false, options: ['x = 5', 'x = 7', 'x = 21', 'x = 3'], correctIndex: 1 },
+            { id: 'qm2', type: 'tf', text: 'Verdadero o Falso: Un triángulo rectángulo de catetos 6 y 8 tiene hipotenusa 10.', timeLimit: 15, points: 1000, visual: 'math', customImg: '', mystery: false, options: ['Verdadero', 'Falso'], correctIndex: 0 },
+            { id: 'qm3', type: 'quiz', text: '¿Cuánto es el 25% de 240?', timeLimit: 20, points: 2000, visual: 'math', customImg: '', mystery: false, options: ['40', '50', '60', '80'], correctIndex: 2 }
+          ]
+        },
+        {
+          id: 'k-4',
+          pin: '604 315',
+          title: 'Historia Universal y Civilizaciones Antiguas',
+          category: 'Historia',
+          author: 'Historiadores',
+          plays: '7.9k',
+          coverGrad: 'from-[#E21B3C] to-[#D89E00]',
+          questions: [
+            { id: 'qh1', type: 'quiz', text: '¿Cuál fue la capital administrativa y religiosa del Imperio Inca?', timeLimit: 15, points: 1000, visual: 'trophy', customImg: '', mystery: false, options: ['Cajamarca', 'Cusco', 'Chan Chan', 'Pachacámac'], correctIndex: 1 },
+            { id: 'qh2', type: 'tf', text: 'Verdadero o Falso: La imprenta moderna de tipos móviles fue perfeccionada por Johannes Gutenberg.', timeLimit: 15, points: 1000, visual: 'trophy', customImg: '', mystery: false, options: ['Verdadero', 'Falso'], correctIndex: 0 },
+            { id: 'qh3', type: 'quiz', text: '¿En qué año llegó el ser humano por primera vez a la Luna (Apolo 11)?', timeLimit: 20, points: 2000, visual: 'atom', customImg: '', mystery: false, options: ['1965', '1969', '1972', '1959'], correctIndex: 1 }
+          ]
+        }
+      ],
+
+      // Estado del Creador de Kahoots
+      creator: {
+        editingId: null,
+        title: 'Mi Nuevo Edunix Interactivo',
+        category: 'Cultura General',
+        activeSlide: 0,
+        aiPrompt: '',
+        slides: [
+          {
+            id: 'sl-1',
+            type: 'quiz',
+            text: '¿Cuál es el planeta más grande del Sistema Solar?',
+            timeLimit: 20,
+            points: 1000,
+            visual: 'atom',
+            customImg: '',
+            mystery: false,
+            options: ['Saturno', 'Júpiter', 'Neptuno', 'Urano'],
+            correctIndex: 1
+          }
+        ]
+      },
+
+      // Historial de Informes de Partidas
+      reports: [
+        {
+          id: 'rep-1',
+          date: 'Hoy, 18:30',
+          title: 'Cultura General y Maravillas del Mundo',
+          pin: '739 412',
+          playersCount: 6,
+          accuracy: 85,
+          playerRank: 1,
+          playerScore: 3640,
+          podium: [
+            { name: 'Ana Morales', avatar: 'fox', aura: 'gold', score: 3640 },
+            { name: 'Lucía Fernández', avatar: 'owl', aura: 'cyan', score: 3290 },
+            { name: 'Sofía Vargas', avatar: 'jaguar', aura: 'prism', score: 2980 }
+          ]
+        }
+      ],
+
+      // Estado de la Arena en Vivo (Fullscreen)
+      arena: {
+        active: false,
+        quizId: 'k-1',
+        pin: '739 412',
+        perspective: 'combined', // 'combined' | 'projector' | 'mobile'
+        stage: 'lobby', // 'lobby' | 'countdown' | 'reading' | 'question' | 'waiting' | 'result' | 'podium'
+        roomLocked: false,
+        countdownNum: 3,
+        readingProgress: 0,
+        qIndex: 0,
+        timeLeft: 20,
+        answeredCount: 0,
+        selectedOption: null,
+        lastCorrect: false,
+        lastEarned: 0,
+        answerCounts: [0, 0, 0, 0],
+        correctCount: 0,
+        podiumStep: 0,
+        reactions: [],
+        player: {
+          nickname: 'Ana Morales',
+          avatar: 'fox',
+          aura: 'gold',
+          score: 0,
+          streak: 0,
+          shield: false
+        },
+        bots: [],
+        leaderboard: [],
+        timers: { lobby: null, countdown: null, reading: null, question: null }
+      }
+    };
+
+    /* ==========================================================================
+       5. NAVEGACIÓN Y ACCIONES DE INICIO (kahoot.it PIN + CREADOR + BIBLIOTECA)
+       ========================================================================== */
+    function setView(v) {
+      STATE.view = v;
+      KahootAudio.click();
+      render();
+    }
+
+    function submitPinEntry() {
+      const clean = (STATE.pinInput || '').replace(/\s+/g, '');
+      if (clean.length < 4) {
+        showToast('Escribe un PIN de juego válido (ej. 739 412)', 'warning');
+        return;
+      }
+      STATE.joinStep = 'nickname';
+      KahootAudio.click();
+      render();
+    }
+
+    function confirmNicknameAndJoin() {
+      const nick = (STATE.nicknameInput || '').trim();
+      if (!nick) {
+        showToast('Escribe tu apodo para entrar al juego', 'warning');
+        return;
+      }
+      const clean = (STATE.pinInput || '').replace(/\s+/g, '');
+      const matched = STATE.kahoots.find(k => k.pin.replace(/\s+/g, '') === clean) || STATE.kahoots[0];
+      const formattedPin = clean.length === 6 ? `${clean.slice(0, 3)} ${clean.slice(3)}` : clean;
+      launchArena(matched.id, formattedPin, {
+        nickname: nick,
+        avatar: STATE.avatarInput,
+        aura: STATE.auraInput
+      });
+    }
+
+    function openCreatorForNew() {
+      STATE.creator = {
+        editingId: null,
+        title: 'Mi Nuevo Edunix Interactivo',
+        category: 'Cultura General',
+        activeSlide: 0,
+        aiPrompt: '',
+        slides: [
+          {
+            id: 'sl-' + Date.now(),
+            type: 'quiz',
+            text: '¿Cuál es el planeta más grande del Sistema Solar?',
+            timeLimit: 20,
+            points: 1000,
+            visual: 'atom',
+            customImg: '',
+            mystery: false,
+            options: ['Saturno', 'Júpiter', 'Neptuno', 'Urano'],
+            correctIndex: 1
+          }
+        ]
+      };
+      setView('creator');
+    }
+
+    function editExistingKahoot(quizId) {
+      const qz = STATE.kahoots.find(k => k.id === quizId);
+      if (!qz) return;
+      STATE.creator = {
+        editingId: qz.id,
+        title: qz.title,
+        category: qz.category,
+        activeSlide: 0,
+        aiPrompt: '',
+        slides: JSON.parse(JSON.stringify(qz.questions))
+      };
+      setView('creator');
+    }
+
+    function generateSlidesWithAI() {
+      const topic = (STATE.creator.aiPrompt || '').trim() || 'Sistema Solar y Astronomía';
+      STATE.creator.title = `Edunix: ${topic}`;
+      STATE.creator.slides = [
+        {
+          id: 'ai-' + Date.now() + '-1',
+          type: 'quiz',
+          text: `¿Cuál es el concepto clave que define "${topic}"?`,
+          timeLimit: 20,
+          points: 1000,
+          visual: 'atom',
+          customImg: '',
+          mystery: false,
+          options: [
+            `La estructura fundamental y sus leyes de funcionamiento`,
+            `Un dato aislado sin relación con su entorno`,
+            `Una teoría descartada hace siglos`,
+            `Ninguna de las anteriores`
+          ],
+          correctIndex: 0
+        },
+        {
+          id: 'ai-' + Date.now() + '-2',
+          type: 'tf',
+          text: `Verdadero o Falso: El estudio de "${topic}" tiene aplicaciones directas en la ciencia y vida cotidiana.`,
+          timeLimit: 15,
+          points: 1000,
+          visual: 'globe',
+          customImg: '',
+          mystery: false,
+          options: ['Verdadero', 'Falso'],
+          correctIndex: 0
+        },
+        {
+          id: 'ai-' + Date.now() + '-3',
+          type: 'quiz',
+          text: `¿Qué herramienta o método permite comprobar resultados sobre "${topic}"?`,
+          timeLimit: 20,
+          points: 1000,
+          visual: 'math',
+          customImg: '',
+          mystery: true,
+          options: ['La observación y verificación experimental', 'Adivinar sin datos', 'Ignorar las variables', 'Repetir sin analizar'],
+          correctIndex: 0
+        },
+        {
+          id: 'ai-' + Date.now() + '-4',
+          type: 'quiz',
+          text: `¡Pregunta Final (Puntos Dobles)! ¿Cómo se domina realmente "${topic}"?`,
+          timeLimit: 20,
+          points: 2000,
+          visual: 'trophy',
+          customImg: '',
+          mystery: false,
+          options: ['Aplicando lo aprendido en retos prácticos', 'Leyendo solo el título', 'Omitiendo ejemplos', 'Evitando practicar'],
+          correctIndex: 0
+        }
+      ];
+      STATE.creator.activeSlide = 0;
+      KahootAudio.correct();
+      render();
+      showToast(`¡4 diapositivas generadas sobre "${topic}"!`, 'success');
+    }
+
+    function handleCreatorImageUpload(slideIdx, input) {
+      const file = input.files && input.files[0];
+      if (!file || !STATE.creator.slides[slideIdx]) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        STATE.creator.slides[slideIdx].customImg = e.target.result;
+        STATE.creator.slides[slideIdx].visual = 'none';
+        render();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* ==========================================================================
+       6. MOTOR COMPLETO DE LA ARENA EN VIVO KAHOOT!
+       ========================================================================== */
+    function clearArenaTimers() {
+      const t = STATE.arena.timers;
+      if (t.lobby) { clearInterval(t.lobby); t.lobby = null; }
+      if (t.countdown) { clearInterval(t.countdown); t.countdown = null; }
+      if (t.reading) { clearInterval(t.reading); t.reading = null; }
+      if (t.question) { clearInterval(t.question); t.question = null; }
+      KahootAudio.stopLobby();
+    }
+
+    function launchArena(quizId, customPin = null, playerOverride = null) {
+      clearArenaTimers();
+      const quiz = STATE.kahoots.find(k => k.id === quizId) || STATE.kahoots[0];
+      const botList = [
+        { id: 'b1', name: 'Lucía Fernández', avatar: 'owl', aura: 'cyan', skill: 0.85, score: 0, streak: 0 },
+        { id: 'b2', name: 'Mateo Quispe', avatar: 'llama', aura: 'indigo', skill: 0.72, score: 0, streak: 0 },
+        { id: 'b3', name: 'Sofía Vargas', avatar: 'jaguar', aura: 'prism', skill: 0.80, score: 0, streak: 0 },
+        { id: 'b4', name: 'Diego Mendoza', avatar: 'panda', aura: 'standard', skill: 0.62, score: 0, streak: 0 },
+        { id: 'b5', name: 'Valentina Rojas', avatar: 'penguin', aura: 'gold', skill: 0.76, score: 0, streak: 0 }
+      ];
+
+      STATE.arena = {
+        active: true,
+        quizId: quiz.id,
+        pin: customPin || quiz.pin,
+        perspective: 'combined',
+        stage: 'lobby',
+        roomLocked: false,
+        countdownNum: 3,
+        readingProgress: 0,
+        qIndex: 0,
+        timeLeft: 20,
+        answeredCount: 0,
+        selectedOption: null,
+        lastCorrect: false,
+        lastEarned: 0,
+        answerCounts: [0, 0, 0, 0],
+        correctCount: 0,
+        podiumStep: 0,
+        reactions: [],
+        player: {
+          nickname: playerOverride?.nickname || STATE.nicknameInput || 'Ana Morales',
+          avatar: playerOverride?.avatar || STATE.avatarInput || 'fox',
+          aura: playerOverride?.aura || STATE.auraInput || 'gold',
+          score: 0,
+          streak: 0,
+          shield: false
+        },
+        bots: [botList[0]],
+        leaderboard: [],
+        timers: { lobby: null, countdown: null, reading: null, question: null }
+      };
+
+      KahootAudio.startLobby();
+      render();
+
+      const pending = botList.slice(1);
+      STATE.arena.timers.lobby = setInterval(() => {
+        if (!STATE.arena.active || STATE.arena.stage !== 'lobby') {
+          clearInterval(STATE.arena.timers.lobby);
+          STATE.arena.timers.lobby = null;
+          return;
+        }
+        if (pending.length > 0 && !STATE.arena.roomLocked) {
+          STATE.arena.bots.push(pending.shift());
+          KahootAudio.tone(660, 'sine', 0.08, 0.05);
+          render();
+        } else {
+          clearInterval(STATE.arena.timers.lobby);
+          STATE.arena.timers.lobby = null;
+        }
+      }, 900);
+    }
+
+    function exitArena() {
+      clearArenaTimers();
+      STATE.arena.active = false;
+      STATE.joinStep = 'pin';
+      render();
+    }
+
+    function sendLiveReaction(emoji) {
+      if (!STATE.arena.active) return;
+      const id = 'rx-' + Date.now() + Math.random().toString(36).slice(2, 5);
+      const left = 12 + Math.floor(Math.random() * 76);
+      STATE.arena.reactions.push({ id, emoji, left });
+      KahootAudio.tone(740 + Math.random() * 220, 'sine', 0.08, 0.06);
+      render();
+      setTimeout(() => {
+        if (STATE.arena) {
+          STATE.arena.reactions = STATE.arena.reactions.filter(r => r.id !== id);
+        }
+      }, 2200);
+    }
+
+    function startCountdownPhase() {
+      clearArenaTimers();
+      STATE.arena.stage = 'countdown';
+      STATE.arena.countdownNum = 3;
+      KahootAudio.countdown(3);
+      render();
+
+      STATE.arena.timers.countdown = setInterval(() => {
+        if (!STATE.arena.active || STATE.arena.stage !== 'countdown') {
+          clearInterval(STATE.arena.timers.countdown);
+          return;
+        }
+        STATE.arena.countdownNum -= 1;
+        if (STATE.arena.countdownNum >= 1) {
+          KahootAudio.countdown(STATE.arena.countdownNum);
+          render();
+        } else {
+          clearInterval(STATE.arena.timers.countdown);
+          startReadingPhase();
+        }
+      }, 800);
+    }
+
+    function startReadingPhase() {
+      clearArenaTimers();
+      STATE.arena.stage = 'reading';
+      STATE.arena.readingProgress = 0;
+      KahootAudio.reading();
+      render();
+
+      let elapsed = 0;
+      const total = 2200;
+      STATE.arena.timers.reading = setInterval(() => {
+        if (!STATE.arena.active || STATE.arena.stage !== 'reading') {
+          clearInterval(STATE.arena.timers.reading);
+          return;
+        }
+        elapsed += 50;
+        STATE.arena.readingProgress = Math.min(100, Math.round((elapsed / total) * 100));
+        const bar = document.getElementById('reading-bar');
+        if (bar) bar.style.width = `${STATE.arena.readingProgress}%`;
+        if (elapsed >= total) {
+          clearInterval(STATE.arena.timers.reading);
+          startQuestionPhase();
+        }
+      }, 50);
+    }
+
+    function startQuestionPhase() {
+      clearArenaTimers();
+      const quiz = STATE.kahoots.find(k => k.id === STATE.arena.quizId);
+      const q = quiz && quiz.questions[STATE.arena.qIndex];
+      if (!q) return;
+
+      STATE.arena.stage = 'question';
+      STATE.arena.timeLeft = q.timeLimit;
+      STATE.arena.answeredCount = 0;
+      STATE.arena.selectedOption = null;
+      render();
+
+      STATE.arena.timers.question = setInterval(() => {
+        if (!STATE.arena.active || (STATE.arena.stage !== 'question' && STATE.arena.stage !== 'waiting')) {
+          clearInterval(STATE.arena.timers.question);
+          return;
+        }
+        STATE.arena.timeLeft -= 1;
+        if (STATE.arena.answeredCount < STATE.arena.bots.length) {
+          STATE.arena.answeredCount = Math.min(STATE.arena.bots.length, STATE.arena.answeredCount + 1);
+        }
+        if (STATE.arena.timeLeft <= 5 && STATE.arena.timeLeft > 0) {
+          KahootAudio.urgent();
+        }
+        if (STATE.arena.timeLeft <= 0) {
+          clearInterval(STATE.arena.timers.question);
+          if (STATE.arena.stage === 'question') {
+            chooseAnswer(-1);
+          } else {
+            revealQuestionResult();
+          }
+        } else {
+          render();
+        }
+      }, 1000);
+    }
+
+    function chooseAnswer(optIdx) {
+      if (!STATE.arena.active || STATE.arena.stage !== 'question') return;
+      STATE.arena.selectedOption = optIdx;
+      STATE.arena.answeredCount += 1;
+
+      if (optIdx >= 0 && STATE.arena.timeLeft > 2) {
+        STATE.arena.stage = 'waiting';
+        KahootAudio.click();
+        render();
+        setTimeout(() => {
+          if (STATE.arena.active && STATE.arena.stage === 'waiting') {
+            revealQuestionResult();
+          }
+        }, 1100);
+      } else {
+        revealQuestionResult();
+      }
+    }
+
+    function revealQuestionResult() {
+      clearArenaTimers();
+      const quiz = STATE.kahoots.find(k => k.id === STATE.arena.quizId);
+      const q = quiz && quiz.questions[STATE.arena.qIndex];
+      if (!q) return;
+
+      const chosen = STATE.arena.selectedOption ?? -1;
+      const isRight = chosen === q.correctIndex;
+      STATE.arena.lastCorrect = isRight;
+
+      if (isRight) {
+        STATE.arena.correctCount += 1;
+        STATE.arena.player.streak += 1;
+        if (STATE.arena.player.streak >= 3) STATE.arena.player.shield = true;
+        const speed = Math.max(0.5, STATE.arena.timeLeft / Math.max(1, q.timeLimit));
+        const streakBonus = Math.min(400, (STATE.arena.player.streak - 1) * 150);
+        const earned = Math.round(q.points * (0.55 + 0.45 * speed) + streakBonus);
+        STATE.arena.lastEarned = earned;
+        STATE.arena.player.score += earned;
+        KahootAudio.correct();
+      } else {
+        if (STATE.arena.player.shield) {
+          STATE.arena.player.shield = false;
+          showToast('🛡️ ¡Escudo Protector usado! Mantienes tu racha.', 'dark');
+        } else {
+          STATE.arena.player.streak = 0;
+        }
+        STATE.arena.lastEarned = 0;
+        KahootAudio.wrong();
+      }
+
+      const counts = q.options.map(() => 0);
+      if (chosen >= 0 && chosen < counts.length) counts[chosen] += 1;
+
+      STATE.arena.bots.forEach(b => {
+        if (Math.random() < b.skill) {
+          counts[q.correctIndex] += 1;
+          b.score += Math.round(q.points * (0.65 + Math.random() * 0.3));
+          b.streak += 1;
+        } else {
+          const wrong = (q.correctIndex + 1) % q.options.length;
+          counts[wrong] += 1;
+          b.streak = 0;
+        }
+      });
+      STATE.arena.answerCounts = counts;
+
+      const board = [
+        {
+          id: 'me',
+          name: STATE.arena.player.nickname,
+          avatar: STATE.arena.player.avatar,
+          aura: STATE.arena.player.aura,
+          score: STATE.arena.player.score,
+          isMe: true
+        },
+        ...STATE.arena.bots.map(b => ({
+          id: b.id,
+          name: b.name,
+          avatar: b.avatar,
+          aura: b.aura,
+          score: b.score,
+          isMe: false
+        }))
+      ].sort((a, b) => b.score - a.score);
+
+      STATE.arena.leaderboard = board;
+      STATE.arena.stage = 'result';
+      render();
+    }
+
+    function advanceArena() {
+      const quiz = STATE.kahoots.find(k => k.id === STATE.arena.quizId);
+      if (!quiz) return;
+      if (STATE.arena.qIndex + 1 < quiz.questions.length) {
+        STATE.arena.qIndex += 1;
+        startCountdownPhase();
+      } else {
+        launchPodiumCeremony();
+      }
+    }
+
+    function launchConfettiBurst() {
+      const palette = ['#E21B3C', '#1368CE', '#D89E00', '#26890C', '#FACC15', '#A855F7'];
+      for (let i = 0; i < 45; i++) {
+        const div = document.createElement('div');
+        div.className = 'confetti-piece';
+        div.style.left = `${Math.random() * 100}vw`;
+        div.style.backgroundColor = palette[i % palette.length];
+        div.style.borderRadius = i % 2 === 0 ? '999px' : '2px';
+        div.style.animationDuration = `${2 + Math.random() * 1.8}s`;
+        div.style.animationDelay = `${Math.random() * 0.5}s`;
+        document.body.appendChild(div);
+        setTimeout(() => div.remove(), 4200);
+      }
+    }
+
+    function launchPodiumCeremony() {
+      clearArenaTimers();
+      const quiz = STATE.kahoots.find(k => k.id === STATE.arena.quizId) || STATE.kahoots[0];
+      STATE.arena.stage = 'podium';
+      STATE.arena.podiumStep = 1;
+      KahootAudio.fanfare();
+      launchConfettiBurst();
+
+      // Guardar informe automáticamente
+      const myRank = STATE.arena.leaderboard.findIndex(x => x.isMe) + 1;
+      const accuracy = Math.round((STATE.arena.correctCount / Math.max(1, quiz.questions.length)) * 100);
+      STATE.reports.unshift({
+        id: 'rep-' + Date.now(),
+        date: 'Ahora mismo',
+        title: quiz.title,
+        pin: STATE.arena.pin,
+        playersCount: STATE.arena.leaderboard.length,
+        accuracy,
+        playerRank: myRank,
+        playerScore: STATE.arena.player.score,
+        podium: STATE.arena.leaderboard.slice(0, 3)
+      });
+
+      render();
+      setTimeout(() => {
+        if (STATE.arena.active && STATE.arena.stage === 'podium') {
+          STATE.arena.podiumStep = 2;
+          render();
+        }
+      }, 650);
+      setTimeout(() => {
+        if (STATE.arena.active && STATE.arena.stage === 'podium') {
+          STATE.arena.podiumStep = 3;
+          render();
+        }
+      }, 1300);
+    }
+
+    /* ==========================================================================
+       7. VISTAS PRINCIPALES DE LA APLICACIÓN KAHOOT!
+       ========================================================================== */
+    function renderNavbar() {
+      const navItems = [
+        { id: 'online', label: edunixText('Multijugador', 'Multiplayer') },
+        { id: 'discover', label: edunixText('Descubrir', 'Discover') },
+        { id: 'library', label: edunixText('Mis Edunix', 'My Edunix') }
+      ];
+      return `
+        <header class="sticky top-0 z-30 h-16 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between gap-3 shadow-xs">
+          <div class="flex items-center gap-6">
+            <button type="button" onclick="setView('online')" class="font-kahoot text-2xl text-[#1d4ed8] tracking-tight">
+              Edunix
+            </button>
+            <nav class="hidden md:flex items-center gap-1.5">
+              ${navItems.map(n => {
+                const active = STATE.view === n.id;
+                return `
+                  <button
+                    type="button"
+                    onclick="setView('${n.id}')"
+                    class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${active ? 'bg-blue-50 text-[#1d4ed8]' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}"
+                  >${n.label}</button>
+                `;
+              }).join('')}
+            </nav>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button
+              type="button"
+              onclick="openCreatorForNew()"
+              class="k-btn-primary px-4 py-2 rounded-xl bg-[#1368CE] text-white font-kahoot text-xs flex items-center gap-1.5"
+            >
+              <span>${edunixText('+ Crear', '+ Create')}</span>
+            </button>
+            <button
+              type="button"
+              onclick="setView('online')"
+              class="k-btn-primary px-4 py-2 rounded-xl bg-[#1d4ed8] text-white font-kahoot text-xs hidden sm:inline-flex"
+            >
+              ${edunixText('Sala en Vivo', 'Live room')}
+            </button>
+          </div>
+        </header>
+
+        <!-- Barra móvil inferior -->
+        <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 flex items-center justify-around py-1.5 px-1">
+          ${navItems.map(n => {
+            const active = STATE.view === n.id;
+            return `
+              <button type="button" onclick="setView('${n.id}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${active ? 'bg-blue-50 text-[#1d4ed8]' : 'text-slate-500'}">
+                ${n.label.split(' ')[0]}
+              </button>
+            `;
+          }).join('')}
+        </nav>
+      `;
+    }
+
+    // VISTA 1: PANTALLA OFICIAL KAHOOT.IT (INGRESAR PIN Y ELEGIR PERSONAJE)
+    function renderJoinView() {
+      return `
+        <div class="flex-1 kahoot-royal-bg text-white flex flex-col items-center justify-center p-4 sm:p-8 relative overflow-hidden pb-24 md:pb-8">
+          <!-- Figuras geométricas animadas de fondo -->
+          <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-15">
+            <div class="absolute top-12 left-8 w-28 h-28 rounded-3xl border-[10px] border-white animate-float-1"></div>
+            <div class="absolute bottom-16 right-10 w-36 h-36 rounded-full border-[10px] border-white animate-float-2"></div>
+            <div class="absolute top-1/3 right-1/4 w-20 h-20 rotate-45 border-[8px] border-white animate-float-1"></div>
+          </div>
+
+          <div class="relative z-10 w-full max-w-md space-y-6 text-center animate-pop-in">
+            <div>
+              <h1 class="font-kahoot text-5xl sm:text-6xl tracking-tight drop-shadow">Edunix</h1>
+              <p class="text-xs sm:text-sm text-blue-200 mt-1.5 font-medium">${edunixText('Ingresa el PIN de juego o explora trivias públicas en vivo', 'Enter a game PIN or explore public quizzes')}</p>
+            </div>
+
+            ${STATE.joinStep === 'pin' ? `
+              <!-- Tarjeta Blanca Oficial de PIN -->
+              <div class="bg-white text-slate-900 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-3.5">
+                <input
+                  type="text"
+                  value="${escapeHTML(STATE.pinInput)}"
+                  oninput="STATE.pinInput=this.value"
+                  onkeydown="if(event.key==='Enter') submitPinEntry()"
+                  placeholder="${edunixText('PIN de juego', 'Game PIN')}"
+                  aria-label="${edunixText('PIN de juego', 'Game PIN')}"
+                  class="w-full text-center font-kahoot text-2xl sm:text-3xl py-3.5 px-4 rounded-2xl border-2 border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#1d4ed8] tracking-wider"
+                />
+                <button
+                  type="button"
+                  onclick="submitPinEntry()"
+                  class="k-btn-primary w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-kahoot text-base"
+                >
+                  ${edunixText('Ingresar', 'Enter')}
+                </button>
+              </div>
+
+              <!-- Salas Activas Rápidas -->
+              <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 text-left space-y-2.5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-blue-200 text-center">${edunixText('Salas en Vivo Disponibles Ahora', 'Live rooms available now')}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${STATE.kahoots.slice(0, 4).map(k => `
+                    <button
+                      type="button"
+                      onclick="STATE.pinInput='${k.pin}'; STATE.joinStep='nickname'; KahootAudio.click(); render();"
+                      class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-left transition"
+                    >
+                      <span class="font-mono-code text-xs font-extrabold text-amber-300">PIN ${k.pin}</span>
+                      <p class="text-xs font-bold text-white truncate mt-0.5">${escapeHTML(k.title)}</p>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : `
+              <!-- Paso 2: Apodo + Personalización de Avatar -->
+              <div class="bg-white text-slate-900 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 text-left animate-pop-in">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-code text-xs font-extrabold px-2.5 py-1 rounded-lg bg-blue-100 text-[#1d4ed8]">PIN ${escapeHTML(STATE.pinInput)}</span>
+                  <button type="button" onclick="STATE.joinStep='pin'; render();" class="text-xs font-bold text-slate-400 hover:text-slate-700">${edunixText('← Cambiar PIN', '← Change PIN')}</button>
+                </div>
+
+                <div class="flex items-center gap-3.5">
+                  ${renderAvatar(STATE.avatarInput, STATE.auraInput, 'w-16 h-16')}
+                  <div class="flex-1">
+                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">${edunixText('Tu apodo', 'Your nickname')}</label>
+                    <input
+                      type="text"
+                      maxlength="20"
+                      value="${escapeHTML(STATE.nicknameInput)}"
+                      oninput="STATE.nicknameInput=this.value"
+                      onkeydown="if(event.key==='Enter') confirmNicknameAndJoin()"
+                      placeholder="${edunixText('Escribe tu apodo...', 'Enter your nickname...')}"
+                      class="w-full px-3.5 py-2 rounded-xl bg-slate-100 border-2 border-slate-200 font-kahoot text-sm text-slate-900 focus:outline-none focus:border-[#1d4ed8]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <p class="text-[11px] font-bold uppercase text-slate-400 mb-2">${edunixText('Elige tu Personaje', 'Choose your character')}</p>
+                  <div class="grid grid-cols-4 gap-2">
+                    ${AVATARS.map(av => `
+                      <button
+                        type="button"
+                        onclick="STATE.avatarInput='${av.id}'; KahootAudio.click(); render();"
+                        class="p-1.5 rounded-xl border-2 flex flex-col items-center gap-1 transition ${STATE.avatarInput === av.id ? 'border-[#1d4ed8] bg-blue-50' : 'border-slate-100 hover:bg-slate-50'}"
+                      >
+                        ${renderAvatar(av.id, 'standard', 'w-9 h-9')}
+                        <span class="text-[10px] font-bold text-slate-700">${edunixLabel(av.name)}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div>
+                  <p class="text-[11px] font-bold uppercase text-slate-400 mb-1.5">${edunixText('Marco Luminoso', 'Glowing frame')}</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${AURAS.map(au => `
+                      <button
+                        type="button"
+                        onclick="STATE.auraInput='${au.id}'; KahootAudio.click(); render();"
+                        class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${STATE.auraInput === au.id ? 'bg-[#1d4ed8] text-white border-[#1d4ed8]' : 'bg-slate-50 text-slate-600 border-slate-200'}"
+                      >${edunixLabel(au.label)}</button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="confirmNicknameAndJoin()"
+                  class="k-btn-primary w-full py-3.5 rounded-2xl bg-[#26890C] text-white font-kahoot text-base"
+                >
+                  ${edunixText('¡Listo, vamos! →', 'Ready, let’s go! →')}
+                </button>
+              </div>
+            `}
+
+            <div class="pt-2">
+              <button type="button" onclick="openCreatorForNew()" class="text-xs font-bold text-white/90 hover:text-white underline">
+                ${edunixText('¿Quieres ser anfitrión? Crea tu propio Edunix gratis', 'Want to host? Create your own Edunix for free')}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // VISTA 2: DESCUBRIR (BIBLIOTECA PÚBLICA DE KAHOOTS)
+    function renderDiscoverView() {
+      const categories = ['Todos', 'Cultura General', 'Ciencias', 'Matemáticas', 'Historia'];
+      const q = STATE.discoverSearch.trim().toLowerCase();
+      const filtered = STATE.kahoots.filter(k => {
+        if (STATE.selectedCategory !== 'Todos' && k.category !== STATE.selectedCategory) return false;
+        if (q && !k.title.toLowerCase().includes(q) && !k.category.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      return `
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 pb-24 md:pb-10 space-y-6 animate-pop-in">
+          <!-- Banner Superior -->
+          <div class="kahoot-royal-bg text-white rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-lg">
+            <div class="space-y-1.5 max-w-xl">
+              <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">${edunixText('EXPLORA PREGUNTAS', 'EXPLORE QUESTIONS')}</span>
+              <h1 class="font-kahoot text-2xl sm:text-3xl">${edunixText('Descubrir Edunix', 'Discover Edunix')}</h1>
+              <p class="text-xs sm:text-sm text-blue-100">${edunixText('Elige una trivia, preséntala o edítala a tu estilo.', 'Choose a quiz, present it or customize it.')}</p>
+            </div>
+            <div class="w-full lg:w-80">
+              <input
+                type="text"
+                value="${escapeHTML(STATE.discoverSearch)}"
+                oninput="STATE.discoverSearch=this.value; render();"
+                placeholder="${edunixText('Buscar por tema o materia...', 'Search by topic or subject...')}"
+                class="w-full px-4 py-3 rounded-2xl bg-white text-slate-900 placeholder-slate-400 text-xs font-semibold shadow focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Filtros de Categoría -->
+          <div class="flex flex-wrap gap-2">
+            ${categories.map(cat => `
+              <button
+                type="button"
+                onclick="STATE.selectedCategory='${cat}'; render();"
+                class="px-4 py-2 rounded-xl text-xs font-bold transition ${STATE.selectedCategory === cat ? 'bg-[#1d4ed8] text-white shadow-xs' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'}"
+              >${edunixLabel(cat)}</button>
+            `).join('')}
+          </div>
+
+          <!-- Grid de Kahoots -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${filtered.map(k => `
+              <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
+                <div class="h-32 bg-gradient-to-br ${k.coverGrad} p-5 flex flex-col justify-between text-white">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-black/25">${escapeHTML(edunixLabel(k.category))}</span>
+                    <span class="font-mono-code text-xs font-bold bg-white/20 px-2.5 py-0.5 rounded-lg">${k.questions.length} ${edunixText('preg.', 'questions')}</span>
+                  </div>
+                  <h2 class="font-kahoot text-base sm:text-lg leading-snug line-clamp-2">${escapeHTML(k.title)}</h2>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div class="flex items-center justify-between text-xs text-slate-500">
+                    <span>${edunixText('Por', 'By')} <strong class="text-slate-800">${escapeHTML(k.author)}</strong></span>
+                  </div>
+                  <div class="flex gap-2">
+                    <button
+                      type="button"
+                      onclick="onlineCreateGame('${k.id}')"
+                      class="k-btn-primary flex-1 py-2.5 rounded-xl bg-[#26890C] text-white font-kahoot text-xs"
+                    >
+                      ${edunixText('Jugar en Vivo', 'Play live')}
+                    </button>
+                    <button
+                      type="button"
+                      onclick="editExistingKahoot('${k.id}')"
+                      class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold"
+                    >
+                      ${edunixText('Editar', 'Edit')}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // VISTA 3: MIS KAHOOTS (BIBLIOTECA PERSONAL)
+    function renderLibraryView() {
+      return `
+        <div class="max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 pb-24 md:pb-10 space-y-5 animate-pop-in">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="font-kahoot text-2xl text-slate-900">${edunixText('Mis Edunix', 'My Edunix')} (${STATE.kahoots.filter(k => k.owned).length})</h1>
+              <p class="text-xs sm:text-sm text-slate-500">${edunixText('Administra tus juegos guardados, inicia partidas en vivo o edita sus preguntas.', 'Manage saved games, start live games or edit their questions.')}</p>
+            </div>
+            <button type="button" onclick="openCreatorForNew()" class="k-btn-primary px-4 py-2.5 rounded-xl bg-[#1d4ed8] text-white font-kahoot text-xs">
+              ${edunixText('+ Nuevo Edunix', '+ New Edunix')}
+            </button>
+          </div>
+
+          ${ONLINE.quizError ? `<p role="alert" class="rounded-xl bg-red-50 p-3 text-sm text-red-700">${escapeHTML(ONLINE.quizError)}</p>` : ''}
+          ${!STATE.kahoots.some(k => k.owned) && !ONLINE.quizError ? `<p class="text-sm text-slate-500">${edunixText('Aún no tienes cuestionarios guardados.', 'You have no saved quizzes yet.')}</p>` : ''}
+          <div class="space-y-3">
+            ${STATE.kahoots.filter(k => k.owned).map(k => `
+              <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+                <div class="flex items-center gap-4 min-w-0">
+                  <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${k.coverGrad} text-white flex flex-col items-center justify-center shrink-0">
+                    <span class="font-kahoot text-lg">${k.questions.length}</span>
+                    <span class="text-[9px] font-bold uppercase">${edunixText('Preg.', 'Questions')}</span>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-50 text-[#1d4ed8]">${escapeHTML(edunixLabel(k.category))}</span>
+                    </div>
+                    <h3 class="font-kahoot text-base text-slate-900 mt-1 truncate">${escapeHTML(k.title)}</h3>
+                    <p class="text-xs text-slate-400">${edunixText('Autor', 'Author')}: ${escapeHTML(k.author)}</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                  <button type="button" onclick="onlineCreateGame('${k.id}')" class="k-btn-primary px-4 py-2 rounded-xl bg-[#26890C] text-white font-kahoot text-xs">
+                    ${edunixText('Presentar', 'Present')}
+                  </button>
+                  <button type="button" onclick="editExistingKahoot('${k.id}')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+                    ${edunixText('Editar', 'Edit')}
+                  </button>
+                  <button type="button" onclick="deleteOnlineQuiz('${k.id}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold" title="${edunixText('Eliminar', 'Delete')}">
+                    ✕
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // VISTA 4: CREADOR DE KAHOOTS (ESTUDIO POR DIAPOSITIVAS + IA)
+    function renderCreatorView() {
+      const cr = STATE.creator;
+      const idx = Math.max(0, Math.min(cr.activeSlide, cr.slides.length - 1));
+      cr.activeSlide = idx;
+      const slide = cr.slides[idx];
+      const colors = [
+        { bg: '#E21B3C', shape: `<polygon points="12,3 21,19 3,19" fill="white"/>` },
+        { bg: '#1368CE', shape: `<polygon points="12,2 22,12 12,22 2,12" fill="white"/>` },
+        { bg: '#D89E00', shape: `<circle cx="12" cy="12" r="8" fill="white"/>` },
+        { bg: '#26890C', shape: `<rect x="4" y="4" width="16" height="16" rx="2" fill="white"/>` }
+      ];
+
+      return `
+        <div class="flex-1 flex flex-col bg-[#F2F2F2] pb-20 md:pb-0 animate-pop-in">
+          <!-- Barra Superior del Creador -->
+          <div class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 flex-1 min-w-[220px]">
+              <span class="font-kahoot text-xl text-[#1d4ed8]">Edunix</span>
+              <input
+                type="text"
+                value="${escapeHTML(cr.title)}"
+                oninput="STATE.creator.title=this.value"
+                placeholder="${edunixText('Título del Edunix...', 'Edunix title...')}"
+                class="flex-1 max-w-md px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:bg-white focus:border-[#1d4ed8]"
+              />
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="setView('library')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">
+                ${edunixText('Salir', 'Exit')}
+              </button>
+              <button type="button" onclick="saveCreatedOnline(false)" class="k-btn-primary px-4 py-2 rounded-xl bg-slate-900 text-white font-kahoot text-xs">
+                ${edunixText('Guardar', 'Save')}
+              </button>
+              <button type="button" onclick="saveCreatedOnline(true)" class="k-btn-primary px-4 py-2 rounded-xl bg-[#26890C] text-white font-kahoot text-xs">
+                ${edunixText('Guardar y Jugar →', 'Save and play →')}
+              </button>
+            </div>
+          </div>
+
+          <!-- Generador Rápido con IA -->
+          <div class="bg-blue-50 border-b border-blue-200 px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-2.5">
+            <span class="text-xs font-kahoot text-[#1d4ed8]">${edunixText('✨ Generador Mágico IA:', '✨ AI magic generator:')}</span>
+            <input
+              type="text"
+              value="${escapeHTML(cr.aiPrompt)}"
+              oninput="STATE.creator.aiPrompt=this.value"
+              onkeydown="if(event.key==='Enter') generateSlidesWithAI()"
+              placeholder="${edunixText('Escribe un tema...', 'Enter a topic...')}"
+              class="flex-1 min-w-[200px] max-w-lg px-3 py-1.5 rounded-xl bg-white border border-blue-200 text-xs"
+            />
+            <button type="button" onclick="generateSlidesWithAI()" class="px-3.5 py-1.5 rounded-xl bg-[#1d4ed8] text-white text-xs font-bold hover:bg-[#1e40af]">
+              ${edunixText('Generar 4 Preguntas', 'Generate 4 questions')}
+            </button>
+          </div>
+
+          <!-- Estudio 3 Columnas -->
+          <div class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+            <!-- Columna Izquierda: Diapositivas -->
+            <div class="lg:col-span-3 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase text-slate-500">${edunixText('Preguntas', 'Questions')} (${cr.slides.length})</span>
+                <button
+                  type="button"
+                  onclick="STATE.creator.slides.push({id:'sl-'+Date.now(),type:'quiz',text:'Nueva pregunta',timeLimit:20,points:1000,visual:'none',customImg:'',mystery:false,options:['Opción 1','Opción 2','Opción 3','Opción 4'],correctIndex:0}); STATE.creator.activeSlide=STATE.creator.slides.length-1; render();"
+                  class="px-2.5 py-1 rounded-lg bg-[#1368CE] text-white text-xs font-bold"
+                >${edunixText('+ Añadir', '+ Add')}</button>
+              </div>
+              <div class="space-y-2 max-h-[340px] lg:max-h-[520px] overflow-y-auto">
+                ${cr.slides.map((s, i) => `
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onclick="STATE.creator.activeSlide=${i}; render();"
+                      class="flex-1 text-left p-3 rounded-2xl border-2 transition ${i === idx ? 'border-[#1d4ed8] bg-blue-50/70' : 'border-slate-200 bg-slate-50 hover:bg-white'}"
+                    >
+                      <span class="text-[10px] font-bold text-slate-400">${i + 1} • ${s.type === 'tf' ? 'V / F' : 'Quiz'}</span>
+                      <p class="text-xs font-bold text-slate-900 truncate mt-0.5">${escapeHTML(s.text)}</p>
+                    </button>
+                    ${cr.slides.length > 1 ? `
+                      <button type="button" onclick="STATE.creator.slides.splice(${i},1); STATE.creator.activeSlide=Math.max(0,STATE.creator.activeSlide-1); render();" class="p-2 text-xs text-slate-400 hover:text-rose-600">✕</button>
+                    ` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Columna Central: Lienzo de Pregunta -->
+            <div class="lg:col-span-6 p-4 sm:p-6 space-y-5">
+              <div class="bg-white rounded-3xl p-5 shadow-xs border border-slate-200 space-y-4">
+                <input
+                  type="text"
+                  value="${escapeHTML(slide.text)}"
+                  oninput="STATE.creator.slides[${idx}].text=this.value"
+                  placeholder="${edunixText('Escribe aquí tu pregunta...', 'Enter your question here...')}"
+                  class="w-full text-center font-kahoot text-lg sm:text-xl py-3 px-4 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:outline-none focus:border-[#1d4ed8]"
+                />
+
+                <!-- Caja Multimedia -->
+                <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 flex flex-col items-center justify-center gap-3 min-h-[175px]">
+                  <div class="h-28 w-full max-w-xs flex items-center justify-center overflow-hidden">
+                    ${slide.customImg
+                      ? `<img src="${escapeHTML(slide.customImg)}" alt="Imagen pregunta" class="max-h-full object-contain rounded-xl" />`
+                      : (SLIDE_VISUALS[slide.visual]?.svg || `<span class="text-xs text-slate-400 font-medium">${edunixText('Añade un gráfico SVG o sube una imagen', 'Add an SVG graphic or upload an image')}</span>`)
+                    }
+                  </div>
+                  <div class="flex flex-wrap items-center justify-center gap-2">
+                    <select onchange="STATE.creator.slides[${idx}].visual=this.value; STATE.creator.slides[${idx}].customImg=''; render();" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold">
+                      ${Object.entries(SLIDE_VISUALS).map(([k, v]) => `<option value="${k}" ${slide.visual === k ? 'selected' : ''}>${edunixLabel(v.label)}</option>`).join('')}
+                    </select>
+                    <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700">
+                      ${edunixText('Subir imagen', 'Upload image')}
+                      <input type="file" accept="image/*" onchange="handleCreatorImageUpload(${idx}, this)" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4 Tarjetas de Respuesta -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${slide.options.map((opt, oIdx) => {
+                  const meta = colors[oIdx] || colors[0];
+                  const isCorrect = slide.correctIndex === oIdx;
+                  return `
+                    <div class="p-3 rounded-2xl text-white flex items-center gap-2.5 shadow-sm" style="background:${meta.bg};">
+                      <span class="w-8 h-8 rounded-xl bg-black/15 flex items-center justify-center shrink-0">
+                        <svg width="18" height="18" viewBox="0 0 24 24">${meta.shape}</svg>
+                      </span>
+                      <input
+                        type="text"
+                        value="${escapeHTML(opt)}"
+                        ${slide.type === 'tf' ? 'readonly' : ''}
+                        oninput="STATE.creator.slides[${idx}].options[${oIdx}]=this.value"
+                        class="flex-1 bg-white/15 border border-white/25 rounded-xl px-3 py-2 text-xs font-bold text-white placeholder-white/70 focus:outline-none focus:bg-white/25"
+                      />
+                      <button
+                        type="button"
+                        onclick="STATE.creator.slides[${idx}].correctIndex=${oIdx}; KahootAudio.click(); render();"
+                        title="${edunixText('Marcar como correcta', 'Mark as correct')}"
+                        class="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center font-bold text-xs shrink-0 transition ${isCorrect ? 'bg-white text-emerald-700' : 'text-white/40 hover:text-white'}"
+                      >✓</button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Columna Derecha: Ajustes de Diapositiva -->
+            <div class="lg:col-span-3 bg-white border-t lg:border-t-0 lg:border-l border-slate-200 p-4 space-y-4 text-xs">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">${edunixText('Categoría', 'Category')}</label>
+                <select onchange="STATE.creator.category=this.value" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold">
+                  ${['Cultura General', 'Ciencias', 'Matemáticas', 'Historia'].map(c => `<option value="${c}" ${cr.category === c ? 'selected' : ''}>${edunixLabel(c)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">${edunixText('Tipo de pregunta', 'Question type')}</label>
+                <select onchange="const s=STATE.creator.slides[${idx}]; s.type=this.value; if(this.value==='tf'){s.options=['Verdadero','Falso']; s.correctIndex=0;}else if(s.options.length<4){s.options=['Opción 1','Opción 2','Opción 3','Opción 4']; s.correctIndex=0;} render();" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold">
+                  <option value="quiz" ${slide.type === 'quiz' ? 'selected' : ''}>${edunixText('Quiz (4 opciones)', 'Quiz (4 options)')}</option>
+                  <option value="tf" ${slide.type === 'tf' ? 'selected' : ''}>${edunixText('Verdadero o Falso', 'True or false')}</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">${edunixText('Límite de tiempo', 'Time limit')}</label>
+                <select onchange="STATE.creator.slides[${idx}].timeLimit=Number(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold">
+                  ${[10, 15, 20, 30, 60].map(sec => `<option value="${sec}" ${slide.timeLimit === sec ? 'selected' : ''}>${sec} ${edunixText('segundos', 'seconds')}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">${edunixText('Puntos', 'Points')}</label>
+                <select onchange="STATE.creator.slides[${idx}].points=Number(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold">
+                  <option value="1000" ${slide.points === 1000 ? 'selected' : ''}>${edunixText('Estándar', 'Standard')} (1000 pts)</option>
+                  <option value="2000" ${slide.points === 2000 ? 'selected' : ''}>${edunixText('Puntos dobles', 'Double points')} (2000 pts)</option>
+                </select>
+              </div>
+              <label class="flex items-center gap-2 pt-2 cursor-pointer">
+                <input type="checkbox" ${slide.mystery ? 'checked' : ''} onchange="STATE.creator.slides[${idx}].mystery=this.checked" class="rounded accent-[#1d4ed8]" />
+                <span class="font-bold text-slate-700">${edunixText('Imagen misteriosa (revelado gradual)', 'Mystery image (gradual reveal)')}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // VISTA 5: INFORMES DE PARTIDAS
+    function renderReportsView() {
+      return `
+        <div class="max-w-5xl w-full mx-auto px-4 sm:px-8 py-6 pb-24 md:pb-10 space-y-5 animate-pop-in">
+          <div>
+            <h1 class="font-kahoot text-2xl text-slate-900">${edunixText('Informes y Podios Recientes', 'Recent reports and podiums')}</h1>
+            <p class="text-xs sm:text-sm text-slate-500">${edunixText('Resultados detallados de tus partidas en Edunix.', 'Detailed results from your Edunix games.')}</p>
+          </div>
+
+          <div class="space-y-4">
+            ${STATE.reports.map(r => `
+              <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <span class="text-xs font-bold text-[#1d4ed8]">${escapeHTML(r.date)} • PIN ${escapeHTML(r.pin)}</span>
+                    <h2 class="font-kahoot text-lg text-slate-900 mt-0.5">${escapeHTML(r.title)}</h2>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="px-3.5 py-2 rounded-2xl bg-emerald-50 text-emerald-700 text-center">
+                      <p class="font-kahoot text-base">${r.accuracy}%</p>
+                      <p class="text-[10px] font-bold">Precisión</p>
+                    </div>
+                    <div class="px-3.5 py-2 rounded-2xl bg-blue-50 text-[#1d4ed8] text-center">
+                      <p class="font-kahoot text-base">#${r.playerRank}</p>
+                      <p class="text-[10px] font-bold">Tu Puesto</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-slate-100">
+                  ${r.podium.map((p, i) => `
+                    <div class="p-3 rounded-2xl bg-slate-50 flex items-center justify-between">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-6 h-6 rounded-lg font-kahoot text-xs flex items-center justify-center ${i === 0 ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-700'}">${i + 1}</span>
+                        ${renderAvatar(p.avatar, p.aura, 'w-8 h-8')}
+                        <span class="text-xs font-bold text-slate-900 truncate">${escapeHTML(p.name)}</span>
+                      </div>
+                      <span class="font-kahoot text-xs text-[#1d4ed8]">${p.score.toLocaleString()}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       8. OVERLAY PANTALLA COMPLETA: ARENA EN VIVO KAHOOT!
+       ========================================================================== */
+    function renderArenaOverlay() {
+      const a = STATE.arena;
+      if (!a.active) return '';
+
+      const quiz = STATE.kahoots.find(k => k.id === a.quizId) || STATE.kahoots[0];
+      const q = quiz.questions[a.qIndex] || quiz.questions[0];
+
+      const topBar = `
+        <div class="relative z-20 px-4 sm:px-6 py-3 bg-black/25 backdrop-blur-md border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-white">
+          <div class="flex items-center gap-2.5">
+            <span class="font-kahoot text-lg">Edunix</span>
+            <span class="font-mono-code text-xs font-bold px-2.5 py-0.5 rounded-lg bg-white/15">PIN ${escapeHTML(a.pin)}</span>
+          </div>
+
+          <div class="inline-flex p-1 rounded-xl bg-black/35 border border-white/15 text-[11px] font-bold">
+            ${[
+              { id: 'combined', label: edunixText('Vista Combinada', 'Combined view') },
+              { id: 'projector', label: edunixText('Proyector', 'Projector') },
+              { id: 'mobile', label: edunixText('Celular', 'Mobile') }
+            ].map(p => `
+              <button type="button" onclick="STATE.arena.perspective='${p.id}'; render();" class="px-2.5 py-1 rounded-lg transition ${a.perspective === p.id ? 'bg-white text-[#1d4ed8]' : 'text-blue-200 hover:text-white'}">${p.label}</button>
+            `).join('')}
+          </div>
+
+          <div class="flex items-center gap-2">
+            <select onchange="KahootAudio.setTrack(this.value); render();" class="bg-white/15 border border-white/20 rounded-xl px-2.5 py-1.5 text-xs font-bold text-white">
+              <option value="classic" class="text-slate-900" ${KahootAudio.track === 'classic' ? 'selected' : ''}>🎵 ${edunixText('Clásico', 'Classic')}</option>
+              <option value="disco" class="text-slate-900" ${KahootAudio.track === 'disco' ? 'selected' : ''}>🕺 Disco</option>
+              <option value="space" class="text-slate-900" ${KahootAudio.track === 'space' ? 'selected' : ''}>🚀 ${edunixText('Espacial', 'Space')}</option>
+              <option value="mute" class="text-slate-900" ${KahootAudio.track === 'mute' ? 'selected' : ''}>🔇 ${edunixText('Silencio', 'Mute')}</option>
+            </select>
+            <button type="button" onclick="exitArena()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-[#E21B3C] text-xs font-bold transition">${edunixText('Salir', 'Exit')}</button>
+          </div>
+        </div>
+      `;
+
+      const reactionsLayer = `
+        <div class="pointer-events-none fixed inset-0 z-30 overflow-hidden">
+          ${a.reactions.map(r => `<div style="left:${r.left}%; bottom:95px;" class="absolute text-3xl animate-reaction">${r.emoji}</div>`).join('')}
+        </div>
+      `;
+
+      // FASE 1: LOBBY
+      if (a.stage === 'lobby') {
+        return `
+          <div class="fixed inset-0 z-[100] kahoot-royal-bg text-white flex flex-col overflow-y-auto">
+            ${topBar}
+            ${reactionsLayer}
+            <div class="relative z-10 flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-between gap-6">
+              <!-- Barra PIN + QR + Empezar -->
+              <div class="bg-white text-slate-900 rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="bg-slate-100 px-4 py-2 rounded-2xl">
+                    <p class="text-[10px] font-bold uppercase text-slate-500">${edunixText('PIN del Juego', 'Game PIN')}</p>
+                    <span class="font-kahoot text-3xl sm:text-4xl text-slate-950 tracking-wider">${escapeHTML(a.pin)}</span>
+                  </div>
+                  <button type="button" onclick="STATE.qrModalOpen=true; render();" class="p-2.5 rounded-2xl border-2 border-slate-200 hover:border-[#1d4ed8] flex flex-col items-center gap-1">
+                    <svg width="34" height="34" viewBox="0 0 100 100">
+                      <rect x="6" y="6" width="28" height="28" fill="none" stroke="#1E1B4B" stroke-width="8"/>
+                      <rect x="66" y="6" width="28" height="28" fill="none" stroke="#1E1B4B" stroke-width="8"/>
+                      <rect x="6" y="66" width="28" height="28" fill="none" stroke="#1E1B4B" stroke-width="8"/>
+                      <rect x="44" y="44" width="16" height="16" fill="#1d4ed8"/>
+                    </svg>
+                    <span class="text-[9px] font-bold text-slate-500">QR</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                  <button type="button" onclick="STATE.arena.roomLocked=!STATE.arena.roomLocked; render();" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold hover:bg-slate-50">
+                    ${a.roomLocked ? edunixText('🔒 Bloqueada', '🔒 Locked') : edunixText('🔓 Abierta', '🔓 Open')}
+                  </button>
+                  <button type="button" onclick="startCountdownPhase()" class="k-btn-primary px-6 py-3 rounded-2xl bg-[#26890C] text-white font-kahoot text-sm">
+                    ${edunixText('Empezar', 'Start')} (${a.bots.length + 1}) →
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                ${a.perspective !== 'projector' ? `
+                  <div class="lg:col-span-5 bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-5 space-y-4">
+                    <div class="flex items-center gap-3.5 pb-3.5 border-b border-white/10">
+                      ${renderAvatar(a.player.avatar, a.player.aura, 'w-14 h-14')}
+                      <div class="flex-1 min-w-0">
+                        <span class="text-[10px] font-bold uppercase text-amber-300">${edunixText('¡Estás dentro! Tu apodo:', 'You’re in! Your nickname:')}</span>
+                        <input
+                          type="text"
+                          maxlength="20"
+                          value="${escapeHTML(a.player.nickname)}"
+                          oninput="STATE.arena.player.nickname=this.value"
+                          onchange="if(!this.value.trim()) STATE.arena.player.nickname='Jugador'; render();"
+                          class="mt-1 w-full rounded-xl px-3 py-1.5 text-sm font-kahoot bg-white/15 border border-white/25 text-white focus:outline-none"
+                        />
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2">
+                      ${AVATARS.map(av => `
+                        <button type="button" onclick="STATE.arena.player.avatar='${av.id}'; KahootAudio.click(); render();" class="p-1.5 rounded-xl border flex flex-col items-center gap-1 ${a.player.avatar === av.id ? 'bg-white/25 border-white' : 'bg-white/5 border-white/10'}">
+                          ${renderAvatar(av.id, 'standard', 'w-8 h-8')}
+                          <span class="text-[9px] truncate w-full text-center">${edunixLabel(av.name)}</span>
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+
+                <div class="${a.perspective === 'projector' ? 'lg:col-span-12' : 'lg:col-span-7'} bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-5 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <span class="font-kahoot text-sm">${edunixText('Jugadores en Sala', 'Players in room')} (${a.bots.length + 1})</span>
+                    <span class="text-xs text-emerald-300 font-bold animate-pulse">● ${edunixText('Esperando inicio...', 'Waiting to start...')}</span>
+                  </div>
+                  <div class="flex flex-wrap gap-2.5">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white text-slate-900 font-kahoot text-xs shadow">
+                      ${renderAvatar(a.player.avatar, a.player.aura, 'w-8 h-8')}
+                      <span>${escapeHTML(a.player.nickname)} (${edunixText('Tú', 'You')})</span>
+                    </div>
+                    ${a.bots.map(b => `
+                      <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white/15 text-white font-bold text-xs animate-pop-in">
+                        ${renderAvatar(b.avatar, b.aura, 'w-8 h-8')}
+                        <span>${escapeHTML(b.name)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+
+                  <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                    <span class="text-xs text-blue-200">${edunixText('Reacciones en vivo:', 'Live reactions:')}</span>
+                    <div class="flex gap-1.5">
+                      ${['🔥', '⚡', '👏', '🎯', '🎉'].map(em => `
+                        <button type="button" onclick="sendLiveReaction('${em}')" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-base">${em}</button>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // FASE 2: 3 - 2 - 1
+      if (a.stage === 'countdown') {
+        return `
+          <div class="fixed inset-0 z-[100] kahoot-royal-bg text-white flex flex-col">
+            ${topBar}
+            <div class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+              <span class="px-4 py-1.5 rounded-full bg-white/15 text-xs font-bold mb-6">${edunixText('Pregunta', 'Question')} ${a.qIndex + 1} ${edunixText('de', 'of')} ${quiz.questions.length}</span>
+              <div class="w-28 h-28 rounded-3xl bg-white text-[#1d4ed8] flex items-center justify-center shadow-2xl animate-spin-shape">
+                <span class="font-kahoot text-6xl">${a.countdownNum}</span>
+              </div>
+              <h2 class="font-kahoot text-2xl sm:text-3xl mt-8">${edunixText('¡Prepárate!', 'Get ready!')}</h2>
+            </div>
+          </div>
+        `;
+      }
+
+      // FASE 3: LECTURA DE PREGUNTA
+      if (a.stage === 'reading') {
+        return `
+          <div class="fixed inset-0 z-[100] bg-[#F2F2F2] text-slate-900 flex flex-col">
+            ${topBar}
+            <div class="flex-1 flex flex-col items-center justify-center p-6 max-w-3xl mx-auto text-center">
+              <span class="px-3.5 py-1 rounded-full bg-blue-100 text-[#1d4ed8] font-kahoot text-xs mb-4">${edunixText('Lee la pregunta', 'Read the question')}</span>
+              <h2 class="font-kahoot text-2xl sm:text-4xl text-slate-900 leading-tight">${escapeHTML(q.text)}</h2>
+              <div class="w-full max-w-md h-3 bg-slate-200 rounded-full overflow-hidden mt-8">
+                <div id="reading-bar" class="h-full bg-[#1d4ed8] transition-all duration-75" style="width:${a.readingProgress}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // FASE 4: PREGUNTA EN VIVO + 4 BOTONES GEOMÉTRICOS 3D
+      if (a.stage === 'question') {
+        const shapes = [
+          { cls: 'k-btn-red', svg: `<polygon points="14,3 25,23 3,23" fill="white"/>` },
+          { cls: 'k-btn-blue', svg: `<polygon points="14,2 26,14 14,26 2,14" fill="white"/>` },
+          { cls: 'k-btn-amber', svg: `<circle cx="14" cy="14" r="9" fill="white"/>` },
+          { cls: 'k-btn-green', svg: `<rect x="5" y="5" width="18" height="18" rx="2" fill="white"/>` }
+        ];
+        const blur = q.mystery ? Math.max(0, Math.round((a.timeLeft / Math.max(1, q.timeLimit)) * 12)) : 0;
+
+        return `
+          <div class="fixed inset-0 z-[100] bg-[#F2F2F2] text-slate-900 flex flex-col overflow-y-auto">
+            ${topBar}
+            <div class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-between gap-4">
+              <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 flex items-center justify-between gap-4">
+                <div class="w-16 h-16 rounded-full flex items-center justify-center font-kahoot text-2xl text-white shrink-0 ${a.timeLeft <= 5 ? 'bg-[#E21B3C] animate-urgent' : 'bg-[#1d4ed8]'}">
+                  ${a.timeLeft}
+                </div>
+                <div class="flex-1 text-center">
+                  ${q.points === 2000 ? `<span class="inline-block text-[10px] font-kahoot uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 mb-1">${edunixText('Puntos Dobles', 'Double points')} (2000 pts)</span>` : ''}
+                  <h2 class="font-kahoot text-lg sm:text-2xl text-slate-900">${escapeHTML(q.text)}</h2>
+                </div>
+                <div class="text-center px-3.5 py-2 rounded-2xl bg-slate-100 shrink-0">
+                  <p class="font-kahoot text-xl text-slate-900">${a.answeredCount}</p>
+                  <p class="text-[10px] font-bold text-slate-500">${edunixText('Respuestas', 'Answers')}</p>
+                </div>
+              </div>
+
+              ${(q.customImg || (q.visual && q.visual !== 'none')) ? `
+                <div class="max-w-md w-full mx-auto h-40 bg-white rounded-2xl border border-slate-200 p-3 flex items-center justify-center shadow-xs overflow-hidden" style="filter: blur(${blur}px); transition: filter 0.5s ease;">
+                  ${q.customImg ? `<img src="${escapeHTML(q.customImg)}" alt="Visual" class="max-h-full object-contain rounded" />` : (SLIDE_VISUALS[q.visual]?.svg || '')}
+                </div>
+              ` : ''}
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                ${q.options.map((opt, idx) => {
+                  const s = shapes[idx] || shapes[0];
+                  return `
+                    <button type="button" onclick="chooseAnswer(${idx})" class="${s.cls} min-h-[78px] sm:min-h-[90px] px-5 py-4 rounded-2xl text-white flex items-center gap-4 text-left transition">
+                      <span class="w-11 h-11 rounded-xl bg-black/15 flex items-center justify-center shrink-0">
+                        <svg width="24" height="24" viewBox="0 0 28 28">${s.svg}</svg>
+                      </span>
+                      <span class="font-kahoot text-base sm:text-lg flex-1">${escapeHTML(opt)}</span>
+                      <span class="hidden sm:inline-flex w-6 h-6 rounded bg-white/20 text-xs font-bold items-center justify-center">${idx + 1}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // FASE 5: ESPERA
+      if (a.stage === 'waiting') {
+        return `
+          <div class="fixed inset-0 z-[100] kahoot-royal-bg text-white flex flex-col">
+            ${topBar}
+            <div class="flex-1 flex flex-col items-center justify-center p-6 text-center animate-pop-in">
+              <div class="w-16 h-16 rounded-full border-4 border-white/25 border-t-white animate-spin mb-6"></div>
+              <h2 class="font-kahoot text-2xl sm:text-4xl">${edunixText('¿Fuiste demasiado rápido?', 'Were you too fast?')}</h2>
+              <p class="text-blue-200 text-sm mt-2">${edunixText('Esperando a los demás jugadores...', 'Waiting for the other players...')}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      // FASE 6: RESULTADO + GRÁFICA + MARCADOR
+      if (a.stage === 'result') {
+        const maxVal = Math.max(1, ...a.answerCounts);
+        const bars = ['bg-[#E21B3C]', 'bg-[#1368CE]', 'bg-[#D89E00]', 'bg-[#26890C]'];
+        const myRank = a.leaderboard.findIndex(x => x.isMe) + 1;
+
+        return `
+          <div class="fixed inset-0 z-[100] kahoot-arena-dark text-white flex flex-col overflow-y-auto">
+            ${topBar}
+            <div class="${a.lastCorrect ? 'bg-[#26890C]' : 'bg-[#E21B3C]'} py-4 px-6 text-center shadow-lg">
+              <h2 class="font-kahoot text-2xl sm:text-3xl">${a.lastCorrect ? edunixText('¡Correcto!', 'Correct!') : edunixText('Incorrecto', 'Incorrect')}</h2>
+              <p class="text-xs sm:text-sm font-bold text-white/90 mt-0.5">
+                ${a.lastCorrect
+                  ? `+${a.lastEarned.toLocaleString()} pts ${a.player.streak >= 2 ? `• 🔥 Racha x${a.player.streak}` : ''}`
+                  : `${edunixText('Respuesta correcta', 'Correct answer')}: ${escapeHTML(q.options[q.correctIndex])}`
+                }
+              </p>
+            </div>
+
+            <div class="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-5 bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-5">
+                <h3 class="font-kahoot text-xs uppercase tracking-wider text-blue-200 mb-4">${edunixText('Respuestas de la Sala', 'Room answers')}</h3>
+                <div class="grid gap-3 items-end h-44 pt-6 px-2" style="grid-template-columns: repeat(${Math.max(1, q.options.length)}, minmax(0, 1fr));">
+                  ${q.options.map((opt, idx) => {
+                    const c = a.answerCounts[idx] || 0;
+                    const pct = Math.max(14, Math.round((c / maxVal) * 100));
+                    const right = idx === q.correctIndex;
+                    return `
+                      <div class="flex flex-col items-center h-full justify-end gap-1.5">
+                        <span class="font-kahoot text-sm ${right ? 'text-emerald-300' : 'text-white/80'}">${c} ${right ? '✓' : ''}</span>
+                        <div class="w-full ${bars[idx] || 'bg-indigo-500'} rounded-t-xl transition-all duration-500 ${right ? 'ring-2 ring-white' : 'opacity-75'}" style="height:${pct}%"></div>
+                        <span class="text-[10px] font-semibold text-center line-clamp-1 w-full text-blue-100">${escapeHTML(opt)}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 bg-white text-slate-900 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-kahoot text-lg">${edunixText('Marcador Top 5', 'Top 5 scoreboard')}</h3>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-100 text-[#1d4ed8]">${edunixText('Tu puesto', 'Your rank')}: #${myRank}</span>
+                </div>
+                <div class="space-y-2">
+                  ${a.leaderboard.slice(0, 5).map((entry, idx) => `
+                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl ${entry.isMe ? 'bg-[#1d4ed8] text-white shadow' : 'bg-slate-100 text-slate-900'}">
+                      <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-6 h-6 rounded-lg font-kahoot text-xs flex items-center justify-center ${idx === 0 ? 'bg-amber-400 text-slate-950' : entry.isMe ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'}">${idx + 1}</span>
+                        ${renderAvatar(entry.avatar, entry.aura, 'w-8 h-8')}
+                        <span class="text-xs sm:text-sm font-bold truncate">${escapeHTML(entry.name)}</span>
+                      </div>
+                      <span class="font-kahoot text-xs sm:text-sm shrink-0">${entry.score.toLocaleString()} pts</span>
+                    </div>
+                  `).join('')}
+                </div>
+                <button type="button" onclick="advanceArena()" class="k-btn-primary w-full py-3.5 rounded-2xl bg-[#1d4ed8] text-white font-kahoot text-sm">
+                  ${a.qIndex + 1 < quiz.questions.length ? edunixText('Siguiente Pregunta →', 'Next question →') : edunixText('Ver Podio Final →', 'View final podium →')}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // FASE 7: PODIO FINAL
+      if (a.stage === 'podium') {
+        const top3 = a.leaderboard.slice(0, 3);
+        return `
+          <div class="fixed inset-0 z-[100] kahoot-royal-bg text-white flex flex-col overflow-y-auto">
+            ${topBar}
+            <div class="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-8 flex flex-col items-center justify-center text-center space-y-8">
+              <div>
+                <span class="px-4 py-1.5 rounded-full bg-amber-400 text-slate-950 font-kahoot text-xs uppercase">${edunixText('Podio Oficial', 'Final podium')} • ${escapeHTML(quiz.title)}</span>
+                <h2 class="font-kahoot text-3xl sm:text-4xl mt-3">${edunixText('¡Felicitaciones a los Ganadores!', 'Congratulations to the winners!')}</h2>
+              </div>
+
+              <div class="w-full max-w-xl grid grid-cols-3 gap-3 sm:gap-5 items-end pt-4">
+                <!-- 2do -->
+                <div class="flex flex-col items-center ${a.podiumStep >= 2 ? 'animate-podium-rise' : 'opacity-0'}">
+                  ${top3[1] ? `
+                    ${renderAvatar(top3[1].avatar, top3[1].aura, 'w-14 h-14')}
+                    <p class="text-xs font-bold mt-2 truncate max-w-full">${escapeHTML(top3[1].name)}</p>
+                    <p class="text-[11px] text-blue-200 mb-2">${top3[1].score.toLocaleString()} pts</p>
+                    <div class="w-full h-28 rounded-t-2xl bg-[#6D28D9] border-t-4 border-slate-300 flex items-center justify-center font-kahoot text-4xl shadow-xl">2</div>
+                  ` : ''}
+                </div>
+                <!-- 1ro -->
+                <div class="flex flex-col items-center ${a.podiumStep >= 3 ? 'animate-podium-rise' : 'opacity-0'}">
+                  ${top3[0] ? `
+                    ${renderAvatar(top3[0].avatar, top3[0].aura, 'w-16 h-16')}
+                    <p class="text-xs sm:text-sm font-kahoot text-amber-300 mt-2 truncate max-w-full">${escapeHTML(top3[0].name)}</p>
+                    <p class="text-xs text-blue-100 mb-2">${top3[0].score.toLocaleString()} pts</p>
+                    <div class="w-full h-40 rounded-t-2xl bg-[#5B21B6] border-t-4 border-amber-400 flex items-center justify-center font-kahoot text-5xl shadow-2xl">1</div>
+                  ` : ''}
+                </div>
+                <!-- 3ro -->
+                <div class="flex flex-col items-center ${a.podiumStep >= 1 ? 'animate-podium-rise' : 'opacity-0'}">
+                  ${top3[2] ? `
+                    ${renderAvatar(top3[2].avatar, top3[2].aura, 'w-12 h-12')}
+                    <p class="text-xs font-bold mt-2 truncate max-w-full">${escapeHTML(top3[2].name)}</p>
+                    <p class="text-[11px] text-blue-200 mb-2">${top3[2].score.toLocaleString()} pts</p>
+                    <div class="w-full h-22 rounded-t-2xl bg-[#7C3AED] border-t-4 border-amber-600 flex items-center justify-center font-kahoot text-3xl shadow-xl">3</div>
+                  ` : ''}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap justify-center gap-3 pt-4">
+                <button type="button" onclick="launchArena('${quiz.id}', '${escapeHTML(a.pin)}', STATE.arena.player)" class="k-btn-primary px-6 py-3 rounded-2xl bg-[#26890C] text-white font-kahoot text-xs sm:text-sm">
+                  Jugar de Nuevo
+                </button>
+                <button type="button" onclick="exitArena(); setView('reports');" class="px-6 py-3 rounded-2xl bg-white text-[#1d4ed8] font-kahoot text-xs sm:text-sm shadow">
+                  Ver Informe Completo
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function renderQRModal() {
+      if (!STATE.qrModalOpen) return '';
+      return `
+        <div class="fixed inset-0 z-[150] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="STATE.qrModalOpen=false; render();">
+          <div class="bg-white rounded-3xl max-w-sm w-full p-7 text-center space-y-4 shadow-2xl" onclick="event.stopPropagation()">
+            <span class="text-xs font-kahoot uppercase text-[#1d4ed8]">Escanea para unirte</span>
+            <p class="font-kahoot text-3xl text-slate-900">PIN ${escapeHTML(STATE.arena.pin)}</p>
+            <div class="w-52 h-52 mx-auto bg-white p-3 rounded-2xl border-2 border-slate-200">
+              <svg viewBox="0 0 100 100" class="w-full h-full">
+                <rect x="6" y="6" width="26" height="26" rx="4" fill="none" stroke="#1E1B4B" stroke-width="6"/>
+                <rect x="14" y="14" width="10" height="10" fill="#1d4ed8"/>
+                <rect x="68" y="6" width="26" height="26" rx="4" fill="none" stroke="#1E1B4B" stroke-width="6"/>
+                <rect x="76" y="14" width="10" height="10" fill="#1d4ed8"/>
+                <rect x="6" y="68" width="26" height="26" rx="4" fill="none" stroke="#1E1B4B" stroke-width="6"/>
+                <rect x="14" y="76" width="10" height="10" fill="#1d4ed8"/>
+                <rect x="42" y="42" width="16" height="16" rx="3" fill="#1d4ed8"/>
+                <rect x="44" y="14" width="10" height="10" fill="#1E1B4B"/>
+                <rect x="70" y="48" width="12" height="12" fill="#1E1B4B"/>
+                <rect x="46" y="72" width="12" height="12" fill="#1E1B4B"/>
+                <rect x="76" y="76" width="14" height="14" fill="#1d4ed8"/>
+              </svg>
+            </div>
+            <button type="button" onclick="STATE.qrModalOpen=false; render();" class="k-btn-primary w-full py-2.5 rounded-xl bg-[#1d4ed8] text-white font-kahoot text-xs">
+              Cerrar
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       9. ATADOS DE TECLADO (1-4 EN PREGUNTAS) Y RENDERIZADO MAESTRO
+       ========================================================================== */
+    window.addEventListener('keydown', (e) => {
+      if (!STATE.arena.active || STATE.arena.stage !== 'question') return;
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        const quiz = STATE.kahoots.find(k => k.id === STATE.arena.quizId);
+        const q = quiz && quiz.questions[STATE.arena.qIndex];
+        const idx = Number(e.key) - 1;
+        if (q && idx < q.options.length) {
+          chooseAnswer(idx);
+        }
+      }
+    });
+
+    function render() {
+      const root = document.getElementById('app');
+      if (!root) return;
+
+      let page = '';
+      switch (STATE.view) {
+        case 'online':
+          page = renderOnlineView();
+          break;
+        case 'discover':
+          page = renderDiscoverView();
+          break;
+        case 'library':
+          page = renderLibraryView();
+          break;
+        case 'creator':
+          page = renderCreatorView();
+          break;
+        case 'reports':
+          page = renderReportsView();
+          break;
+        case 'join':
+        default:
+          page = renderJoinView();
+          break;
+      }
+
+      root.innerHTML = `
+        ${renderNavbar()}
+        <main class="flex-1 flex flex-col">
+          ${page}
+        </main>
+        ${renderArenaOverlay()}
+        ${renderQRModal()}
+      `;
+    }
+
+    window.onload = function () {
+      render();
+      onlineInit();
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="online.js"></script>
+</body>
+</html>

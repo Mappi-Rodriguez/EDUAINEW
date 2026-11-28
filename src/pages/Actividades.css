@@ -1,0 +1,445 @@
+
+/* =========================================
+   EDUAI - TAREAS Y EVALUACIONES
+========================================= */
+
+/* BANNER PRINCIPAL */
+
+#root .eduai-cosmic .act-banner {
+  height: 220px;
+}
+
+.act-banner .mh-banner-content {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* TIPOGRAFÍA DEL BANNER */
+
+#root .eduai-cosmic .act-banner h1.mh-title,
+#root .eduai-cosmic .act-banner h1.mh-title * {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(30px, 3vw, 48px) !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  letter-spacing: -1.8px !important;
+  line-height: 1.2 !important;
+}
+
+#root .eduai-cosmic .act-banner h1.mh-title {
+  color: #f1faff !important;
+  text-shadow: 0 0 20px #a9eaff50;
+}
+
+#root .eduai-cosmic .act-banner .mh-title-accent {
+  background: linear-gradient(
+    110deg,
+    #c5ffff,
+    #80eaff,
+    #50c8ee
+  ) !important;
+
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}
+
+#root .eduai-cosmic .act-banner h2.mh-subtitle {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  color: #f1faff !important;
+}
+
+.act-banner .mh-title-line {
+  width: 240px;
+}
+
+/* ILUSTRACIÓN */
+
+.act-banner .mh-illustration {
+  width: 32%;
+  height: 180px;
+}
+
+.act-banner .mh-banner-image {
+  width: 100%;
+  height: 205px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px #8feaff60);
+  transition: filter 0.3s ease;
+}
+
+.act-banner:hover .mh-banner-image {
+  filter: drop-shadow(0 0 28px #8feaff90);
+}
+
+/* =========================================
+   CALENDARIO
+========================================= */
+
+#root .eduai-cosmic .edu-actividades .act-calendar {
+  background: linear-gradient(
+    135deg,
+    #fcfcff,
+    #e9e8fc,
+    #d5e5fc
+  ) !important;
+
+  border: 1px solid #c1edff !important;
+  border-radius: 20px !important;
+  padding: 20px !important;
+
+  box-shadow:
+    0 10px 30px #182d7030,
+    0 0 18px #92eaff35;
+}
+
+/* ENCABEZADO DEL MES */
+
+#root .eduai-cosmic .act-calendar-header {
+  position: relative;
+  overflow: hidden;
+
+  margin: -20px -20px 18px;
+  padding: 17px 14px;
+
+  border-radius: 19px 19px 0 0;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #55d9ed65,
+      transparent 75%
+    ),
+    linear-gradient(
+      115deg,
+      #152646,
+      #30538c,
+      #6945b5
+    );
+
+  border-bottom: 1px solid #8ceaff;
+
+  box-shadow: 0 4px 16px #344eaa35;
+}
+
+#root .eduai-cosmic .act-calendar-header h2 {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.5px !important;
+  color: #f1faff !important;
+  text-shadow: 0 0 12px #a5efff60;
+}
+
+/* FLECHAS DEL CALENDARIO */
+
+.act-calendar-header button {
+  background: #ffffff15;
+  border: 1px solid #ffffff25;
+  transition: all 0.25s ease;
+}
+
+.act-calendar-header button svg {
+  color: #d1faff !important;
+}
+
+.act-calendar-header button:hover {
+  background: #79eaff35 !important;
+  border-color: #9ceaff;
+  box-shadow: 0 0 12px #80eaff70;
+  transform: scale(1.08);
+}
+
+/* NOMBRES DE LOS DÍAS */
+
+#root .eduai-cosmic .act-weekdays > div {
+  color: #405e9a !important;
+  font-family: 'Sora', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  text-transform: capitalize;
+}
+
+/* CUADRÍCULA DE FECHAS */
+
+.act-days {
+  gap: 5px !important;
+}
+
+.act-days > div[title] {
+  min-height: 36px;
+  max-height: 58px;
+  border-radius: 10px !important;
+  transition: all 0.22s ease !important;
+}
+
+.act-days > div[title]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px #5379c840;
+}
+
+/* DÍAS SIN ACTIVIDADES */
+
+.act-days > div.text-gray-700 {
+  color: #35476c !important;
+}
+
+.act-days > div.text-gray-700:hover {
+  background: #b7d9ff75;
+  color: #234a91 !important;
+}
+
+/* DÍA ACTUAL */
+
+#root .eduai-cosmic .act-days > div.bg-eduai-primary {
+  background: linear-gradient(
+    135deg,
+    #3389df,
+    #7352d5
+  ) !important;
+
+  color: white !important;
+
+  border: 1px solid #a6edff;
+
+  box-shadow:
+    0 0 12px #629bff80,
+    0 4px 10px #526bd150 !important;
+
+  font-weight: 800 !important;
+}
+
+/* DÍAS CON ACTIVIDADES */
+
+.act-days > div.bg-amber-100 {
+  background: linear-gradient(
+    135deg,
+    #fff1c9,
+    #ffe2a2
+  ) !important;
+}
+
+/* =========================================
+   PRÓXIMAS ACTIVIDADES
+========================================= */
+
+#root .eduai-cosmic .act-upcoming {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 17px 20px !important;
+
+  background:
+    radial-gradient(
+      ellipse at 60% 0%,
+      #53d6e750,
+      transparent 80%
+    ),
+    linear-gradient(
+      115deg,
+      #152646,
+      #34558d,
+      #6945b5
+    ) !important;
+
+  border: 1px solid #9ceaff !important;
+  border-radius: 13px;
+
+  box-shadow: 0 0 15px #80eaff30;
+}
+
+#root .eduai-cosmic .act-upcoming h3 {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.5px !important;
+  color: #f0faff !important;
+}
+
+#root .eduai-cosmic .act-upcoming > span {
+  padding: 6px 12px;
+
+  background: #b6eaff20;
+  border: 1px solid #b6eaff35;
+  border-radius: 30px;
+
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #d0faff !important;
+}
+
+/* =========================================
+   TARJETA SIN TAREAS PENDIENTES
+========================================= */
+
+#root .eduai-cosmic .act-empty {
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #fcfcff,
+    #e8e7fc,
+    #d5e5fc
+  ) !important;
+
+  border: 1px solid #c2eaff !important;
+  border-radius: 18px !important;
+
+  padding: 38px 20px !important;
+
+  box-shadow: 0 8px 24px #253c8220;
+  transition: all 0.3s ease;
+}
+
+.act-empty:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px #253c8240;
+}
+
+.act-empty > svg {
+  color: #43b88e !important;
+  opacity: 1 !important;
+
+  width: 60px;
+  height: 60px;
+
+  padding: 8px;
+  border-radius: 50%;
+  background: #d5f5e9;
+
+  filter: drop-shadow(0 0 8px #74dcb750);
+}
+
+#root .eduai-cosmic .act-empty p {
+  color: #405478 !important;
+  font-weight: 600 !important;
+}
+
+/* ESTRELLAS DECORATIVAS */
+
+.act-empty::before,
+.act-empty::after {
+  position: absolute;
+  color: #7ba5e9;
+  pointer-events: none;
+  animation: actTwinkle 3s infinite alternate;
+}
+
+.act-empty::before {
+  content: '✦';
+  left: 16%;
+  top: 25%;
+  font-size: 22px;
+}
+
+.act-empty::after {
+  content: '✧';
+  right: 15%;
+  bottom: 24%;
+  font-size: 27px;
+  animation-delay: 1s;
+}
+
+@keyframes actTwinkle {
+  from {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 0.9;
+    transform: scale(1.1);
+  }
+}
+
+/* =========================================
+   BOTÓN EXCLUSIVO PARA DOCENTES
+========================================= */
+
+.act-teacher-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.act-new-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px 22px;
+
+  background: linear-gradient(
+    110deg,
+    #347fd5,
+    #7751d8
+  );
+
+  color: white;
+  font-weight: 700;
+  border: 1px solid #9ceaff;
+  border-radius: 12px;
+
+  box-shadow: 0 4px 16px #5274d650;
+  transition: all 0.25s ease;
+}
+
+.act-new-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px #8ceaff80;
+}
+
+/* =========================================
+   ADAPTACIÓN A PANTALLAS PEQUEÑAS
+========================================= */
+
+@media (max-width: 768px) {
+
+  #root .eduai-cosmic .act-banner {
+    height: auto;
+    min-height: 190px;
+  }
+
+  #root .eduai-cosmic .act-banner h1.mh-title,
+  #root .eduai-cosmic .act-banner h1.mh-title * {
+    font-size: 30px !important;
+    letter-spacing: -1px !important;
+  }
+
+  .act-banner .mh-banner-image {
+    height: 160px;
+  }
+
+  .act-banner .mh-illustration {
+    height: 150px;
+  }
+
+  #root .eduai-cosmic .act-banner h2.mh-subtitle {
+    font-size: 15px !important;
+  }
+
+  #root .eduai-cosmic .act-upcoming h3 {
+    font-size: 15px !important;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .act-banner .mh-illustration {
+    width: 90%;
+    margin-top: 15px;
+  }
+
+  .act-banner .mh-title-line {
+    width: 180px;
+  }
+
+  .act-days > div[title] {
+    min-height: 28px;
+  }
+}

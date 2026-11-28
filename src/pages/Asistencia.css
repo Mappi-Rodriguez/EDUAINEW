@@ -1,0 +1,807 @@
+/* ========================================
+   EDUAI - ASISTENCIA
+======================================== */
+
+.edu-asistencia {
+  font-family: 'Sora', sans-serif;
+}
+
+/* BANNER COMPACTO */
+
+#root .eduai-cosmic .edu-asistencia .as-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  height: 160px;
+  min-height: 160px;
+  padding: 25px 40px;
+
+  display: flex;
+  align-items: center;
+
+  border-radius: 24px;
+  border: 1px solid #a0eaff;
+
+  background:
+    radial-gradient(
+      ellipse at 65% 0%,
+      #51cbe599,
+      transparent 60%
+    ),
+    linear-gradient(
+      115deg,
+      #142344,
+      #254c83 48%,
+      #6843b1
+    ) !important;
+
+  box-shadow:
+    0 0 20px #79dfff99,
+    0 10px 30px #243c8055;
+}
+
+.as-content {
+  position: relative;
+  z-index: 3;
+}
+
+/* TITULO */
+
+#root .eduai-cosmic .edu-asistencia h1.as-title {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(32px, 4vw, 50px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -1.5px !important;
+
+  background: linear-gradient(
+    100deg,
+    #ffffff,
+    #a7f3ff,
+    #5ad9f5
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  margin: 0;
+
+  text-shadow: 0 0 20px #a9eaff33;
+}
+
+/* LINEA LUMINOSA */
+
+.as-line {
+  width: 145px;
+  height: 4px;
+  margin-top: 12px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    90deg,
+    #67e8f9,
+    #c2b0ff,
+    transparent
+  );
+
+  box-shadow: 0 0 12px #83eaff;
+}
+
+/* IMAGEN PNG */
+
+.as-illustration {
+  position: absolute;
+  right: 35px;
+  bottom: 0;
+
+  width: 40%;
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  pointer-events: none;
+  z-index: 2;
+}
+
+.as-illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 15px #8ceaff66);
+
+  animation: asFloat 5s ease-in-out infinite;
+}
+
+@keyframes asFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* ESTRELLAS */
+
+.as-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.as-stars span {
+  position: absolute;
+  color: #d5f8ff;
+
+  text-shadow:
+    0 0 8px #ffffff,
+    0 0 18px #64ddff;
+
+  animation: asTwinkle 3s ease-in-out infinite;
+}
+
+.as-stars span:nth-child(1) {
+  top: 15%;
+  left: 43%;
+  font-size: 20px;
+}
+
+.as-stars span:nth-child(2) {
+  top: 12%;
+  right: 8%;
+  font-size: 23px;
+  animation-delay: .5s;
+}
+
+.as-stars span:nth-child(3) {
+  bottom: 15%;
+  right: 42%;
+  font-size: 18px;
+  animation-delay: 1s;
+}
+
+.as-stars span:nth-child(4) {
+  bottom: 12%;
+  right: 5%;
+  font-size: 22px;
+}
+
+.as-stars span:nth-child(5) {
+  top: 40%;
+  right: 32%;
+  font-size: 12px;
+  animation-delay: 1.5s;
+}
+
+.as-stars span:nth-child(6) {
+  bottom: 15%;
+  left: 33%;
+  font-size: 14px;
+  animation-delay: .8s;
+}
+
+@keyframes asTwinkle {
+  0%, 100% {
+    opacity: .45;
+    transform: scale(.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* ========================================
+   FILTROS DE CLASE Y FECHA
+======================================== */
+
+#root .eduai-cosmic .edu-asistencia
+section:has(> label > select) {
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #e5e6ff,
+    #d2eaff
+  ) !important;
+
+  border: 1px solid #d4f3ff !important;
+  border-radius: 22px !important;
+
+  padding: 22px !important;
+
+  box-shadow: 0 5px 20px #263b7133;
+
+  transition: box-shadow .35s ease;
+}
+
+#root .eduai-cosmic .edu-asistencia
+section:has(> label > select):hover {
+  box-shadow: 0 0 20px #9deaff88;
+}
+
+/* SELECTOR DE CLASE Y FECHA */
+
+#root .edu-asistencia label > select,
+#root .edu-asistencia label > span:has(input) {
+  background: #ffffff !important;
+
+  border: 1px solid #d7dff3 !important;
+  border-radius: 13px !important;
+
+  color: #233554 !important;
+
+  min-height: 46px;
+
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+#root .edu-asistencia label > select:hover,
+#root .edu-asistencia label > span:has(input):hover {
+  border-color: #9da7ed !important;
+  box-shadow: 0 0 12px #8ceaff66;
+}
+
+#root .edu-asistencia label > select:focus,
+#root .edu-asistencia label > span:focus-within {
+  outline: none !important;
+
+  border-color: #64cfe9 !important;
+
+  box-shadow:
+    0 0 0 3px #9eeaff44,
+    0 0 15px #a6caff55;
+}
+
+/* ========================================
+   INFORMACION DE LA CLASE
+======================================== */
+
+#root .eduai-cosmic .edu-asistencia
+section.space-y-4 > div:first-child {
+  background: linear-gradient(
+    120deg,
+    #19294d,
+    #304e85,
+    #49317f
+  ) !important;
+
+  border: 1px solid #91dfff;
+  border-radius: 20px;
+
+  padding: 20px 24px;
+
+  box-shadow: 0 0 15px #8ddfff55;
+}
+
+#root .eduai-cosmic .edu-asistencia
+section.space-y-4 > div:first-child h2 {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 23px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+#root .eduai-cosmic .edu-asistencia
+section.space-y-4 > div:first-child p {
+  color: #d6e6ff !important;
+}
+
+/* ========================================
+   CONTADORES REALES DE ASISTENCIA
+======================================== */
+
+#root .edu-asistencia
+section.space-y-4 > div:first-child span.rounded-full {
+  padding: 9px 15px !important;
+
+  border: 1px solid #ffffff88;
+
+  font-weight: 700;
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+/* PRESENTES */
+
+#root .edu-asistencia
+section.space-y-4 > div:first-child span.bg-green-50 {
+  background: #e2ffef !important;
+  color: #16834e !important;
+}
+
+#root .edu-asistencia
+section.space-y-4 > div:first-child span.bg-green-50:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 18px #64eeb7;
+}
+
+/* TARDANZAS */
+
+#root .edu-asistencia
+section.space-y-4 > div:first-child span.bg-amber-50 {
+  background: #fff2d8 !important;
+  color: #b36a14 !important;
+}
+
+#root .edu-asistencia
+section.space-y-4 > div:first-child span.bg-amber-50:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 18px #ffcf76;
+}
+
+/* FALTAS */
+
+#root .edu-asistencia
+section.space-y-4 > div:first-child span.bg-red-50 {
+  background: #ffe4e9 !important;
+  color: #c32c50 !important;
+}
+
+#root .edu-asistencia
+section.space-y-4 > div:first-child span.bg-red-50:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 18px #ff91a9;
+}
+
+/* ========================================
+   HISTORIAL DE ASISTENCIA
+======================================== */
+
+#root .eduai-cosmic .edu-asistencia
+section.space-y-4 > section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #e9eaff,
+    #d5e5ff
+  ) !important;
+
+  border: 1px solid #c7eaff !important;
+  border-radius: 22px !important;
+
+  padding: 24px !important;
+
+  box-shadow: 0 6px 18px #253b7033;
+}
+
+#root .eduai-cosmic .edu-asistencia
+section.space-y-4 > section h3 {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #263b65 !important;
+}
+
+/* CURVA DECORATIVA */
+
+#root .edu-asistencia
+section.space-y-4 > section::before {
+  content: "";
+
+  position: absolute;
+  width: 210px;
+  height: 210px;
+
+  right: -65px;
+  bottom: -150px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #a18af355,
+    #61cfff66
+  );
+
+  pointer-events: none;
+  z-index: -1;
+
+  transition: transform .4s ease;
+}
+
+#root .edu-asistencia
+section.space-y-4 > section:hover::before {
+  transform: scale(1.3);
+}
+
+/* DIAS GUARDADOS */
+
+#root .eduai-cosmic .edu-asistencia
+button[aria-pressed] {
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #e6eaff
+  ) !important;
+
+  border: 1px solid #b9d8ff !important;
+  border-radius: 13px !important;
+
+  color: #24365c !important;
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    background .35s ease;
+}
+
+#root .eduai-cosmic .edu-asistencia
+button[aria-pressed]:hover,
+#root .eduai-cosmic .edu-asistencia
+button[aria-pressed="true"] {
+  background: linear-gradient(
+    125deg,
+    #19365f,
+    #3466a4,
+    #7364c8
+  ) !important;
+
+  border-color: #a0f4ff !important;
+  color: white !important;
+
+  box-shadow: 0 0 15px #83eaff88;
+}
+
+#root .edu-asistencia
+button[aria-pressed]:hover {
+  transform: translateY(-4px);
+}
+
+#root .edu-asistencia
+button[aria-pressed]:hover span,
+#root .edu-asistencia
+button[aria-pressed="true"] span {
+  color: white !important;
+}
+
+/* ========================================
+   CANTIDAD DE ALUMNOS
+======================================== */
+
+#root .eduai-cosmic .edu-asistencia
+section.space-y-4 > div > p:has(> svg.lucide-users) {
+  background: #e8edff;
+
+  color: #24365c !important;
+
+  border: 1px solid #d3eaff;
+  border-radius: 13px;
+
+  padding: 12px 18px;
+
+  font-weight: 600;
+}
+
+/* ========================================
+   MARCAR TODOS PRESENTES
+======================================== */
+
+#root .eduai-cosmic .edu-asistencia
+button:has(> svg.lucide-check-check) {
+  background: linear-gradient(
+    135deg,
+    #e5fff3,
+    #c9f5e5
+  ) !important;
+
+  border: 1px solid #8ae1bd !important;
+  border-radius: 13px !important;
+
+  color: #18794e !important;
+
+  padding: 12px 20px !important;
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    background .3s ease;
+}
+
+#root .edu-asistencia
+button:has(> svg.lucide-check-check):not(:disabled):hover {
+  background: linear-gradient(
+    135deg,
+    #b9ffe1,
+    #80eac5
+  ) !important;
+
+  box-shadow: 0 0 18px #73efb9;
+
+  transform: translateY(-3px);
+}
+
+/* ========================================
+   ESTADO SIN ESTUDIANTES
+======================================== */
+
+#root .eduai-cosmic .edu-asistencia
+p.border-dashed {
+  background: linear-gradient(
+    125deg,
+    #ffffff,
+    #eceaff,
+    #d5eaff
+  ) !important;
+
+  color: #435477 !important;
+
+  border: 1px solid #d4edff !important;
+  border-radius: 22px !important;
+
+  padding: 35px 25px !important;
+
+  font-weight: 500;
+
+  box-shadow: 0 6px 20px #253b7033;
+}
+
+/* ========================================
+   LISTA REAL DE ESTUDIANTES
+======================================== */
+
+#root .eduai-cosmic .edu-asistencia
+div.divide-y {
+  display: grid;
+  gap: 12px;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#root .eduai-cosmic .edu-asistencia
+div.divide-y > div {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #ebedff,
+    #d4e4ff
+  ) !important;
+
+  border: 1px solid #c7eaff !important;
+  border-radius: 18px !important;
+
+  padding: 18px 22px !important;
+
+  box-shadow: 0 5px 15px #253b7033;
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    background .35s ease;
+}
+
+#root .edu-asistencia div.divide-y > div::before {
+  content: "";
+
+  position: absolute;
+  width: 160px;
+  height: 160px;
+
+  right: -55px;
+  bottom: -110px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #a18af366,
+    #61cfff66
+  );
+
+  pointer-events: none;
+  z-index: -1;
+
+  transition: transform .4s ease;
+}
+
+/* HOVER CELESTE */
+
+#root .eduai-cosmic .edu-asistencia
+div.divide-y > div:hover {
+  background: linear-gradient(
+    135deg,
+    #f1ffff,
+    #c8edf8,
+    #d2d5ff
+  ) !important;
+
+  border-color: #8af5ff !important;
+
+  box-shadow:
+    0 0 12px #79eaff,
+    0 0 25px #61dfff55;
+
+  transform: translateY(-3px);
+}
+
+#root .edu-asistencia
+div.divide-y > div:hover::before {
+  transform: scale(1.5);
+}
+
+/* NOMBRES OSCUROS DURANTE EL HOVER */
+
+#root .eduai-cosmic .edu-asistencia
+div.divide-y > div:hover p {
+  color: #202938 !important;
+}
+
+/* SELECTOR DE ASISTENCIA */
+
+#root .edu-asistencia
+div.divide-y select {
+  border-radius: 12px !important;
+
+  min-width: 155px;
+
+  transition:
+    box-shadow .3s ease,
+    transform .3s ease;
+}
+
+#root .edu-asistencia
+div.divide-y select:hover {
+  box-shadow: 0 0 12px #8ceaff99;
+}
+
+#root .edu-asistencia
+div.divide-y select:focus-visible {
+  outline: 2px solid #64cfe9;
+  outline-offset: 2px;
+}
+
+/* ========================================
+   BOTON GUARDAR ASISTENCIA
+======================================== */
+
+#root .eduai-cosmic .edu-asistencia
+section.space-y-4 > button {
+  background: linear-gradient(
+    120deg,
+    #426de3,
+    #7452d9,
+    #9756e3
+  ) !important;
+
+  border: 1px solid #b1dfff !important;
+  border-radius: 14px !important;
+
+  color: white !important;
+
+  padding: 14px 25px !important;
+
+  box-shadow: 0 5px 15px #5145bc55;
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    background .35s ease;
+}
+
+#root .edu-asistencia
+section.space-y-4 > button:not(:disabled):hover {
+  background: linear-gradient(
+    120deg,
+    #244d9e,
+    #526bdc,
+    #8c54df
+  ) !important;
+
+  box-shadow:
+    0 0 15px #83eaff,
+    0 0 25px #9b80ff80;
+
+  transform: translateY(-4px);
+}
+
+#root .edu-asistencia button:disabled {
+  opacity: .5 !important;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ========================================
+   MODO OSCURO
+======================================== */
+
+#root .eduai-cosmic.dark .edu-asistencia
+section:has(> label > select),
+.dark #root .eduai-cosmic .edu-asistencia
+section:has(> label > select),
+
+#root .eduai-cosmic.dark .edu-asistencia
+section.space-y-4 > section,
+.dark #root .eduai-cosmic .edu-asistencia
+section.space-y-4 > section,
+
+#root .eduai-cosmic.dark .edu-asistencia
+p.border-dashed,
+.dark #root .eduai-cosmic .edu-asistencia
+p.border-dashed,
+
+#root .eduai-cosmic.dark .edu-asistencia
+div.divide-y > div,
+.dark #root .eduai-cosmic .edu-asistencia
+div.divide-y > div {
+  background: linear-gradient(
+    135deg,
+    #192b4c,
+    #303f70,
+    #48346e
+  ) !important;
+
+  border-color: #6c83bd !important;
+  color: white !important;
+}
+
+.dark .edu-asistencia
+section.space-y-4 > section h3 {
+  color: white !important;
+}
+
+.dark .edu-asistencia label > select,
+.dark .edu-asistencia label > span:has(input) {
+  background: #172944 !important;
+  color: white !important;
+  border-color: #52668e !important;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+  #root .eduai-cosmic .edu-asistencia .as-banner {
+    height: 145px;
+    min-height: 145px;
+    padding: 20px;
+  }
+
+  #root .eduai-cosmic .edu-asistencia h1.as-title {
+    font-size: 30px !important;
+  }
+
+  .as-illustration {
+    width: 45%;
+    right: 0;
+  }
+
+  .as-line {
+    width: 100px;
+  }
+
+  #root .edu-asistencia div.divide-y select {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-asistencia *,
+  .edu-asistencia *::before,
+  .edu-asistencia *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

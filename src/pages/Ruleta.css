@@ -1,0 +1,764 @@
+/* ========================================
+   EDUAI - RULETA DE ESTUDIANTES
+======================================== */
+
+.edu-ruleta {
+  font-family: 'Sora', sans-serif;
+}
+
+/* BANNER COMPACTO */
+
+#root .eduai-cosmic .edu-ruleta .ru-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  height: 145px;
+  min-height: 145px;
+  padding: 25px 40px;
+
+  display: flex;
+  align-items: center;
+
+  border-radius: 24px;
+  border: 1px solid #a0eaff;
+
+  background:
+    radial-gradient(
+      ellipse at 70% 0%,
+      #51cbe599,
+      transparent 60%
+    ),
+    linear-gradient(
+      115deg,
+      #142344,
+      #254c83 48%,
+      #6843b1
+    ) !important;
+
+  box-shadow:
+    0 0 20px #79dfff99,
+    0 10px 30px #243c8055;
+}
+
+.ru-content {
+  position: relative;
+  z-index: 3;
+}
+
+/* TITULO */
+
+#root .eduai-cosmic .edu-ruleta h1.ru-title,
+#root .eduai-cosmic .edu-ruleta h1.ru-title span {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(26px, 3.5vw, 46px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -1.5px !important;
+  line-height: 1.2 !important;
+  margin: 0;
+}
+
+#root .eduai-cosmic .edu-ruleta h1.ru-title {
+  color: white !important;
+}
+
+#root .eduai-cosmic .edu-ruleta h1.ru-title span {
+  background: linear-gradient(
+    100deg,
+    #ffffff,
+    #a7f3ff,
+    #5ad9f5
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* LINEA LUMINOSA */
+
+.ru-line {
+  width: 180px;
+  height: 4px;
+  margin-top: 12px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    90deg,
+    #67e8f9,
+    #c2b0ff,
+    transparent
+  );
+
+  box-shadow: 0 0 12px #83eaff;
+}
+
+/* ESTRELLAS */
+
+.ru-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ru-stars span {
+  position: absolute;
+  color: #d5f8ff;
+
+  text-shadow:
+    0 0 8px #ffffff,
+    0 0 18px #64ddff;
+
+  animation: ruTwinkle 3s ease-in-out infinite;
+}
+
+.ru-stars span:nth-child(1) {
+  top: 15%;
+  right: 25%;
+  font-size: 22px;
+}
+
+.ru-stars span:nth-child(2) {
+  top: 12%;
+  right: 8%;
+  font-size: 28px;
+  animation-delay: .5s;
+}
+
+.ru-stars span:nth-child(3) {
+  bottom: 15%;
+  right: 32%;
+  font-size: 18px;
+  animation-delay: 1s;
+}
+
+.ru-stars span:nth-child(4) {
+  bottom: 12%;
+  right: 5%;
+  font-size: 22px;
+}
+
+.ru-stars span:nth-child(5) {
+  top: 40%;
+  right: 18%;
+  font-size: 15px;
+  animation-delay: 1.5s;
+}
+
+.ru-stars span:nth-child(6) {
+  bottom: 15%;
+  right: 14%;
+  font-size: 14px;
+  animation-delay: .8s;
+}
+
+@keyframes ruTwinkle {
+  0%, 100% {
+    opacity: .45;
+    transform: scale(.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL DE LA RULETA
+======================================== */
+
+#root .eduai-cosmic .edu-ruleta
+> div.grid > section {
+  position: relative;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      #4561a855,
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #152443,
+      #293f75 50%,
+      #49317f
+    ) !important;
+
+  border: 1px solid #91dfff !important;
+  border-radius: 26px !important;
+
+  box-shadow:
+    0 0 20px #8ddfff66,
+    0 10px 30px #172d6955;
+
+  padding: 30px !important;
+}
+
+/* ========================================
+   SELECTOR DE CLASE
+======================================== */
+
+#root .eduai-cosmic .edu-ruleta
+> div.grid > section label {
+  color: #e3edff !important;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#root .eduai-cosmic .edu-ruleta select {
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #edf0ff
+  ) !important;
+
+  color: #24365c !important;
+
+  border: 1px solid #b9d8ff !important;
+  border-radius: 13px !important;
+
+  min-height: 48px;
+
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+#root .eduai-cosmic .edu-ruleta select:hover {
+  border-color: #8af5ff !important;
+
+  box-shadow:
+    0 0 12px #79eaff,
+    0 0 20px #61dfff55;
+}
+
+#root .eduai-cosmic .edu-ruleta select:focus {
+  outline: none !important;
+
+  border-color: #8af5ff !important;
+
+  box-shadow:
+    0 0 0 3px #9eeaff44,
+    0 0 15px #a6caff55;
+}
+
+/* ========================================
+   RULETA - BORDE NEON
+======================================== */
+
+#root .eduai-cosmic .edu-ruleta
+div.aspect-square.rounded-full {
+  border: 8px solid #c6f5ff !important;
+
+  box-shadow:
+    0 0 0 5px #5c8bd7,
+    0 0 0 9px #9e8bff55,
+    0 0 22px #75eaff,
+    0 0 45px #8b6aff99,
+    inset 0 0 25px #15234455 !important;
+}
+
+/* RULETA SIN PARTICIPANTES */
+
+#root .eduai-cosmic .edu-ruleta
+div.aspect-square.rounded-full[style*="rgb(226, 232, 240)"] {
+  background: conic-gradient(
+    #344b80,
+    #51478e,
+    #344b80,
+    #51478e,
+    #344b80,
+    #51478e,
+    #344b80
+  ) !important;
+}
+
+/* ESPACIO ALREDEDOR DE LA RULETA */
+
+#root .edu-ruleta
+div.relative.mx-auto.mt-8 {
+  margin-top: 45px !important;
+  margin-bottom: 35px !important;
+}
+
+/* NOMBRES DENTRO DE LA RULETA */
+
+#root .eduai-cosmic .edu-ruleta
+div.aspect-square.rounded-full > span {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+
+  color: white !important;
+
+  text-shadow: 0 2px 4px #00000066;
+}
+
+/* CENTRO DE LA RULETA */
+
+#root .eduai-cosmic .edu-ruleta
+div.aspect-square.rounded-full > div.rounded-full {
+  width: 48px !important;
+  height: 48px !important;
+
+  background: radial-gradient(
+    circle at 35% 30%,
+    #c2faff,
+    #6d8de8 45%,
+    #26396b
+  ) !important;
+
+  border: 4px solid #e3faff !important;
+
+  box-shadow:
+    0 0 15px #7deaff,
+    0 0 25px #a38aff99;
+}
+
+/* FLECHA INDICADORA */
+
+#root .eduai-cosmic .edu-ruleta
+div.relative.mx-auto.mt-8 > div:first-child {
+  border-top-color: #b5f7ff !important;
+
+  border-left-width: 16px !important;
+  border-right-width: 16px !important;
+  border-top-width: 28px !important;
+
+  top: -16px !important;
+
+  filter:
+    drop-shadow(0 0 5px #ffffff)
+    drop-shadow(0 0 9px #67e8f9);
+}
+
+/* ========================================
+   BOTON GIRAR RULETA
+======================================== */
+
+#root .eduai-cosmic .edu-ruleta
+div.text-center > button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  min-width: 200px;
+
+  padding: 15px 35px !important;
+
+  background: linear-gradient(
+    120deg,
+    #3479df,
+    #6857e0,
+    #9c59e4
+  ) !important;
+
+  background-size: 200% 200% !important;
+
+  color: #ffffff !important;
+
+  border: 1px solid #b5efff !important;
+  border-radius: 15px !important;
+
+  font-size: 16px;
+  font-weight: 800;
+
+  box-shadow:
+    0 0 12px #83eaff55,
+    0 6px 20px #111d5555;
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    background-position .5s ease;
+}
+
+/* REFLEJO ANIMADO */
+
+#root .edu-ruleta
+div.text-center > button::after {
+  content: "";
+
+  position: absolute;
+
+  top: -50%;
+  left: -80%;
+
+  width: 45%;
+  height: 200%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff77,
+    transparent
+  );
+
+  transform: skewX(-25deg);
+
+  pointer-events: none;
+
+  transition: left .65s ease;
+}
+
+#root .eduai-cosmic .edu-ruleta
+div.text-center > button:not(:disabled):hover {
+  background-position: 100% 100% !important;
+
+  transform: translateY(-4px) scale(1.04);
+
+  box-shadow:
+    0 0 15px #83eaff,
+    0 0 30px #9b80ff99;
+}
+
+#root .edu-ruleta
+div.text-center > button:not(:disabled):hover::after {
+  left: 150%;
+}
+
+#root .edu-ruleta
+div.text-center > button:not(:disabled):active {
+  transform: scale(.97);
+}
+
+#root .edu-ruleta button:disabled {
+  opacity: .5 !important;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ========================================
+   ESTUDIANTE GANADOR
+======================================== */
+
+#root .eduai-cosmic .edu-ruleta
+p[aria-live="polite"] {
+  color: #c3faff !important;
+
+  font-size: 22px !important;
+  font-weight: 800 !important;
+
+  text-shadow: 0 0 15px #83eaff88;
+}
+
+#root .edu-ruleta
+p[aria-live="polite"]:not(:empty) {
+  background: linear-gradient(
+    120deg,
+    #ffffff15,
+    #a18aff30
+  );
+
+  border: 1px solid #a0efff;
+  border-radius: 16px;
+
+  padding: 18px;
+
+  box-shadow: 0 0 20px #83eaff55;
+
+  animation: ruWinner .5s ease-out;
+}
+
+@keyframes ruWinner {
+  from {
+    opacity: 0;
+    transform: scale(.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ========================================
+   PARTICIPANTES Y ORDEN DE SALIDA
+======================================== */
+
+#root .eduai-cosmic .edu-ruleta
+div.space-y-5 > section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #e9eaff,
+    #d5e5ff
+  ) !important;
+
+  border: 1px solid #c7eaff !important;
+  border-radius: 23px !important;
+
+  padding: 24px !important;
+
+  box-shadow: 0 6px 18px #253b7033;
+
+  transition:
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+#root .eduai-cosmic .edu-ruleta
+div.space-y-5 > section:hover {
+  border-color: #9deaff !important;
+
+  box-shadow:
+    0 0 15px #83eaff88,
+    0 8px 20px #253b7033;
+}
+
+/* TITULOS DE LOS PANELES */
+
+#root .eduai-cosmic .edu-ruleta
+div.space-y-5 > section h2 {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+
+  color: #24365c !important;
+}
+
+#root .eduai-cosmic .edu-ruleta
+div.space-y-5 > section h2 svg {
+  color: #6959df !important;
+}
+
+/* CURVA DECORATIVA */
+
+#root .edu-ruleta
+div.space-y-5 > section::before {
+  content: "";
+
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  right: -75px;
+  bottom: -125px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #a18af366,
+    #61cfff66
+  );
+
+  z-index: -1;
+  pointer-events: none;
+
+  transition: transform .45s ease;
+}
+
+#root .edu-ruleta
+div.space-y-5 > section:hover::before {
+  transform: scale(1.5);
+}
+
+/* ========================================
+   LISTA DE ESTUDIANTES
+======================================== */
+
+#root .eduai-cosmic .edu-ruleta
+:is(ul, ol) > li {
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #e5eaff
+  ) !important;
+
+  color: #24365c !important;
+
+  border: 1px solid #d1e1fa;
+  border-radius: 12px !important;
+
+  padding: 12px 14px !important;
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    background .35s ease;
+}
+
+/* HOVER CELESTE */
+
+#root .eduai-cosmic .edu-ruleta
+:is(ul, ol) > li:hover {
+  background: linear-gradient(
+    135deg,
+    #f1ffff,
+    #b5edf8,
+    #c2c8ff
+  ) !important;
+
+  border-color: #8af5ff !important;
+
+  box-shadow:
+    0 0 10px #79eaff,
+    0 4px 12px #61dfff55;
+
+  transform: translateX(3px);
+}
+
+/* CONSERVAR LETRAS OSCURAS */
+
+#root .eduai-cosmic .edu-ruleta
+:is(ul, ol) > li:hover {
+  color: #202938 !important;
+}
+
+/* NUMERO DEL ORDEN DE SALIDA */
+
+#root .eduai-cosmic .edu-ruleta
+ol > li > span:first-child {
+  background: linear-gradient(
+    135deg,
+    #5368e7,
+    #8545dc
+  ) !important;
+
+  color: white !important;
+
+  box-shadow: 0 3px 8px #7655d755;
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+#root .edu-ruleta
+ol > li:hover > span:first-child {
+  transform: rotate(-10deg) scale(1.1);
+
+  box-shadow: 0 0 12px #83eaff;
+}
+
+/* ========================================
+   SCROLLBAR DE PARTICIPANTES
+======================================== */
+
+.edu-ruleta :is(ul, ol) {
+  scrollbar-width: thin;
+  scrollbar-color: #8b8de2 transparent;
+}
+
+.edu-ruleta :is(ul, ol)::-webkit-scrollbar {
+  width: 6px;
+}
+
+.edu-ruleta :is(ul, ol)::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    #65c9ed,
+    #8c69e4
+  );
+
+  border-radius: 10px;
+}
+
+/* MENSAJES DEL PANEL PRINCIPAL */
+
+#root .eduai-cosmic .edu-ruleta
+> div.grid > section > p:not([role="alert"]) {
+  color: #dce8ff !important;
+}
+
+/* ========================================
+   MODO OSCURO
+======================================== */
+
+#root .eduai-cosmic.dark .edu-ruleta
+div.space-y-5 > section,
+
+.dark #root .eduai-cosmic .edu-ruleta
+div.space-y-5 > section {
+  background: linear-gradient(
+    135deg,
+    #192b4c,
+    #303f70,
+    #48346e
+  ) !important;
+
+  border-color: #6c83bd !important;
+}
+
+.dark #root .eduai-cosmic .edu-ruleta
+div.space-y-5 > section :is(h2, p),
+
+#root .eduai-cosmic.dark .edu-ruleta
+div.space-y-5 > section :is(h2, p) {
+  color: #e3edff !important;
+}
+
+.dark #root .eduai-cosmic .edu-ruleta
+:is(ul, ol) > li,
+
+#root .eduai-cosmic.dark .edu-ruleta
+:is(ul, ol) > li {
+  background: #ffffff12 !important;
+  color: #e3edff !important;
+  border-color: #ffffff22;
+}
+
+.dark #root .eduai-cosmic .edu-ruleta
+:is(ul, ol) > li:hover,
+
+#root .eduai-cosmic.dark .edu-ruleta
+:is(ul, ol) > li:hover {
+  background: linear-gradient(
+    120deg,
+    #34578d,
+    #6253a4
+  ) !important;
+
+  color: white !important;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+  #root .eduai-cosmic .edu-ruleta .ru-banner {
+    height: 125px;
+    min-height: 125px;
+    padding: 20px;
+  }
+
+  #root .eduai-cosmic .edu-ruleta h1.ru-title,
+  #root .eduai-cosmic .edu-ruleta h1.ru-title span {
+    font-size: 27px !important;
+  }
+
+  #root .eduai-cosmic .edu-ruleta
+  > div.grid > section {
+    padding: 20px !important;
+  }
+
+  .ru-line {
+    width: 110px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ru-stars span,
+  .edu-ruleta p[aria-live="polite"] {
+    animation: none !important;
+  }
+
+  .edu-ruleta button,
+  .edu-ruleta li,
+  .edu-ruleta section {
+    transition: none !important;
+  }
+}

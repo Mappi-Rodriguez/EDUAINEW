@@ -1,0 +1,798 @@
+
+/* =========================================
+   EDUAI - BIBLIOTECA DE YOUTUBE
+========================================= */
+
+.edu-youtube {
+  width: 100%;
+  font-family: 'Sora', sans-serif;
+}
+
+/* =========================================
+   BANNER PRINCIPAL
+========================================= */
+
+#root .eduai-cosmic .edu-youtube .yt-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+
+  min-height: 220px;
+  padding: 28px 36px;
+  margin-bottom: 24px;
+
+  border-radius: 24px;
+  border: 1px solid #a5efff;
+
+  background:
+    radial-gradient(
+      ellipse at 60% 0%,
+      #48b6d399,
+      transparent 65%
+    ),
+    linear-gradient(
+      115deg,
+      #142344 0%,
+      #253e70 53%,
+      #7046b7 100%
+    ) !important;
+
+  box-shadow:
+    0 0 22px #91eaff66,
+    inset 0 0 35px #b4ddff15;
+}
+
+.yt-banner-copy {
+  position: relative;
+  z-index: 2;
+  width: 64%;
+}
+
+/* =========================================
+   TIPOGRAFÍA
+========================================= */
+
+#root .eduai-cosmic .edu-youtube
+.yt-banner h1.yt-title,
+
+#root .eduai-cosmic .edu-youtube
+.yt-banner h1.yt-title * {
+
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(28px, 3.1vw, 48px) !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  letter-spacing: -1.6px !important;
+  line-height: 1.18 !important;
+
+}
+
+#root .eduai-cosmic .edu-youtube
+.yt-banner h1.yt-title {
+
+  margin: 0 !important;
+  color: #effaff !important;
+
+  background: linear-gradient(
+    100deg,
+    #ffffff 15%,
+    #e2faff 40%,
+    #a5faff 70%,
+    #63e8ff 100%
+  ) !important;
+
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+
+  filter: drop-shadow(
+    0 0 9px #91eaff66
+  );
+}
+
+#root .eduai-cosmic .edu-youtube
+.yt-banner p {
+
+  color: #e2edff !important;
+  font-family: 'Sora', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 500;
+  line-height: 1.7;
+
+  max-width: 540px;
+  margin: 0;
+}
+
+/* =========================================
+   LÍNEA LUMINOSA
+========================================= */
+
+.yt-line {
+  width: 240px;
+  height: 4px;
+
+  margin: 18px 0 20px;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    #c6ffff,
+    #60e8ff,
+    #b49aff,
+    transparent
+  );
+
+  box-shadow: 0 0 12px #8ceaff88;
+}
+
+/* =========================================
+   ILUSTRACIÓN
+========================================= */
+
+.yt-illustration {
+  position: absolute;
+
+  right: 3%;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: 34%;
+  height: 96%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+}
+
+.yt-banner-image {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  filter: drop-shadow(
+    0 0 15px #70eaff55
+  );
+
+  animation: ytFloat 5s ease-in-out infinite;
+}
+
+@keyframes ytFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* =========================================
+   ÓRBITAS
+========================================= */
+
+.yt-orbit {
+  position: absolute;
+
+  width: 92%;
+  height: 65%;
+
+  border: 1px solid #c5efff55;
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.yt-orbit-one {
+  transform: rotate(25deg);
+}
+
+.yt-orbit-two {
+  transform: rotate(-25deg);
+  border-color: #b3b0ff77;
+}
+
+/* =========================================
+   ESTRELLAS
+========================================= */
+
+.yt-star {
+  position: absolute;
+  z-index: 3;
+
+  color: #c8ffff;
+
+  text-shadow:
+    0 0 8px #79ffff,
+    0 0 18px #79ffff;
+
+  pointer-events: none;
+
+  animation: ytTwinkle 3s ease-in-out infinite;
+}
+
+.yt-star-one {
+  top: 14%;
+  left: 63%;
+  font-size: 26px;
+}
+
+.yt-star-two {
+  bottom: 12%;
+  right: 3%;
+  font-size: 22px;
+  animation-delay: 1s;
+}
+
+.yt-star-three {
+  bottom: 17%;
+  left: 61%;
+  font-size: 15px;
+  animation-delay: 2s;
+}
+
+@keyframes ytTwinkle {
+  0%, 100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 20px cyan;
+  }
+}
+
+/* =========================================
+   BUSCADOR
+========================================= */
+
+#root .eduai-cosmic .edu-youtube .yt-toolbar {
+
+  padding: 18px 22px;
+  margin-bottom: 24px;
+
+  border: 1px solid #b9eaff;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    110deg,
+    #fafaff,
+    #dce9ff
+  ) !important;
+
+  box-shadow: 0 5px 20px #243b7022;
+}
+
+#root .eduai-cosmic .edu-youtube
+.yt-toolbar input {
+
+  background: #ffffff !important;
+  color: #20365d !important;
+
+  border: 1px solid #b6cfff !important;
+  border-radius: 12px !important;
+
+  font-family: 'Sora', sans-serif !important;
+
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+#root .eduai-cosmic .edu-youtube
+.yt-toolbar input:hover {
+
+  border-color: #8caeff !important;
+
+}
+
+#root .eduai-cosmic .edu-youtube
+.yt-toolbar input:focus {
+
+  border-color: #45cbe9 !important;
+
+  box-shadow:
+    0 0 0 3px #56d9ef44,
+    0 0 15px #56d9ef55 !important;
+
+  outline: none !important;
+}
+
+#root .eduai-cosmic .edu-youtube
+.yt-toolbar p {
+
+  color: #536483 !important;
+
+}
+
+/* =========================================
+   AVISOS
+========================================= */
+
+#root .eduai-cosmic .edu-youtube .yt-notice {
+
+  background: linear-gradient(
+    100deg,
+    #f2f7ff,
+    #e3edff
+  ) !important;
+
+  color: #3455a4 !important;
+
+  border: 1px solid #c7e5ff;
+  border-radius: 13px;
+}
+
+/* =========================================
+   ENCABEZADOS DE SECCIONES
+========================================= */
+
+#root .eduai-cosmic .edu-youtube
+.yt-section h2.yt-section-title {
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-family: 'Sora', sans-serif !important;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+
+  color: #f4faff !important;
+
+  background: linear-gradient(
+    100deg,
+    #152747,
+    #294a80,
+    #6746b7
+  ) !important;
+
+  padding: 15px 20px;
+  margin-bottom: 20px;
+
+  border-radius: 13px;
+  border: 1px solid #a7eaff88;
+
+  box-shadow:
+    0 4px 16px #19275b33;
+}
+
+.yt-section-title svg,
+.yt-section-title > span {
+
+  color: #b3f8ff;
+
+  filter: drop-shadow(
+    0 0 6px #80efff
+  );
+
+}
+
+/* =========================================
+   ESTADO SIN VIDEOS
+========================================= */
+
+#root .eduai-cosmic .edu-youtube .yt-empty {
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 150px;
+  padding: 24px;
+
+  background: linear-gradient(
+    115deg,
+    #fafaff,
+    #e5e8ff,
+    #dce8ff
+  ) !important;
+
+  color: #536483 !important;
+
+  border: 1px solid #c5e4ff;
+  border-radius: 17px;
+
+  text-align: center;
+
+  box-shadow:
+    0 5px 20px #29386b15;
+}
+
+.yt-empty p {
+  color: #536483 !important;
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+
+.yt-empty-art {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100px;
+  height: 75px;
+}
+
+.yt-empty-icon {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 65px;
+  height: 65px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    135deg,
+    #c2e7ff,
+    #ddd3ff
+  );
+
+  color: #5073d9;
+
+  box-shadow:
+    0 4px 16px #6577cf33;
+}
+
+.yt-empty-orbit {
+
+  position: absolute;
+
+  width: 105px;
+  height: 48px;
+
+  border: 1px solid #8198df88;
+  border-radius: 50%;
+
+  transform: rotate(-25deg);
+}
+
+.yt-empty-star {
+
+  position: absolute;
+  top: 0;
+  right: 4px;
+
+  font-size: 22px;
+  color: #7795f5;
+
+  text-shadow: 0 0 8px #a6dfff;
+
+}
+
+/* =========================================
+   TARJETAS DE VIDEOS
+========================================= */
+
+#root .eduai-cosmic .edu-youtube .yt-video {
+
+  display: block;
+  height: 100%;
+
+  border: 1px solid #c3eaff !important;
+  border-radius: 18px !important;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #e0eaff
+  ) !important;
+
+  box-shadow:
+    0 4px 15px #26396922;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease !important;
+}
+
+/* =========================================
+   HOVER DE TARJETAS
+========================================= */
+
+#root .eduai-cosmic .edu-youtube
+.yt-video:hover,
+
+#root .eduai-cosmic .edu-youtube
+.yt-video:focus-visible {
+
+  transform: translateY(-7px);
+
+  border-color: #73edff !important;
+
+  box-shadow:
+    0 0 22px #6beaff88,
+    0 12px 25px #182d6944 !important;
+}
+
+/* =========================================
+   MINIATURAS
+========================================= */
+
+.yt-video img {
+
+  transition:
+    transform 0.4s ease,
+    opacity 0.3s ease !important;
+
+}
+
+.yt-video:hover img {
+
+  transform: scale(1.07);
+  opacity: 1;
+
+}
+
+/* =========================================
+   BOTÓN DE REPRODUCCIÓN
+========================================= */
+
+#root .eduai-cosmic .edu-youtube .yt-play {
+
+  width: 52px;
+  height: 52px;
+
+  background: linear-gradient(
+    135deg,
+    #20cce8,
+    #397af0,
+    #6945d9
+  ) !important;
+
+  border: 1px solid #b8faff;
+
+  box-shadow:
+    0 0 16px #78eaff99;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+#root .eduai-cosmic .edu-youtube
+.yt-video:hover .yt-play {
+
+  transform: scale(1.18);
+
+  box-shadow:
+    0 0 25px #78eaff;
+
+}
+
+/* =========================================
+   INFORMACIÓN DE VIDEOS
+========================================= */
+
+.yt-video-info {
+
+  position: relative;
+
+  padding: 18px;
+
+  border-top: 1px solid #bde9ff;
+
+}
+
+#root .eduai-cosmic .edu-youtube .yt-video h3 {
+
+  font-family: 'Sora', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+
+  color: #233b69 !important;
+
+  line-height: 1.5;
+
+}
+
+#root .eduai-cosmic .edu-youtube
+.yt-video-info .text-gray-500 {
+
+  color: #61718f !important;
+
+}
+
+.yt-video:hover .yt-video-info h3 {
+
+  color: #4167cb !important;
+
+}
+
+/* =========================================
+   ETIQUETAS DE CATEGORÍAS
+========================================= */
+
+.yt-video span.absolute {
+
+  border-radius: 8px;
+
+  box-shadow:
+    0 3px 10px #15274722;
+
+}
+
+/* =========================================
+   BOTONES DEL DOCENTE
+========================================= */
+
+#root .eduai-cosmic .edu-youtube .yt-action {
+
+  background: linear-gradient(
+    110deg,
+    #3979db,
+    #7650d9
+  ) !important;
+
+  border: 1px solid #b8dfff55;
+
+  white-space: nowrap;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+}
+
+.yt-action:hover:not(:disabled) {
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 0 16px #72eaff88;
+
+}
+
+/* =========================================
+   MODO OSCURO
+========================================= */
+
+.dark #root .eduai-cosmic .edu-youtube .yt-video,
+#root .dark .eduai-cosmic .edu-youtube .yt-video,
+#root .eduai-cosmic.dark .edu-youtube .yt-video {
+
+  background: linear-gradient(
+    135deg,
+    #1d2c50,
+    #302c59
+  ) !important;
+
+}
+
+.dark #root .eduai-cosmic .edu-youtube .yt-video h3,
+#root .dark .eduai-cosmic .edu-youtube .yt-video h3,
+#root .eduai-cosmic.dark .edu-youtube .yt-video h3 {
+
+  color: #e6f3ff !important;
+
+}
+
+.dark .edu-youtube .yt-video-info .text-gray-500,
+.dark .edu-youtube .yt-video-info .text-gray-400 {
+
+  color: #aabbdc !important;
+
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+  #root .eduai-cosmic .edu-youtube .yt-banner {
+
+    min-height: 190px;
+    padding: 24px;
+
+  }
+
+  .yt-banner-copy {
+    width: 65%;
+  }
+
+  .yt-illustration {
+    width: 33%;
+    right: 1%;
+  }
+
+  .yt-line {
+    width: 160px;
+  }
+
+  #root .eduai-cosmic .edu-youtube
+  .yt-banner p {
+
+    font-size: 13px !important;
+
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  #root .eduai-cosmic .edu-youtube .yt-banner {
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 24px;
+    min-height: 290px;
+
+  }
+
+  .yt-banner-copy {
+    width: 100%;
+  }
+
+  .yt-illustration {
+
+    position: relative;
+
+    top: auto;
+    right: auto;
+
+    transform: none;
+
+    width: 100%;
+    height: 160px;
+
+    margin-top: 12px;
+
+  }
+
+  #root .eduai-cosmic .edu-youtube
+  .yt-banner h1.yt-title {
+
+    font-size: 29px !important;
+
+  }
+
+  .yt-star-one {
+    top: 45%;
+    left: 12%;
+  }
+
+  .yt-star-three {
+    bottom: 12%;
+    left: 20%;
+  }
+
+  #root .eduai-cosmic .edu-youtube
+  .yt-section h2.yt-section-title {
+
+    font-size: 17px !important;
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .edu-youtube *,
+  .edu-youtube *::before,
+  .edu-youtube *::after {
+
+    animation: none !important;
+    transition: none !important;
+
+  }
+
+}

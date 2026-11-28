@@ -1,0 +1,569 @@
+/* ========================================
+   EDUAI - MIS ESTUDIANTES
+======================================== */
+
+.edu-mis-estudiantes {
+  font-family: 'Sora', sans-serif;
+}
+
+/* BANNER PRINCIPAL */
+
+#root .eduai-cosmic .edu-mis-estudiantes .me-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-height: 290px;
+  padding: 35px 40px;
+
+  display: flex;
+  align-items: center;
+
+  border-radius: 26px;
+  border: 1px solid #a0eaff;
+
+  background:
+    radial-gradient(
+      ellipse at 60% 0%,
+      #51cbe599,
+      transparent 55%
+    ),
+    linear-gradient(
+      115deg,
+      #142344 0%,
+      #254c83 48%,
+      #6843b1 100%
+    ) !important;
+
+  box-shadow:
+    0 0 20px #79dfff99,
+    0 10px 30px #243c8055,
+    inset 0 0 35px #ffffff12;
+}
+
+/* CONTENIDO */
+
+.me-banner-content {
+  position: relative;
+  z-index: 3;
+  width: 62%;
+}
+
+/* TITULO */
+
+#root .eduai-cosmic .edu-mis-estudiantes h1.me-title,
+#root .eduai-cosmic .edu-mis-estudiantes h1.me-title span {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(32px, 4vw, 55px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -1.8px !important;
+  line-height: 1.2 !important;
+  margin: 0;
+}
+
+#root .eduai-cosmic .edu-mis-estudiantes h1.me-title {
+  color: #ffffff !important;
+  text-shadow: 0 0 18px #a9eaff44;
+}
+
+#root .eduai-cosmic .edu-mis-estudiantes h1.me-title span {
+  background: linear-gradient(
+    100deg,
+    #ffffff,
+    #a7f3ff,
+    #5ad9f5
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+}
+
+/* LINEA LUMINOSA */
+
+.me-line {
+  width: 175px;
+  height: 5px;
+  margin: 12px 0 23px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    90deg,
+    #67e8f9,
+    #c2b0ff,
+    transparent
+  );
+
+  box-shadow: 0 0 12px #83eaff;
+}
+
+/* FRASE */
+
+#root .eduai-cosmic .edu-mis-estudiantes h2.me-phrase {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(18px, 2vw, 25px) !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  letter-spacing: -.5px !important;
+  margin: 0 0 12px;
+}
+
+#root .eduai-cosmic .edu-mis-estudiantes .me-description {
+  color: #e0ebff !important;
+  font-size: 14px;
+  max-width: 470px;
+  line-height: 1.7;
+}
+
+/* CONTADOR DE ESTUDIANTES */
+
+.me-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 20px;
+  padding: 10px 17px;
+
+  border: 1px solid #ffffff40;
+  border-radius: 30px;
+
+  background: #ffffff19;
+  backdrop-filter: blur(10px);
+
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+
+  transition: all .35s ease;
+}
+
+.me-count svg {
+  color: #a5efff;
+}
+
+.me-count:hover {
+  background: #ffffff30;
+  box-shadow: 0 0 18px #7ceaff77;
+  transform: translateY(-3px);
+}
+
+/* IMAGEN PNG */
+
+.me-illustration {
+  position: absolute;
+
+  width: 40%;
+  height: 100%;
+
+  right: 15px;
+  bottom: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  pointer-events: none;
+  z-index: 2;
+}
+
+.me-illustration img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 20px #8ceaff55);
+
+  animation: meFloat 5s ease-in-out infinite;
+}
+
+@keyframes meFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ESTRELLAS DECORATIVAS */
+
+.me-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.me-stars span {
+  position: absolute;
+  color: #d5f8ff;
+
+  text-shadow:
+    0 0 8px #ffffff,
+    0 0 18px #64ddff;
+
+  animation: meTwinkle 3s ease-in-out infinite;
+}
+
+.me-stars span:nth-child(1) {
+  top: 12%;
+  left: 48%;
+  font-size: 22px;
+}
+
+.me-stars span:nth-child(2) {
+  top: 15%;
+  right: 7%;
+  font-size: 24px;
+  animation-delay: .5s;
+}
+
+.me-stars span:nth-child(3) {
+  bottom: 15%;
+  right: 38%;
+  font-size: 18px;
+  animation-delay: 1s;
+}
+
+.me-stars span:nth-child(4) {
+  bottom: 10%;
+  right: 6%;
+  font-size: 26px;
+}
+
+.me-stars span:nth-child(5) {
+  top: 40%;
+  right: 3%;
+  font-size: 12px;
+  animation-delay: 1.5s;
+}
+
+.me-stars span:nth-child(6) {
+  top: 8%;
+  right: 27%;
+  font-size: 14px;
+}
+
+.me-stars span:nth-child(7) {
+  bottom: 9%;
+  left: 43%;
+  font-size: 12px;
+  animation-delay: .8s;
+}
+
+.me-stars span:nth-child(8) {
+  top: 55%;
+  left: 54%;
+  font-size: 17px;
+  animation-delay: 2s;
+}
+
+@keyframes meTwinkle {
+  0%, 100% {
+    opacity: .45;
+    transform: scale(.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* ========================================
+   BUSCADOR Y FILTROS
+======================================== */
+
+#root .eduai-cosmic .edu-mis-estudiantes
+section:has(input[type="search"]) {
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #e5e6ff,
+    #d2eaff
+  ) !important;
+
+  padding: 18px !important;
+  border-radius: 20px !important;
+  border: 1px solid #d4f3ff !important;
+
+  box-shadow: 0 5px 20px #263b7133;
+
+  transition: box-shadow .35s ease;
+}
+
+#root .eduai-cosmic .edu-mis-estudiantes
+section:has(input[type="search"]):hover {
+  box-shadow: 0 0 20px #9deaff88;
+}
+
+/* CAMPOS */
+
+#root .edu-mis-estudiantes :is(input, select) {
+  background: #ffffff !important;
+  color: #233554 !important;
+
+  border: 1px solid #d7dff3 !important;
+  border-radius: 13px !important;
+
+  min-height: 46px;
+
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+#root .edu-mis-estudiantes :is(input, select):hover {
+  border-color: #9da7ed !important;
+}
+
+#root .edu-mis-estudiantes :is(input, select):focus {
+  outline: none !important;
+  border-color: #64cfe9 !important;
+
+  box-shadow:
+    0 0 0 3px #9eeaff44,
+    0 0 15px #a6caff55;
+}
+
+/* ========================================
+   ESTADO VACIO
+======================================== */
+
+#root .eduai-cosmic .edu-mis-estudiantes
+> p.border-dashed,
+#root .eduai-cosmic .edu-mis-estudiantes
+> p[role="status"] {
+  position: relative;
+  overflow: hidden;
+
+  padding: 45px 25px !important;
+
+  background: linear-gradient(
+    125deg,
+    #ffffff,
+    #eceaff,
+    #d5eaff
+  ) !important;
+
+  color: #435477 !important;
+
+  border: 1px solid #d4edff !important;
+  border-radius: 23px !important;
+
+  font-weight: 500;
+
+  box-shadow: 0 6px 20px #253b7033;
+}
+
+/* ========================================
+   TARJETAS DE ESTUDIANTES
+======================================== */
+
+#root .eduai-cosmic .edu-mis-estudiantes article {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #ebedff,
+    #d4e4ff
+  ) !important;
+
+  border: 1px solid #c7eaff !important;
+  border-radius: 22px !important;
+
+  box-shadow: 0 6px 18px #253b7033;
+
+  transition:
+    transform .35s ease,
+    background .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease !important;
+}
+
+/* CURVA DECORATIVA */
+
+#root .edu-mis-estudiantes article::before {
+  content: "";
+
+  position: absolute;
+  right: -65px;
+  bottom: -90px;
+
+  width: 180px;
+  height: 180px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #a18af366,
+    #61cfff66
+  );
+
+  border: 1px solid #ffffff55;
+
+  z-index: -1;
+  pointer-events: none;
+
+  transition: transform .45s ease;
+}
+
+/* HOVER OSCURO */
+
+#root .eduai-cosmic .edu-mis-estudiantes article:hover {
+  background: linear-gradient(
+    125deg,
+    #19365f,
+    #3466a4,
+    #7364c8
+  ) !important;
+
+  border-color: #a0f4ff !important;
+
+  box-shadow:
+    0 0 15px #83eaff,
+    0 0 25px #9c83ff66,
+    0 12px 25px #172d6960 !important;
+
+  transform: translateY(-5px);
+}
+
+#root .edu-mis-estudiantes article:hover::before {
+  transform: scale(1.7);
+}
+
+/* TEXTOS */
+
+#root .eduai-cosmic .edu-mis-estudiantes article h2 {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+}
+
+#root .eduai-cosmic .edu-mis-estudiantes
+article:hover :is(h2, p) {
+  color: #ffffff !important;
+}
+
+/* AVATAR DEL ESTUDIANTE */
+
+#root .edu-mis-estudiantes article .rounded-full {
+  background: linear-gradient(
+    135deg,
+    #526de3,
+    #8549dc
+  ) !important;
+
+  color: white !important;
+
+  box-shadow: 0 4px 12px #7359d755;
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+#root .edu-mis-estudiantes article:hover .rounded-full {
+  transform: scale(1.1);
+  box-shadow: 0 0 18px #83eaff99;
+}
+
+/* BOTON SEGUIMIENTO */
+
+#root .edu-mis-estudiantes article a {
+  background: linear-gradient(
+    135deg,
+    #526de3,
+    #8051da
+  ) !important;
+
+  color: white !important;
+  border-radius: 10px !important;
+
+  padding: 10px 15px !important;
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+#root .edu-mis-estudiantes article a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px #a1efff99;
+}
+
+/* ========================================
+   MODO OSCURO
+======================================== */
+
+.dark .edu-mis-estudiantes article,
+.dark .edu-mis-estudiantes section:has(input[type="search"]),
+.dark .edu-mis-estudiantes > p.border-dashed {
+  background: linear-gradient(
+    135deg,
+    #192b4c,
+    #303f70,
+    #48346e
+  ) !important;
+
+  border-color: #6c83bd !important;
+  color: white !important;
+}
+
+.dark .edu-mis-estudiantes :is(input, select) {
+  background: #172944 !important;
+  color: white !important;
+  border-color: #52668e !important;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+  #root .eduai-cosmic .edu-mis-estudiantes .me-banner {
+    min-height: 420px;
+    padding: 25px;
+    align-items: flex-start;
+  }
+
+  .me-banner-content {
+    width: 100%;
+  }
+
+  .me-illustration {
+    width: 65%;
+    height: 180px;
+    right: 0;
+    bottom: 0;
+  }
+
+  .me-description {
+    max-width: 100%;
+  }
+
+  #root .eduai-cosmic .edu-mis-estudiantes h1.me-title,
+  #root .eduai-cosmic .edu-mis-estudiantes h1.me-title span {
+    font-size: 32px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-mis-estudiantes *,
+  .edu-mis-estudiantes *::before,
+  .edu-mis-estudiantes *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

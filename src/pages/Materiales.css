@@ -1,0 +1,1278 @@
+
+/* =========================================
+   EDUAI - MATERIALES DE CLASE
+========================================= */
+
+#root .eduai-cosmic .edu-materiales {
+  width: 100%;
+  max-width: 1280px;
+}
+
+/* =========================================
+   BANNER PRINCIPAL
+========================================= */
+
+#root .eduai-cosmic .edu-materiales .mat-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  height: 220px;
+  padding: 28px 36px;
+  overflow: hidden;
+
+  border: 1px solid #a5efff;
+  border-radius: 22px;
+
+  background:
+    radial-gradient(
+      ellipse at 55% -10%,
+      #58d9ed90,
+      transparent 65%
+    ),
+    linear-gradient(
+      115deg,
+      #142343,
+      #294775 48%,
+      #7047b9
+    ) !important;
+
+  box-shadow:
+    0 0 22px #8eeaff55,
+    inset 0 0 28px #9ecfff15;
+}
+
+.mat-banner-content {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  min-width: 0;
+}
+
+/* =========================================
+   TIPOGRAFÍA DEL BANNER
+========================================= */
+
+#root .eduai-cosmic .edu-materiales .mat-banner h1.mat-title,
+#root .eduai-cosmic .edu-materiales .mat-banner h1.mat-title * {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(28px, 3.4vw, 48px) !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  letter-spacing: -1.8px !important;
+  line-height: 1.2 !important;
+}
+
+#root .eduai-cosmic .edu-materiales .mat-banner h1.mat-title {
+  margin: 0;
+  color: #f1faff !important;
+  text-shadow: 0 0 18px #b4eaff50;
+}
+
+#root .eduai-cosmic .edu-materiales .mat-title b {
+  background: linear-gradient(
+    110deg,
+    #c5ffff,
+    #80eaff,
+    #50c8ee
+  ) !important;
+
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+
+  text-shadow: none !important;
+}
+
+/* Línea luminosa */
+
+.mat-title-line {
+  width: 230px;
+  height: 4px;
+  margin: 17px 0;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    #c5ffff,
+    #68dfff,
+    #b19bff,
+    transparent
+  );
+
+  box-shadow: 0 0 12px #8ceaff80;
+}
+
+/* Subtítulos */
+
+#root .eduai-cosmic .edu-materiales .mat-banner h2.mat-subtitle {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.5px !important;
+
+  color: #f1faff !important;
+
+  margin: 0 0 8px;
+}
+
+#root .eduai-cosmic .edu-materiales .mat-description {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 14px !important;
+  color: #d4e5ff !important;
+  margin: 0;
+}
+
+/* =========================================
+   ILUSTRACIÓN
+========================================= */
+
+.mat-illustration {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.mat-banner-image {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  height: 205px;
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 16px #8ceaff60);
+
+  animation: matFloat 5s ease-in-out infinite;
+}
+
+/* Halo */
+
+.mat-halo {
+  position: absolute;
+
+  width: 90%;
+  height: 90%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse,
+    #72dfff60,
+    transparent 70%
+  );
+
+  filter: blur(12px);
+}
+
+/* Órbitas */
+
+.mat-orbit {
+  position: absolute;
+
+  width: 95%;
+  height: 70%;
+
+  border: 1px solid #a5eaff65;
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.mat-orbit-1 {
+  transform: rotate(-20deg);
+}
+
+.mat-orbit-2 {
+  transform: rotate(20deg);
+  border-color: #c8b5ff60;
+}
+
+/* Estrellas */
+
+.mat-star {
+  position: absolute;
+  z-index: 1;
+
+  color: #d2ffff;
+  text-shadow: 0 0 14px #8ceaff;
+
+  pointer-events: none;
+
+  animation: matTwinkle 3s ease-in-out infinite alternate;
+}
+
+.mat-star-1 {
+  top: 18%;
+  left: 55%;
+  font-size: 27px;
+}
+
+.mat-star-2 {
+  bottom: 17%;
+  left: 59%;
+  font-size: 23px;
+  animation-delay: 1s;
+}
+
+.mat-star-3 {
+  right: 5%;
+  bottom: 12%;
+  font-size: 28px;
+  animation-delay: 0.5s;
+}
+
+.mat-star-4 {
+  top: 12%;
+  right: 6%;
+  font-size: 20px;
+  animation-delay: 1.5s;
+}
+
+/* =========================================
+   TARJETA DE TU CLASE
+========================================= */
+
+#root .eduai-cosmic .edu-materiales .mat-class-card {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  padding: 18px 24px;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #eae9fc,
+    #d7e8ff
+  ) !important;
+
+  border: 1px solid #c5eaff;
+  border-radius: 16px;
+
+  box-shadow: 0 5px 18px #263d7925;
+
+  transition: all 0.3s ease;
+}
+
+.mat-class-card::before {
+  content: '';
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    #4acde9,
+    #8c68e5,
+    transparent
+  );
+}
+
+#root .eduai-cosmic .edu-materiales .mat-class-card:hover {
+  transform: translateY(-4px);
+
+  border-color: #a5f4ff;
+
+  box-shadow:
+    0 8px 22px #263d7940,
+    0 0 20px #9ceaff80;
+}
+
+.mat-class-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+
+  color: #527bd5;
+
+  background: linear-gradient(
+    135deg,
+    #d7eaff,
+    #d9d4ff
+  );
+
+  border-radius: 13px;
+
+  transition: all 0.3s ease;
+}
+
+.mat-class-card:hover .mat-class-icon {
+  transform: rotate(-8deg) scale(1.1);
+  box-shadow: 0 0 15px #91b9ff90;
+}
+
+.mat-class-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  font-family: 'Sora', sans-serif;
+}
+
+.mat-class-info span {
+  color: #65738f !important;
+  font-size: 13px;
+}
+
+.mat-class-info strong {
+  color: #263c71 !important;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.mat-class-star {
+  position: absolute;
+  right: 22px;
+  top: 18px;
+
+  color: #849fe7;
+  font-size: 27px;
+
+  transition: all 0.3s ease;
+}
+
+.mat-class-card:hover .mat-class-star {
+  transform: rotate(30deg) scale(1.2);
+  text-shadow: 0 0 12px #75caff;
+}
+
+/* =========================================
+   CONTENEDOR DE DOCUMENTOS
+========================================= */
+
+#root .eduai-cosmic .edu-materiales .mat-documents {
+  overflow: hidden;
+
+  padding: 0 !important;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #eae8fc,
+    #d7e8ff
+  ) !important;
+
+  border: 1px solid #bceaff;
+  border-radius: 18px;
+
+  box-shadow: 0 6px 24px #263d7925;
+}
+
+/* Encabezado de documentos */
+
+#root .eduai-cosmic .edu-materiales h2.mat-documents-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 0 !important;
+  padding: 19px 24px;
+
+  font-family: 'Sora', sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.4px !important;
+
+  color: #f1faff !important;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #5bcfe950,
+      transparent 70%
+    ),
+    linear-gradient(
+      110deg,
+      #192b53,
+      #334e85,
+      #6546b1
+    ) !important;
+
+  border-bottom: 1px solid #a5efff;
+
+  box-shadow: 0 3px 12px #729fdd40;
+}
+
+.mat-documents-title svg {
+  color: #b5f5ff;
+  filter: drop-shadow(0 0 6px #8ceaff);
+  flex-shrink: 0;
+}
+
+/* =========================================
+   ESTADO SIN DOCUMENTOS
+========================================= */
+
+#root .eduai-cosmic .edu-materiales .mat-empty {
+  position: relative;
+
+  margin: 0 !important;
+  padding: 28px 20px 35px !important;
+
+  text-align: center;
+
+  background: transparent !important;
+  border: none !important;
+
+  transition: background 0.3s ease;
+}
+
+#root .eduai-cosmic .edu-materiales .mat-empty:hover {
+  background: #d2e6ff50 !important;
+}
+
+/* Ilustración central hecha con CSS */
+
+.mat-empty-art {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 170px;
+  height: 110px;
+
+  margin: 0 auto 15px;
+}
+
+.mat-empty-icon {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 85px;
+  height: 85px;
+
+  color: #527bd5;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #b8d1ff,
+    #d8c7ff
+  );
+
+  border: 2px solid #ffffff;
+  border-radius: 22px;
+
+  box-shadow:
+    0 6px 20px #7d9ce750,
+    0 0 15px #a3d9ff70;
+
+  animation: matFloat 4s ease-in-out infinite;
+}
+
+.mat-empty-icon svg {
+  filter: drop-shadow(0 0 5px #92b8ff);
+}
+
+/* Órbitas del icono */
+
+.mat-empty-orbit {
+  position: absolute;
+
+  width: 155px;
+  height: 58px;
+
+  border: 1px solid #87b4ec90;
+  border-radius: 50%;
+}
+
+.mat-empty-orbit-1 {
+  transform: rotate(-25deg);
+}
+
+.mat-empty-orbit-2 {
+  transform: rotate(25deg);
+  border-color: #b19ae590;
+}
+
+/* Estrellas del icono */
+
+.mat-empty-star-1,
+.mat-empty-star-2 {
+  position: absolute;
+
+  font-size: 25px;
+  color: #83a4e6;
+
+  animation: matTwinkle 3s ease-in-out infinite alternate;
+}
+
+.mat-empty-star-1 {
+  top: 3px;
+  left: 7px;
+}
+
+.mat-empty-star-2 {
+  right: 0;
+  bottom: 8px;
+  animation-delay: 1s;
+}
+
+/* Textos */
+
+#root .eduai-cosmic .edu-materiales .mat-empty h3 {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.6px !important;
+
+  color: #263c71 !important;
+
+  margin: 0 0 10px;
+}
+
+#root .eduai-cosmic .edu-materiales .mat-empty p {
+  font-size: 14px !important;
+  color: #65738f !important;
+}
+
+/* =========================================
+   DOCUMENTOS PUBLICADOS Y HOVERS
+========================================= */
+
+#root .eduai-cosmic .edu-materiales .mat-document-card {
+  position: relative;
+
+  margin: 14px 18px !important;
+  padding: 18px !important;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #eaf0ff
+  ) !important;
+
+  border: 1px solid #c3dcff !important;
+  border-radius: 13px;
+
+  box-shadow: 0 4px 12px #263d7915;
+
+  transition: all 0.3s ease;
+}
+
+#root .eduai-cosmic .edu-materiales .mat-document-card:hover {
+  transform: translateY(-3px);
+
+  border-color: #8edfff !important;
+
+  box-shadow:
+    0 8px 18px #263d7930,
+    0 0 16px #9ceaff70;
+}
+
+/* Icono de archivo */
+
+.mat-document-card button > svg {
+  color: #527bd5;
+
+  transition: all 0.3s ease;
+}
+
+.mat-document-card:hover button > svg {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 5px #91b9ff);
+}
+
+#root .eduai-cosmic .edu-materiales .mat-document-card .font-semibold {
+  color: #263c71 !important;
+}
+
+#root .eduai-cosmic .edu-materiales .mat-document-card .text-xs {
+  color: #65738f !important;
+}
+
+/* Contenido del documento abierto */
+
+#root .eduai-cosmic .edu-materiales .mat-document-card .whitespace-pre-wrap {
+  background: #f5f8ff !important;
+  color: #263c71 !important;
+
+  border: 1px solid #c5dcff;
+  border-radius: 12px;
+
+  padding: 18px;
+}
+
+.mat-document-card button:focus-visible {
+  outline: 2px solid #45c8e8;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+@keyframes matFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes matTwinkle {
+  from {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+  #root .eduai-cosmic .edu-materiales .mat-banner {
+    height: 190px;
+    padding: 20px;
+  }
+
+  #root .eduai-cosmic .edu-materiales .mat-banner h1.mat-title,
+  #root .eduai-cosmic .edu-materiales .mat-banner h1.mat-title * {
+    font-size: 29px !important;
+    letter-spacing: -1px !important;
+  }
+
+  #root .eduai-cosmic .edu-materiales .mat-banner h2.mat-subtitle {
+    font-size: 15px !important;
+  }
+
+  #root .eduai-cosmic .edu-materiales .mat-description {
+    font-size: 12px !important;
+  }
+
+  .mat-banner-image {
+    height: 155px;
+  }
+
+  .mat-title-line {
+    width: 150px;
+    margin: 12px 0;
+  }
+}
+
+@media (max-width: 480px) {
+
+  #root .eduai-cosmic .edu-materiales .mat-banner {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .mat-illustration {
+    width: 100%;
+    height: 160px;
+    margin-top: 12px;
+  }
+
+  #root .eduai-cosmic .edu-materiales h2.mat-documents-title {
+    font-size: 15px !important;
+    padding: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-materiales *,
+  .edu-materiales *::before,
+  .edu-materiales *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* =========================================
+   EDUAI - MATERIALES DEL DOCENTE
+========================================= */
+
+.edu-materiales-docente {
+  font-family: 'Sora', sans-serif;
+}
+
+/* BANNER COMPACTO */
+
+#root .eduai-cosmic .edu-materiales-docente .md-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-height: 120px;
+  padding: 25px 32px;
+
+  display: flex;
+  align-items: center;
+
+  border-radius: 24px;
+  border: 1px solid #a4eaff;
+
+  background:
+    radial-gradient(
+      ellipse at 65% 0%,
+      #59d9ef88,
+      transparent 65%
+    ),
+    linear-gradient(
+      115deg,
+      #142344,
+      #30588e,
+      #6844b0
+    ) !important;
+
+  box-shadow:
+    0 0 20px #83eaff88,
+    0 10px 25px #243c8055;
+}
+
+.md-banner-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* TITULO */
+
+#root .eduai-cosmic .edu-materiales-docente h1.md-title {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(27px, 3.5vw, 43px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -1.5px !important;
+
+  margin: 0;
+
+  background: linear-gradient(
+    100deg,
+    #ffffff,
+    #b9f7ff,
+    #6be5ff
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.md-line {
+  width: 180px;
+  height: 4px;
+  margin-top: 12px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    90deg,
+    #67e8f9,
+    #c7aaff,
+    transparent
+  );
+
+  box-shadow: 0 0 12px #83eaff;
+}
+
+/* ESTRELLAS */
+
+.md-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.md-stars span {
+  position: absolute;
+
+  color: #d9faff;
+
+  text-shadow:
+    0 0 8px #ffffff,
+    0 0 15px #67e8f9;
+
+  animation: mdTwinkle 3s ease-in-out infinite;
+}
+
+.md-stars span:nth-child(1) {
+  top: 20%;
+  right: 22%;
+  font-size: 25px;
+}
+
+.md-stars span:nth-child(2) {
+  top: 15%;
+  right: 7%;
+  font-size: 30px;
+  animation-delay: .5s;
+}
+
+.md-stars span:nth-child(3) {
+  bottom: 18%;
+  right: 30%;
+  font-size: 18px;
+  animation-delay: 1s;
+}
+
+.md-stars span:nth-child(4) {
+  bottom: 15%;
+  right: 12%;
+  font-size: 23px;
+}
+
+.md-stars span:nth-child(5) {
+  top: 40%;
+  right: 16%;
+  font-size: 13px;
+  animation-delay: 1.5s;
+}
+
+@keyframes mdTwinkle {
+  0%, 100% {
+    opacity: .4;
+    transform: scale(.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* =========================================
+   PANEL PARA PUBLICAR DOCUMENTOS
+========================================= */
+
+#root .eduai-cosmic .edu-materiales-docente
+> section:first-of-type {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 28px !important;
+
+  background: linear-gradient(
+    125deg,
+    #ffffff,
+    #ebe9fc 48%,
+    #d4e8ff
+  ) !important;
+
+  border: 1px solid #b9eaff !important;
+  border-radius: 24px !important;
+
+  box-shadow:
+    0 8px 25px #213d8033,
+    inset 0 1px 0 #ffffff;
+}
+
+/* CURVA DECORATIVA */
+
+.edu-materiales-docente
+> section:first-of-type::after {
+  content: "";
+
+  position: absolute;
+  right: -80px;
+  bottom: -170px;
+
+  width: 300px;
+  height: 300px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #c2afff66,
+    #6dc9ff55
+  );
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ETIQUETAS */
+
+#root .eduai-cosmic .edu-materiales-docente label {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 14px;
+  font-weight: 700;
+
+  color: #26385c !important;
+}
+
+/* SELECTORES */
+
+#root .eduai-cosmic .edu-materiales-docente select {
+  min-height: 48px;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #f1f4ff
+  ) !important;
+
+  color: #26385c !important;
+
+  border: 1px solid #c9d9ef !important;
+  border-radius: 13px !important;
+
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+
+  transition:
+    box-shadow .3s ease,
+    border-color .3s ease;
+}
+
+#root .eduai-cosmic .edu-materiales-docente select:hover {
+  border-color: #79dfff !important;
+
+  box-shadow:
+    0 0 12px #79dfff88,
+    0 0 20px #9b80ff44;
+}
+
+#root .eduai-cosmic .edu-materiales-docente select:focus {
+  outline: none !important;
+
+  border-color: #6597ec !important;
+
+  box-shadow: 0 0 0 3px #8edfff55;
+}
+
+/* =========================================
+   BOTONES DE PUBLICACION
+========================================= */
+
+#root .eduai-cosmic .edu-materiales-docente
+> section:first-of-type button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-height: 46px;
+  padding: 12px 20px;
+
+  border-radius: 13px !important;
+
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    background-position .5s ease;
+}
+
+/* SELECCIONAR DOCUMENTO */
+
+#root .eduai-cosmic .edu-materiales-docente
+> section:first-of-type button:first-of-type {
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #e4e9ff,
+    #bddfff
+  ) !important;
+
+  background-size: 200% 200% !important;
+
+  color: #26385c !important;
+
+  border: 1px solid #c0d8ff !important;
+}
+
+/* PUBLICAR PARA LA CLASE */
+
+#root .eduai-cosmic .edu-materiales-docente
+> section:first-of-type button:last-of-type {
+  background: linear-gradient(
+    120deg,
+    #3e75dc,
+    #6856dc,
+    #9858df
+  ) !important;
+
+  background-size: 200% 200% !important;
+
+  color: #ffffff !important;
+
+  border: 1px solid #a8dfff !important;
+
+  box-shadow: 0 5px 15px #6755cb44;
+}
+
+/* REFLEJO ANIMADO */
+
+.edu-materiales-docente
+> section:first-of-type button::after {
+  content: "";
+
+  position: absolute;
+  top: -50%;
+  left: -80%;
+
+  width: 45%;
+  height: 200%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff99,
+    transparent
+  );
+
+  transform: skewX(-25deg);
+
+  pointer-events: none;
+
+  transition: left .65s ease;
+}
+
+/* HOVERS */
+
+#root .eduai-cosmic .edu-materiales-docente
+> section:first-of-type button:not(:disabled):hover {
+  background-position: 100% 100% !important;
+
+  transform: translateY(-3px) scale(1.02);
+
+  box-shadow:
+    0 0 15px #83eaff,
+    0 0 25px #9b80ff77;
+}
+
+.edu-materiales-docente
+> section:first-of-type button:not(:disabled):hover::after {
+  left: 150%;
+}
+
+.edu-materiales-docente
+> section:first-of-type button svg {
+  transition: transform .35s ease;
+}
+
+.edu-materiales-docente
+> section:first-of-type button:not(:disabled):hover svg {
+  transform: rotate(-12deg) scale(1.15);
+}
+
+.edu-materiales-docente
+> section:first-of-type button:not(:disabled):active {
+  transform: scale(.97);
+}
+
+.edu-materiales-docente button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.edu-materiales-docente button:focus-visible {
+  outline: 3px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   DOCUMENTOS PUBLICADOS
+========================================= */
+
+#root .eduai-cosmic .edu-materiales-docente
+> section:last-of-type {
+  padding: 26px;
+
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      #69b9e333,
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #18284c,
+      #304a80,
+      #50377f
+    ) !important;
+
+  border: 1px solid #a4dcff;
+  border-radius: 24px;
+
+  box-shadow:
+    0 0 15px #83eaff44,
+    0 8px 25px #263d8055;
+}
+
+/* TITULO DE DOCUMENTOS */
+
+#root .eduai-cosmic .edu-materiales-docente
+> section:last-of-type > h2 {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(17px, 2vw, 22px) !important;
+  font-weight: 700 !important;
+
+  color: #ffffff !important;
+
+  margin-bottom: 20px;
+}
+
+/* CUANDO NO HAY DOCUMENTOS */
+
+#root .eduai-cosmic .edu-materiales-docente
+> section:last-of-type > p {
+  padding: 35px 20px !important;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #e7e8fc,
+    #d5e8ff
+  ) !important;
+
+  color: #34466b !important;
+
+  border: 1px solid #c3eaff !important;
+  border-radius: 18px !important;
+
+  text-align: center;
+  font-weight: 500;
+
+  box-shadow: 0 5px 15px #14234433;
+}
+
+/* TARJETAS DE DOCUMENTOS REALES */
+
+#root .eduai-cosmic .edu-materiales-docente article {
+  position: relative;
+  overflow: hidden;
+
+  padding: 18px !important;
+
+  background: linear-gradient(
+    125deg,
+    #ffffff,
+    #e7e9fc,
+    #d5e8ff
+  ) !important;
+
+  background-size: 200% 200% !important;
+
+  border: 1px solid #bceaff !important;
+  border-radius: 18px !important;
+
+  box-shadow: 0 5px 15px #15234433;
+
+  transition:
+    transform .35s ease,
+    background-position .5s ease,
+    box-shadow .35s ease;
+}
+
+#root .eduai-cosmic .edu-materiales-docente article:hover {
+  transform: translateY(-3px);
+
+  background-position: 100% 100% !important;
+
+  box-shadow:
+    0 0 15px #83eaff99,
+    0 0 25px #9b80ff66;
+}
+
+/* CONSERVAR LETRAS OSCURAS */
+
+#root .eduai-cosmic .edu-materiales-docente
+article button:first-child span {
+  color: #26385c !important;
+}
+
+#root .eduai-cosmic .edu-materiales-docente
+article button:first-child svg {
+  color: #6556d9 !important;
+}
+
+/* BOTON ELIMINAR */
+
+#root .eduai-cosmic .edu-materiales-docente
+article button[title] {
+  color: #9b4264 !important;
+
+  background: #ffe7ee !important;
+
+  border-radius: 10px;
+
+  transition:
+    transform .3s ease,
+    background .3s ease;
+}
+
+#root .eduai-cosmic .edu-materiales-docente
+article button[title]:not(:disabled):hover {
+  background: #ffc9d7 !important;
+
+  color: #b91c1c !important;
+
+  transform: scale(1.08);
+}
+
+/* VISTA PREVIA DEL DOCUMENTO */
+
+#root .eduai-cosmic .edu-materiales-docente
+article .whitespace-pre-wrap {
+  background: #f5f7ff !important;
+
+  color: #26385c !important;
+
+  border: 1px solid #d0dcf4;
+  border-radius: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  #root .eduai-cosmic .edu-materiales-docente .md-banner {
+    min-height: 100px;
+    padding: 20px;
+  }
+
+  #root .eduai-cosmic .edu-materiales-docente > section {
+    padding: 18px !important;
+  }
+
+  .md-stars {
+    opacity: .5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-materiales-docente *,
+  .edu-materiales-docente *::before,
+  .edu-materiales-docente *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

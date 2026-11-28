@@ -1,0 +1,782 @@
+/* ========================================
+   EDUAI - ANALITICA EDUCATIVA
+======================================== */
+
+.edu-analitica {
+  font-family: 'Sora', sans-serif;
+}
+
+/* ========================================
+   BANNER PRINCIPAL
+======================================== */
+
+#root .eduai-cosmic .edu-analitica .ae-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-height: 290px;
+  padding: 35px 40px;
+
+  display: flex;
+  align-items: center;
+
+  border-radius: 26px;
+  border: 1px solid #a0eaff;
+
+  background:
+    radial-gradient(
+      ellipse at 60% 0%,
+      #51cbe599,
+      transparent 55%
+    ),
+    linear-gradient(
+      115deg,
+      #142344,
+      #254c83 48%,
+      #6843b1
+    ) !important;
+
+  box-shadow:
+    0 0 20px #79dfff99,
+    0 10px 30px #243c8055,
+    inset 0 0 35px #ffffff12;
+}
+
+.ae-content {
+  position: relative;
+  z-index: 3;
+  width: 65%;
+}
+
+/* TITULO */
+
+#root .eduai-cosmic .edu-analitica h1.ae-title,
+#root .eduai-cosmic .edu-analitica h1.ae-title span {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(32px, 4vw, 55px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -1.8px !important;
+  line-height: 1.2 !important;
+  margin: 0;
+}
+
+#root .eduai-cosmic .edu-analitica h1.ae-title {
+  color: #ffffff !important;
+  text-shadow: 0 0 18px #a9eaff44;
+}
+
+#root .eduai-cosmic .edu-analitica h1.ae-title span {
+  background: linear-gradient(
+    100deg,
+    #ffffff,
+    #a7f3ff,
+    #5ad9f5
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+}
+
+/* LINEA LUMINOSA */
+
+.ae-line {
+  width: 180px;
+  height: 5px;
+  margin: 12px 0 23px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    90deg,
+    #67e8f9,
+    #c2b0ff,
+    transparent
+  );
+
+  box-shadow: 0 0 12px #83eaff;
+}
+
+/* FRASE */
+
+#root .eduai-cosmic .edu-analitica h2.ae-phrase {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(18px, 2vw, 25px) !important;
+  font-weight: 700 !important;
+
+  color: white !important;
+
+  letter-spacing: -.5px !important;
+  margin: 0 0 12px;
+}
+
+#root .eduai-cosmic .edu-analitica .ae-description {
+  color: #e0ebff !important;
+  font-size: 14px;
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   IMAGEN PNG
+======================================== */
+
+.ae-illustration {
+  position: absolute;
+
+  width: 39%;
+  height: 100%;
+
+  right: 10px;
+  bottom: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ae-illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 20px #8ceaff55);
+
+  animation: aeFloat 5s ease-in-out infinite;
+}
+
+@keyframes aeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ========================================
+   ESTRELLAS
+======================================== */
+
+.ae-stars {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ae-stars span {
+  position: absolute;
+
+  color: #d5f8ff;
+
+  text-shadow:
+    0 0 8px #ffffff,
+    0 0 18px #64ddff;
+
+  animation: aeTwinkle 3s ease-in-out infinite;
+}
+
+.ae-stars span:nth-child(1) {
+  top: 12%;
+  left: 48%;
+  font-size: 22px;
+}
+
+.ae-stars span:nth-child(2) {
+  top: 15%;
+  right: 7%;
+  font-size: 24px;
+  animation-delay: .5s;
+}
+
+.ae-stars span:nth-child(3) {
+  bottom: 15%;
+  right: 38%;
+  font-size: 18px;
+  animation-delay: 1s;
+}
+
+.ae-stars span:nth-child(4) {
+  bottom: 10%;
+  right: 6%;
+  font-size: 26px;
+}
+
+.ae-stars span:nth-child(5) {
+  top: 40%;
+  right: 3%;
+  font-size: 12px;
+  animation-delay: 1.5s;
+}
+
+.ae-stars span:nth-child(6) {
+  top: 8%;
+  right: 27%;
+  font-size: 14px;
+}
+
+.ae-stars span:nth-child(7) {
+  bottom: 9%;
+  left: 43%;
+  font-size: 12px;
+  animation-delay: .8s;
+}
+
+.ae-stars span:nth-child(8) {
+  top: 55%;
+  left: 54%;
+  font-size: 17px;
+  animation-delay: 2s;
+}
+
+@keyframes aeTwinkle {
+  0%, 100% {
+    opacity: .45;
+    transform: scale(.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* ========================================
+   FILTRO DE ACTIVIDADES
+======================================== */
+
+#root .eduai-cosmic .edu-analitica .ae-filter {
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #e5e6ff,
+    #d2eaff
+  ) !important;
+
+  padding: 20px 25px !important;
+
+  border: 1px solid #d4f3ff !important;
+  border-radius: 20px !important;
+
+  box-shadow: 0 5px 20px #263b7133;
+
+  transition: box-shadow .35s ease;
+}
+
+#root .edu-analitica .ae-filter label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ae-filter-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #24365c;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.ae-filter-label svg {
+  color: #6659d9;
+}
+
+#root .edu-analitica .ae-filter select {
+  width: 55%;
+  min-height: 45px;
+  padding: 10px 15px;
+
+  background: #ffffff !important;
+  color: #233554 !important;
+
+  border: 1px solid #d7dff3 !important;
+  border-radius: 13px !important;
+
+  font-weight: 600;
+  font-size: 14px;
+
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+#root .edu-analitica .ae-filter select:hover {
+  border-color: #9da7ed !important;
+  box-shadow: 0 0 12px #8ceaff66;
+}
+
+#root .edu-analitica .ae-filter select:focus {
+  outline: none !important;
+  border-color: #64cfe9 !important;
+
+  box-shadow:
+    0 0 0 3px #9eeaff44,
+    0 0 15px #a6caff55;
+}
+
+/* ========================================
+   ESTADOS VACIOS
+======================================== */
+
+#root .eduai-cosmic .edu-analitica p.border-dashed {
+  padding: 45px 25px !important;
+
+  background: linear-gradient(
+    125deg,
+    #ffffff,
+    #eceaff,
+    #d5eaff
+  ) !important;
+
+  color: #435477 !important;
+
+  border: 1px solid #d4edff !important;
+  border-radius: 23px !important;
+
+  font-weight: 500;
+
+  box-shadow: 0 6px 20px #253b7033;
+}
+
+/* ========================================
+   INDICADORES INDEPENDIENTES
+======================================== */
+
+#root .eduai-cosmic .edu-analitica
+section.xl\:grid-cols-4 {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+#root .eduai-cosmic .edu-analitica
+section.xl\:grid-cols-4::before,
+
+#root .eduai-cosmic .edu-analitica
+section.xl\:grid-cols-4::after {
+  display: none !important;
+}
+
+/* TARJETAS */
+
+#root .eduai-cosmic .edu-analitica article {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #ebedff,
+    #d4e4ff
+  ) !important;
+
+  border: 1px solid #c7eaff !important;
+  border-radius: 22px !important;
+
+  box-shadow: 0 6px 18px #253b7033;
+
+  transition:
+    transform .35s ease,
+    background .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease !important;
+}
+
+/* CURVA DECORATIVA */
+
+#root .edu-analitica article::before {
+  content: "";
+
+  position: absolute;
+
+  right: -65px;
+  bottom: -95px;
+
+  width: 180px;
+  height: 180px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #a18af366,
+    #61cfff66
+  );
+
+  border: 1px solid #ffffff55;
+
+  z-index: -1;
+  pointer-events: none;
+
+  transition: transform .45s ease;
+}
+
+/* HOVER DE LOS INDICADORES */
+
+#root .eduai-cosmic .edu-analitica
+section.xl\:grid-cols-4 article:hover {
+  background: linear-gradient(
+    125deg,
+    #19365f,
+    #3466a4,
+    #7364c8
+  ) !important;
+
+  border-color: #a0f4ff !important;
+
+  box-shadow:
+    0 0 15px #83eaff,
+    0 0 25px #9c83ff66,
+    0 12px 25px #172d6960 !important;
+
+  transform: translateY(-5px);
+}
+
+#root .edu-analitica article:hover::before {
+  transform: scale(1.65);
+}
+
+#root .eduai-cosmic .edu-analitica
+section.xl\:grid-cols-4 article:hover p {
+  color: white !important;
+}
+
+/* ICONOS DE INDICADORES */
+
+#root .edu-analitica
+section.xl\:grid-cols-4 article svg {
+  box-sizing: content-box;
+
+  width: 22px;
+  height: 22px;
+  padding: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #5368e7,
+    #8545dc
+  );
+
+  color: white !important;
+  border-radius: 13px;
+
+  box-shadow: 0 4px 12px #7655d766;
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+#root .edu-analitica
+section.xl\:grid-cols-4 article:hover svg {
+  transform: rotate(-10deg) scale(1.1);
+  color: #b6faff !important;
+  box-shadow: 0 0 18px #70eaff;
+}
+
+/* ========================================
+   PESTANAS DE ANALITICA
+======================================== */
+
+#root .eduai-cosmic .edu-analitica nav {
+  background: linear-gradient(
+    120deg,
+    #19294d,
+    #304e85,
+    #49317f
+  ) !important;
+
+  border: 1px solid #8acbff !important;
+  border-radius: 20px !important;
+
+  padding: 10px !important;
+
+  box-shadow: 0 5px 18px #263b7155;
+}
+
+#root .edu-analitica nav button {
+  position: relative;
+
+  flex: 1;
+  min-width: 130px;
+
+  color: #dbe9ff !important;
+  background: transparent !important;
+
+  border: 1px solid transparent;
+  border-radius: 13px !important;
+
+  transition:
+    background .3s ease,
+    box-shadow .3s ease,
+    transform .3s ease;
+}
+
+#root .edu-analitica nav button:hover {
+  background: #ffffff20 !important;
+  transform: translateY(-2px);
+}
+
+#root .edu-analitica nav button[aria-pressed="true"] {
+  background: linear-gradient(
+    120deg,
+    #48b9da,
+    #626bdc,
+    #8651d6
+  ) !important;
+
+  color: white !important;
+
+  border-color: #a1f5ff !important;
+
+  box-shadow:
+    0 0 12px #81eaff99,
+    inset 0 0 10px #ffffff22;
+}
+
+/* ========================================
+   RECOMENDACIONES DE KORA
+======================================== */
+
+#root .eduai-cosmic .edu-analitica
+section:has(> div > div > svg.lucide-sparkles) {
+  position: relative;
+
+  background: linear-gradient(
+    135deg,
+    #19294d,
+    #304e85,
+    #49317f
+  ) !important;
+
+  border: 1px solid #8acbff !important;
+  border-radius: 24px !important;
+
+  padding: 25px !important;
+
+  box-shadow: 0 0 18px #8ddfff55;
+}
+
+#root .eduai-cosmic .edu-analitica
+section:has(> div > div > svg.lucide-sparkles) :is(h2,p,li,span) {
+  color: #ffffff !important;
+}
+
+#root .edu-analitica
+section:has(> div > div > svg.lucide-sparkles) li {
+  background: #ffffff12;
+
+  padding: 13px;
+  border-radius: 12px;
+
+  border: 1px solid #ffffff18;
+
+  transition:
+    background .3s ease,
+    transform .3s ease;
+}
+
+#root .edu-analitica
+section:has(> div > div > svg.lucide-sparkles) li:hover {
+  background: #ffffff25;
+  transform: translateX(4px);
+}
+
+/* ========================================
+   REFLEXIONES Y ANALISIS POR ESTUDIANTE
+======================================== */
+
+#root .eduai-cosmic .edu-analitica
+section:not(.xl\:grid-cols-4) article:hover {
+  background: linear-gradient(
+    135deg,
+    #f1ffff,
+    #c8edf8,
+    #d2d5ff
+  ) !important;
+
+  border-color: #8af5ff !important;
+
+  box-shadow:
+    0 0 15px #79eaff,
+    0 0 25px #61dfff55 !important;
+
+  transform: translateY(-4px);
+}
+
+/* MANTENER LETRAS OSCURAS */
+
+#root .eduai-cosmic .edu-analitica
+section:not(.xl\:grid-cols-4) article:hover :is(
+  h3, p, span, dt, dd, time
+) {
+  color: #202938 !important;
+}
+
+/* TITULOS INTERNOS */
+
+#root .eduai-cosmic .edu-analitica
+h2:not(.ae-phrase),
+
+#root .eduai-cosmic .edu-analitica h3 {
+  font-family: 'Sora', sans-serif !important;
+  font-weight: 700 !important;
+}
+
+#root .eduai-cosmic .edu-analitica h3 {
+  font-size: 17px !important;
+}
+
+/* ========================================
+   BARRAS DE ANALISIS
+======================================== */
+
+#root .edu-analitica [role="progressbar"] {
+  height: 12px !important;
+
+  background: #d9e1f4 !important;
+  border-radius: 20px !important;
+
+  box-shadow: inset 0 2px 4px #253b7015;
+}
+
+#root .edu-analitica [role="progressbar"] > div {
+  border-radius: 20px !important;
+
+  transition: width .7s ease;
+}
+
+#root .edu-analitica
+[role="progressbar"] > .bg-eduai-primary {
+  background: linear-gradient(
+    90deg,
+    #426de3,
+    #52d7ef
+  ) !important;
+}
+
+#root .edu-analitica
+[role="progressbar"] > .bg-amber-500 {
+  background: linear-gradient(
+    90deg,
+    #e9a13a,
+    #ffd68a
+  ) !important;
+}
+
+#root .edu-analitica
+[role="progressbar"] > .bg-violet-500 {
+  background: linear-gradient(
+    90deg,
+    #6854d9,
+    #b58aff
+  ) !important;
+}
+
+#root .edu-analitica
+[role="progressbar"] > .bg-rose-500 {
+  background: linear-gradient(
+    90deg,
+    #db5798,
+    #f5a4c9
+  ) !important;
+}
+
+/* ========================================
+   MODO OSCURO
+======================================== */
+
+#root .dark .eduai-cosmic .edu-analitica article,
+.dark #root .eduai-cosmic .edu-analitica article,
+#root .eduai-cosmic.dark .edu-analitica article,
+
+#root .dark .eduai-cosmic .edu-analitica .ae-filter,
+.dark #root .eduai-cosmic .edu-analitica .ae-filter,
+#root .eduai-cosmic.dark .edu-analitica .ae-filter,
+
+#root .dark .eduai-cosmic .edu-analitica p.border-dashed,
+.dark #root .eduai-cosmic .edu-analitica p.border-dashed,
+#root .eduai-cosmic.dark .edu-analitica p.border-dashed {
+  background: linear-gradient(
+    135deg,
+    #192b4c,
+    #303f70,
+    #48346e
+  ) !important;
+
+  border-color: #6c83bd !important;
+  color: white !important;
+}
+
+.dark .edu-analitica .ae-filter-label {
+  color: white !important;
+}
+
+#root .dark .edu-analitica .ae-filter select,
+.dark #root .edu-analitica .ae-filter select {
+  background: #172944 !important;
+  color: white !important;
+  border-color: #52668e !important;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+  #root .eduai-cosmic .edu-analitica .ae-banner {
+    min-height: 400px;
+    padding: 25px;
+    align-items: flex-start;
+  }
+
+  .ae-content {
+    width: 100%;
+  }
+
+  .ae-illustration {
+    width: 65%;
+    height: 180px;
+    right: 0;
+    bottom: 0;
+  }
+
+  #root .eduai-cosmic .edu-analitica h1.ae-title,
+  #root .eduai-cosmic .edu-analitica h1.ae-title span {
+    font-size: 32px !important;
+  }
+
+  #root .edu-analitica .ae-filter label {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #root .edu-analitica .ae-filter select {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-analitica *,
+  .edu-analitica *::before,
+  .edu-analitica *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,390 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap');
+
+/* ========================================
+   EDUAI - MI HORARIO
+======================================== */
+
+#root .eduai-cosmic .mh-banner {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 220px;
+  min-height: 0;
+  padding: 20px 35px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1.5px solid #a4efff;
+
+  background:
+    radial-gradient(
+      ellipse at 65% 0%,
+      #429fbd80,
+      transparent 65%
+    ),
+    linear-gradient(
+      115deg,
+      #142343 0%,
+      #203963 35%,
+      #34538c 65%,
+      #7048b8 100%
+    );
+
+  box-shadow:
+    0 0 18px #83eaff70,
+    inset 0 0 25px #8edfff20;
+}
+
+/* CONTENIDO */
+
+.mh-banner-content {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  min-width: 0;
+}
+
+/* TIPOGRAFÍA SORA
+   Evita el conflicto global con Bodoni Moda */
+
+#root .eduai-cosmic .mh-banner h1.mh-title,
+#root .eduai-cosmic .mh-banner h1.mh-title * {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 56px !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  letter-spacing: -2px !important;
+  line-height: 1.2 !important;
+}
+
+#root .eduai-cosmic .mh-banner h1.mh-title {
+  margin: 0 !important;
+  color: #f1faff !important;
+
+  text-shadow:
+    0 0 10px #a6ddff70,
+    0 0 20px #a6ddff40 !important;
+}
+
+/* PALABRA HORARIO */
+
+#root .eduai-cosmic .mh-banner h1.mh-title * {
+  display: inline-block !important;
+
+  background: linear-gradient(
+    110deg,
+    #c5ffff,
+    #80eaff,
+    #50c8ee
+  ) !important;
+
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+
+  text-shadow: none !important;
+  filter: drop-shadow(0 0 9px #58dfff60);
+}
+
+/* TRAZO LUMINOSO */
+
+.mh-title-line {
+  width: 190px;
+  height: 3px;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    #c9ffff,
+    #60e7ff,
+    #a69aff,
+    transparent
+  );
+
+  box-shadow: 0 0 12px #70eaff90;
+}
+
+/* SUBTÍTULO */
+
+#root .eduai-cosmic .mh-banner h2.mh-subtitle {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.4px !important;
+  line-height: 1.4 !important;
+  color: #f3f8ff !important;
+  margin: 0 0 5px !important;
+}
+
+/* DESCRIPCIÓN */
+
+#root .eduai-cosmic .mh-banner .mh-description {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: #d6e7ff !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+}
+
+/* ========================================
+   ILUSTRACIÓN DE KORA
+======================================== */
+
+.mh-illustration {
+  position: relative;
+  width: 38%;
+  height: 180px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  flex-shrink: 0;
+}
+
+.mh-banner-image {
+  position: relative;
+  z-index: 4;
+
+  width: 100%;
+  height: 205px;
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 18px #8feaff60);
+
+  animation: mh-float 5s ease-in-out infinite;
+  transition: filter 0.4s ease;
+}
+
+/* HALO */
+
+.mh-halo {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    #8defff55,
+    #63a9ff25 45%,
+    transparent 72%
+  );
+
+  animation: mh-halo-pulse 5s ease-in-out infinite;
+}
+
+/* ÓRBITAS */
+
+.mh-orbit {
+  position: absolute;
+  width: 85%;
+  height: 85px;
+  border: 1px solid #b5f5ff80;
+  border-radius: 50%;
+
+  box-shadow: 0 0 12px #8defff30;
+}
+
+.mh-orbit-1 {
+  transform: rotate(-25deg);
+}
+
+.mh-orbit-2 {
+  transform: rotate(25deg);
+  border-color: #d3baff80;
+}
+
+/* ========================================
+   AURORAS
+======================================== */
+
+.mh-aurora {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(45px);
+}
+
+.mh-aurora-1 {
+  width: 65%;
+  height: 160px;
+  top: -100px;
+  left: 25%;
+  background: #62eaff80;
+}
+
+.mh-aurora-2 {
+  width: 50%;
+  height: 100px;
+  bottom: -65px;
+  right: 0;
+  background: #a28aff90;
+}
+
+/* ========================================
+   ESTRELLAS
+======================================== */
+
+.mh-star {
+  position: absolute;
+  color: #d4ffff;
+  pointer-events: none;
+
+  text-shadow:
+    0 0 8px #80edff,
+    0 0 18px #80edff;
+
+  animation: mh-twinkle 3s ease-in-out infinite;
+}
+
+.mh-star-1 {
+  top: 12%;
+  left: 52%;
+  font-size: 26px;
+}
+
+.mh-star-2 {
+  top: 24%;
+  right: 5%;
+  font-size: 20px;
+  animation-delay: 0.5s;
+}
+
+.mh-star-3 {
+  bottom: 10%;
+  right: 8%;
+  font-size: 30px;
+  animation-delay: 1s;
+}
+
+.mh-star-4 {
+  bottom: 14%;
+  left: 55%;
+  font-size: 22px;
+  animation-delay: 1.5s;
+}
+
+.mh-star-5 {
+  top: 8%;
+  right: 25%;
+  font-size: 12px;
+  animation-delay: 2s;
+}
+
+/* ========================================
+   ANIMACIONES
+======================================== */
+
+@keyframes mh-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes mh-twinkle {
+  0%, 100% {
+    opacity: 0.5;
+    scale: 0.85;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.1;
+  }
+}
+
+@keyframes mh-halo-pulse {
+  0%, 100% {
+    opacity: 0.6;
+    scale: 0.95;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+
+/* HOVER */
+
+.mh-banner:hover .mh-banner-image {
+  filter: drop-shadow(0 0 25px #8feaff90);
+}
+
+/* ========================================
+   PANTALLAS PEQUEÑAS
+======================================== */
+
+@media (max-width: 768px) {
+
+  #root .eduai-cosmic .mh-banner {
+    height: auto;
+    min-height: 190px;
+    padding: 18px;
+  }
+
+  #root .eduai-cosmic .mh-banner h1.mh-title,
+  #root .eduai-cosmic .mh-banner h1.mh-title * {
+    font-size: 36px !important;
+    letter-spacing: -1px !important;
+  }
+
+  #root .eduai-cosmic .mh-banner h2.mh-subtitle {
+    font-size: 15px !important;
+  }
+
+  #root .eduai-cosmic .mh-banner .mh-description {
+    font-size: 12px !important;
+  }
+
+  .mh-banner-image {
+    height: 160px;
+  }
+
+  .mh-illustration {
+    height: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  #root .eduai-cosmic .mh-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .mh-title-line {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .mh-illustration {
+    width: 90%;
+    margin-top: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .mh-banner-image,
+  .mh-star,
+  .mh-halo {
+    animation: none;
+  }
+}

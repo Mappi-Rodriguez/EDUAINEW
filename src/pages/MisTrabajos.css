@@ -1,0 +1,830 @@
+
+/* ========================================
+   EDUAI - MIS TRABAJOS
+======================================== */
+
+.edu-trabajos {
+  width: 100%;
+}
+
+/* BANNER PRINCIPAL */
+
+#root .eduai-cosmic .edu-trabajos .mt-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  height: 220px;
+  padding: 28px 36px;
+  overflow: hidden;
+
+  border-radius: 22px;
+  border: 1px solid #a5efff;
+
+  background:
+    radial-gradient(
+      ellipse at 55% -10%,
+      #58d9ed90,
+      transparent 65%
+    ),
+    linear-gradient(
+      115deg,
+      #142343 5%,
+      #294775 48%,
+      #7047b9 100%
+    ) !important;
+
+  box-shadow:
+    0 0 22px #8eeaff55,
+    inset 0 0 28px #9ecfff15;
+}
+
+.mt-banner-content {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  min-width: 0;
+}
+
+/* TIPOGRAFÍA CORREGIDA */
+
+#root .eduai-cosmic .edu-trabajos .mt-banner h1.mt-title,
+#root .eduai-cosmic .edu-trabajos .mt-banner h1.mt-title * {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(32px, 3.6vw, 54px) !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  letter-spacing: -2px !important;
+  line-height: 1.2 !important;
+}
+
+#root .eduai-cosmic .edu-trabajos .mt-banner h1.mt-title {
+  margin: 0;
+  color: #f1faff !important;
+  text-shadow: 0 0 18px #b4eaff50;
+}
+
+#root .eduai-cosmic .edu-trabajos .mt-title b {
+  background: linear-gradient(
+    110deg,
+    #c5ffff,
+    #80eaff,
+    #50c8ee
+  ) !important;
+
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}
+
+/* LÍNEA LUMINOSA */
+
+.mt-title-line {
+  width: 230px;
+  height: 4px;
+  margin: 17px 0;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    #c5ffff,
+    #68dfff,
+    #b19bff,
+    transparent
+  );
+
+  box-shadow: 0 0 12px #8ceaff80;
+}
+
+/* SUBTÍTULOS */
+
+#root .eduai-cosmic .edu-trabajos .mt-banner h2.mt-subtitle {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.5px !important;
+  color: #f1faff !important;
+
+  margin: 0 0 8px;
+}
+
+#root .eduai-cosmic .edu-trabajos .mt-description {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 14px !important;
+  color: #d4e5ff !important;
+  font-weight: 400;
+}
+
+/* ILUSTRACIÓN */
+
+.mt-illustration {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.mt-banner-image {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  height: 205px;
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 16px #8ceaff60);
+  animation: mtFloat 5s ease-in-out infinite;
+}
+
+/* HALO Y ÓRBITAS */
+
+.mt-halo {
+  position: absolute;
+  width: 85%;
+  height: 85%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse,
+    #72dfff50,
+    transparent 70%
+  );
+
+  filter: blur(12px);
+}
+
+.mt-orbit {
+  position: absolute;
+  width: 95%;
+  height: 70%;
+
+  border: 1px solid #a5eaff65;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.mt-orbit-1 {
+  transform: rotate(-20deg);
+}
+
+.mt-orbit-2 {
+  transform: rotate(20deg);
+  border-color: #c8b5ff60;
+}
+
+/* ESTRELLAS */
+
+.mt-star {
+  position: absolute;
+  z-index: 1;
+
+  color: #d2ffff;
+  text-shadow: 0 0 14px #8ceaff;
+
+  animation: mtTwinkle 3s ease-in-out infinite alternate;
+}
+
+.mt-star-1 {
+  top: 18%;
+  left: 54%;
+  font-size: 27px;
+}
+
+.mt-star-2 {
+  bottom: 17%;
+  left: 58%;
+  font-size: 23px;
+  animation-delay: 1s;
+}
+
+.mt-star-3 {
+  right: 5%;
+  bottom: 12%;
+  font-size: 28px;
+  animation-delay: 0.5s;
+}
+
+.mt-star-4 {
+  top: 12%;
+  right: 6%;
+  font-size: 20px;
+  animation-delay: 1.5s;
+}
+
+@keyframes mtFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes mtTwinkle {
+  from {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* ========================================
+   PESTAÑAS
+======================================== */
+
+#root .eduai-cosmic .edu-trabajos .mt-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 7px;
+
+  background: linear-gradient(
+    110deg,
+    #182c59,
+    #364782,
+    #514194
+  );
+
+  border: 1px solid #a5eaff90;
+  border-radius: 15px;
+
+  box-shadow: 0 4px 18px #263d7935;
+}
+
+#root .eduai-cosmic .edu-trabajos .mt-tab {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  flex: 1;
+  padding: 13px 15px;
+
+  font-family: 'Sora', sans-serif !important;
+  font-size: 14px;
+  font-weight: 600;
+
+  background: transparent !important;
+  color: #d8eaff !important;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+#root .eduai-cosmic .edu-trabajos .mt-tab:hover {
+  background: #9ceaff20 !important;
+  border-color: #9ceaff60;
+  color: white !important;
+}
+
+#root .eduai-cosmic .edu-trabajos .mt-tab.mt-tab-active {
+  background: linear-gradient(
+    110deg,
+    #388cce,
+    #576bd8,
+    #8851dc
+  ) !important;
+
+  color: white !important;
+  border-color: #b3f5ff;
+
+  box-shadow:
+    0 0 14px #83eaff70,
+    inset 0 0 12px #c0faff20;
+}
+
+.mt-tab svg {
+  color: #bff5ff;
+}
+
+/* ========================================
+   BUSCADORES Y FILTROS
+======================================== */
+
+#root .eduai-cosmic .edu-trabajos input[type="text"],
+#root .eduai-cosmic .edu-trabajos input[type="search"],
+#root .eduai-cosmic .edu-trabajos select {
+  border: 1px solid #b9d7f6 !important;
+  border-radius: 12px !important;
+
+  background: linear-gradient(
+    110deg,
+    #ffffff,
+    #edf3ff
+  ) !important;
+
+  color: #253d67 !important;
+
+  transition: all 0.25s ease;
+}
+
+#root .eduai-cosmic .edu-trabajos input:focus,
+#root .eduai-cosmic .edu-trabajos select:focus {
+  outline: none;
+  border-color: #5adcf1 !important;
+
+  box-shadow:
+    0 0 0 3px #6edfff35,
+    0 0 14px #6edfff45 !important;
+}
+
+/* ========================================
+   DOCUMENTOS GUARDADOS
+======================================== */
+
+/* Oculta el encabezado repetido del estudiante */
+
+.edu-trabajos .mt-guardados .mt-original-header {
+  display: none !important;
+}
+
+/* Tarjetas de estadísticas y documentos */
+
+#root .eduai-cosmic .mt-guardados .grid > div.bg-white {
+  background: linear-gradient(
+    135deg,
+    #fcfcff,
+    #e8e9fc,
+    #d8e7ff
+  ) !important;
+
+  border: 1px solid #c3eaff !important;
+  border-radius: 16px !important;
+
+  box-shadow: 0 5px 18px #263d7925;
+  transition: all 0.25s ease;
+}
+
+#root .eduai-cosmic .mt-guardados .grid > div.bg-white:hover {
+  transform: translateY(-3px);
+
+  border-color: #8edfff !important;
+
+  box-shadow:
+    0 8px 20px #263d7940,
+    0 0 14px #9ceaff50;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+  #root .eduai-cosmic .edu-trabajos .mt-banner {
+    height: 190px;
+    padding: 20px;
+  }
+
+  #root .eduai-cosmic .edu-trabajos .mt-banner h1.mt-title,
+  #root .eduai-cosmic .edu-trabajos .mt-banner h1.mt-title * {
+    font-size: 32px !important;
+    letter-spacing: -1px !important;
+  }
+
+  #root .eduai-cosmic .edu-trabajos .mt-banner h2.mt-subtitle {
+    font-size: 15px !important;
+  }
+
+  #root .eduai-cosmic .edu-trabajos .mt-description {
+    font-size: 12px !important;
+  }
+
+  .mt-banner-image {
+    height: 150px;
+  }
+
+  .mt-title-line {
+    width: 150px;
+    margin: 12px 0;
+  }
+
+  #root .eduai-cosmic .edu-trabajos .mt-tab {
+    font-size: 12px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  #root .eduai-cosmic .edu-trabajos .mt-banner {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .mt-illustration {
+    width: 100%;
+    height: 160px;
+    margin-top: 10px;
+  }
+
+  .mt-tab svg {
+    width: 16px;
+    flex-shrink: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .mt-banner-image,
+  .mt-star {
+    animation: none;
+  }
+}
+
+/* =========================================
+   DOCUMENTOS GUARDADOS - DISEÑO Y HOVERS
+========================================= */
+
+/* TARJETAS DE ESTADÍSTICAS */
+
+#root .eduai-cosmic .mt-guardados .grid.mb-6 > div {
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(
+    125deg,
+    #ffffff,
+    #eae9fc,
+    #d9e8ff
+  ) !important;
+
+  border: 1px solid #c5eaff !important;
+  border-radius: 17px !important;
+
+  box-shadow: 0 5px 18px #263d7925;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease !important;
+}
+
+/* Línea inferior decorativa */
+
+.mt-guardados .grid.mb-6 > div::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    #48c8e8,
+    #9261e7,
+    transparent
+  );
+}
+
+/* Estrellas de las tarjetas */
+
+.mt-guardados .grid.mb-6 > div::after {
+  content: '✧';
+
+  position: absolute;
+  top: 7px;
+  right: 13px;
+
+  color: #849fe7;
+  font-size: 24px;
+
+  transition: all 0.3s ease;
+}
+
+/* HOVER DE LAS ESTADÍSTICAS */
+
+#root .eduai-cosmic .mt-guardados .grid.mb-6 > div:hover {
+  transform: translateY(-5px);
+
+  border-color: #a5f4ff !important;
+
+  box-shadow:
+    0 8px 22px #263d7940,
+    0 0 20px #9ceaff80 !important;
+}
+
+.mt-guardados .grid.mb-6 > div:hover::after {
+  color: #527be0;
+  transform: rotate(30deg) scale(1.25);
+  text-shadow: 0 0 12px #75caff;
+}
+
+/* ICONOS */
+
+.mt-guardados .grid.mb-6 > div > div:first-child {
+  transition: all 0.3s ease;
+  border-radius: 13px !important;
+}
+
+.mt-guardados .grid.mb-6 > div:hover > div:first-child {
+  transform: rotate(-8deg) scale(1.12);
+  box-shadow: 0 0 15px #91b9ff70;
+}
+
+/* NÚMEROS */
+
+#root .eduai-cosmic .mt-guardados .grid.mb-6 .text-2xl {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 30px !important;
+  font-weight: 800 !important;
+
+  color: #263c71 !important;
+}
+
+/* =========================================
+   BUSCADOR Y FILTROS
+========================================= */
+
+#root .eduai-cosmic .mt-guardados .p-4.mb-6 {
+  background: linear-gradient(
+    110deg,
+    #ffffff,
+    #dce9ff
+  ) !important;
+
+  border: 1px solid #c5eaff !important;
+  border-radius: 15px !important;
+
+  transition: all 0.3s ease;
+}
+
+.mt-guardados .p-4.mb-6:focus-within {
+  box-shadow: 0 0 18px #9ceaff80;
+}
+
+#root .eduai-cosmic .mt-guardados input:hover,
+#root .eduai-cosmic .mt-guardados select:hover {
+  border-color: #80b9ef !important;
+}
+
+#root .eduai-cosmic .mt-guardados input:focus,
+#root .eduai-cosmic .mt-guardados select:focus {
+  border-color: #55d8ed !important;
+
+  box-shadow:
+    0 0 0 3px #65ddff30,
+    0 0 14px #65ddff50 !important;
+}
+
+/* =========================================
+   TARJETA SIN TRABAJOS
+========================================= */
+
+#root .eduai-cosmic .mt-guardados .p-12.text-center {
+  position: relative;
+  overflow: hidden;
+
+  padding: 30px 20px !important;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #c1d6ff60,
+      transparent 65%
+    ),
+    linear-gradient(
+      120deg,
+      #ffffff,
+      #eae8fc,
+      #d7e8ff
+    ) !important;
+
+  border: 1px solid #c5eaff !important;
+  border-radius: 20px !important;
+
+  box-shadow: 0 6px 24px #263d7925;
+
+  transition: all 0.3s ease;
+}
+
+#root .eduai-cosmic .mt-guardados .p-12.text-center:hover {
+  box-shadow:
+    0 8px 24px #263d7935,
+    0 0 20px #a6efff60;
+}
+
+/* ICONO CENTRAL */
+
+#root .eduai-cosmic .mt-guardados .p-12.text-center > div:first-child {
+  position: relative;
+
+  width: 90px !important;
+  height: 90px !important;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #b8d1ff,
+    #d8c7ff
+  ) !important;
+
+  border: 2px solid #ffffff;
+  border-radius: 23px !important;
+
+  box-shadow:
+    0 6px 20px #7d9ce750,
+    0 0 15px #a3d9ff70;
+
+  animation: mtDocumentFloat 4s ease-in-out infinite;
+}
+
+#root .eduai-cosmic .mt-guardados .p-12.text-center > div:first-child svg {
+  color: #527bd5 !important;
+
+  filter: drop-shadow(0 0 6px #92b8ff);
+}
+
+/* ÓRBITAS DECORATIVAS */
+
+.mt-guardados .p-12.text-center > div:first-child::before,
+.mt-guardados .p-12.text-center > div:first-child::after {
+  content: '';
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 155px;
+  height: 60px;
+
+  border: 1px solid #87b4ec90;
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.mt-guardados .p-12.text-center > div:first-child::before {
+  transform: translate(-50%, -50%) rotate(-25deg);
+}
+
+.mt-guardados .p-12.text-center > div:first-child::after {
+  transform: translate(-50%, -50%) rotate(25deg);
+  border-color: #b19ae590;
+}
+
+/* ESTRELLAS DECORATIVAS */
+
+.mt-guardados .p-12.text-center::before,
+.mt-guardados .p-12.text-center::after {
+  position: absolute;
+
+  color: #83a4e6;
+  font-size: 30px;
+
+  pointer-events: none;
+
+  animation: mtDocumentTwinkle 3s ease-in-out infinite alternate;
+}
+
+.mt-guardados .p-12.text-center::before {
+  content: '✦';
+  left: 20%;
+  top: 22%;
+}
+
+.mt-guardados .p-12.text-center::after {
+  content: '✧';
+  right: 19%;
+  bottom: 22%;
+
+  animation-delay: 1s;
+}
+
+/* TÍTULO DE LA TARJETA */
+
+#root .eduai-cosmic .mt-guardados .p-12.text-center h3 {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.6px !important;
+
+  color: #263c71 !important;
+}
+
+/* DESCRIPCIÓN */
+
+#root .eduai-cosmic .mt-guardados .p-12.text-center p {
+  color: #65738f !important;
+  font-size: 15px !important;
+}
+
+/* =========================================
+   BOTÓN IR A MIS CLASES
+========================================= */
+
+#root .eduai-cosmic .mt-guardados .p-12.text-center button {
+  position: relative;
+  overflow: hidden;
+
+  padding: 13px 24px !important;
+
+  background: linear-gradient(
+    110deg,
+    #326acb,
+    #5268d9,
+    #8050d8
+  ) !important;
+
+  color: white !important;
+
+  border: 1px solid #a9dfff !important;
+  border-radius: 11px !important;
+
+  font-weight: 700 !important;
+
+  box-shadow: 0 5px 15px #597bd540;
+
+  transition: all 0.3s ease !important;
+}
+
+/* Reflejo luminoso */
+
+.mt-guardados .p-12.text-center button::before {
+  content: '';
+
+  position: absolute;
+  top: 0;
+  left: -80%;
+
+  width: 45%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff50,
+    transparent
+  );
+
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
+
+  pointer-events: none;
+}
+
+#root .eduai-cosmic .mt-guardados .p-12.text-center button:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 8px 20px #527bd560,
+    0 0 18px #8ceaff90 !important;
+}
+
+.mt-guardados .p-12.text-center button:hover::before {
+  left: 140%;
+}
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+@keyframes mtDocumentFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes mtDocumentTwinkle {
+  from {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-guardados *,
+  .mt-guardados *::before,
+  .mt-guardados *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

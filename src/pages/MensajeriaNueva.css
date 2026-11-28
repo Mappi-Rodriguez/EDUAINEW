@@ -1,0 +1,509 @@
+/* =====================================
+   EDUAI - MENSAJERÍA
+   ===================================== */
+
+#root .edu-mensajeria {
+  font-family: 'Sora', sans-serif !important;
+  border: 1px solid #a2eaff !important;
+  border-radius: 22px !important;
+  background: #edf2ff !important;
+  box-shadow:
+    0 0 24px #80eaff45,
+    0 15px 40px #17275c35 !important;
+  overflow: hidden;
+}
+
+/* PANEL IZQUIERDO */
+
+#root .edu-mensajeria > aside {
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      #329bd566,
+      transparent 65%
+    ),
+    linear-gradient(
+      155deg,
+      #142544 0%,
+      #253c70 45%,
+      #593b9c 100%
+    ) !important;
+
+  border-right: 1px solid #a6dfff70 !important;
+  color: #ffffff !important;
+}
+
+#root .edu-mensajeria > aside > div:first-child {
+  padding: 20px !important;
+  border-bottom: 1px solid #ffffff25 !important;
+}
+
+/* TIPOGRAFÍAS */
+
+#root .eduai-cosmic .edu-mensajeria h2,
+#root .eduai-cosmic .edu-mensajeria h3 {
+  font-family: 'Sora', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.5px !important;
+}
+
+#root .eduai-cosmic .edu-mensajeria > aside h2 {
+  color: #ffffff !important;
+  font-size: 19px !important;
+  text-shadow: 0 0 12px #75dcff55;
+}
+
+#root .edu-mensajeria > aside p,
+#root .edu-mensajeria > aside span {
+  color: #dce8ff !important;
+}
+
+/* BOTONES GENERALES */
+
+#root .edu-mensajeria button {
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease !important;
+}
+
+#root .edu-mensajeria button:not(:disabled) {
+  cursor: pointer;
+}
+
+#root .edu-mensajeria button:focus-visible {
+  outline: 2px solid #68dfff;
+  outline-offset: 3px;
+}
+
+/* REDACTAR */
+
+#root .edu-mensajeria > aside button.bg-eduai-primary {
+  background: linear-gradient(
+    115deg,
+    #337fc9,
+    #7852d5
+  ) !important;
+
+  color: white !important;
+  border: 1px solid #a9e7ff65 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 14px #18254e55;
+}
+
+#root .edu-mensajeria > aside button.bg-eduai-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px #7ceaff80 !important;
+}
+
+/* CREAR GRUPO */
+
+#root .edu-mensajeria > aside button.bg-violet-50 {
+  background: linear-gradient(
+    110deg,
+    #3977b655,
+    #9568e555
+  ) !important;
+
+  color: #d1f7ff !important;
+  border: 1px solid #a8ddff55 !important;
+  border-radius: 13px !important;
+  padding: 11px !important;
+}
+
+#root .edu-mensajeria > aside button.bg-violet-50:hover {
+  background: linear-gradient(
+    110deg,
+    #388bc9,
+    #7952ce
+  ) !important;
+
+  border-color: #b1f4ff !important;
+  box-shadow: 0 0 16px #74dfff65 !important;
+  transform: translateY(-2px);
+}
+
+/* BUSCADOR */
+
+#root .edu-mensajeria > aside input {
+  background: #f5f8ff !important;
+  border: 1px solid #c2d8fa !important;
+  border-radius: 12px !important;
+  color: #23365e !important;
+  padding-top: 11px !important;
+  padding-bottom: 11px !important;
+  transition: 0.25s ease;
+}
+
+#root .edu-mensajeria > aside input:focus {
+  border-color: #7beaff !important;
+  box-shadow: 0 0 15px #69dfff65 !important;
+  outline: none !important;
+}
+
+#root .edu-mensajeria input::placeholder {
+  color: #8794ac !important;
+}
+
+/* CONTACTOS Y CONVERSACIONES */
+
+#root .edu-mensajeria > aside > div:nth-child(2) button {
+  width: calc(100% - 20px) !important;
+  margin: 5px 10px !important;
+  padding: 13px !important;
+
+  background: #ffffff09 !important;
+  border: 1px solid #ffffff15 !important;
+  border-radius: 12px !important;
+}
+
+#root .edu-mensajeria > aside > div:nth-child(2) button:hover {
+  background: linear-gradient(
+    115deg,
+    #3c9ad555,
+    #a579ed55
+  ) !important;
+
+  border-color: #a3eaff !important;
+  box-shadow: 0 0 13px #79e5ff40 !important;
+  transform: translateY(-2px);
+}
+
+/* CONTACTO SELECCIONADO */
+
+#root .edu-mensajeria > aside button.border-l-4,
+#root .edu-mensajeria > aside button.border-eduai-primary {
+  background: linear-gradient(
+    115deg,
+    #3c9cd0,
+    #8152cf
+  ) !important;
+
+  border: 1px solid #c0f5ff !important;
+  box-shadow: 0 0 13px #6eeaff55 !important;
+}
+
+/* MENSAJES NO LEÍDOS */
+
+#root .edu-mensajeria > aside span.bg-red-500 {
+  background: #f05278 !important;
+  color: white !important;
+  box-shadow: 0 0 8px #f0527855;
+}
+
+/* PANEL DERECHO */
+
+#root .edu-mensajeria > section {
+  background: #f0f4ff !important;
+  min-width: 0;
+}
+
+/* CABECERA DE CONVERSACIÓN */
+
+#root .edu-mensajeria > section > div:first-child {
+  background:
+    radial-gradient(
+      ellipse at 45% 0%,
+      #4aa5ce66,
+      transparent 70%
+    ),
+    linear-gradient(
+      110deg,
+      #172c50,
+      #394b89,
+      #6043a3
+    ) !important;
+
+  padding: 20px 24px !important;
+  border-bottom: 1px solid #8edfff !important;
+}
+
+#root .eduai-cosmic .edu-mensajeria > section > div:first-child h3 {
+  color: #ffffff !important;
+  font-size: 20px !important;
+}
+
+#root .edu-mensajeria > section > div:first-child p {
+  color: #d0e6ff !important;
+}
+
+#root .edu-mensajeria > section > div:first-child button {
+  color: white !important;
+  background: #ffffff15 !important;
+}
+
+/* FONDO DEL CHAT */
+
+#root .edu-mensajeria > section > div:nth-child(2) {
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      #d7eaff80,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      #e2d6ff90,
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #f9fbff,
+      #edf1ff
+    ) !important;
+
+  position: relative;
+  min-height: 180px;
+}
+
+/* PATRÓN DE ESTRELLAS SUTIL */
+
+#root .edu-mensajeria > section > div:nth-child(2)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    radial-gradient(
+      circle,
+      #8096c83b 1px,
+      transparent 1.5px
+    );
+
+  background-size: 35px 35px;
+  pointer-events: none;
+}
+
+#root .edu-mensajeria > section > div:nth-child(2) > div {
+  position: relative;
+  z-index: 1;
+}
+
+/* CHAT VACÍO */
+
+#root .edu-mensajeria > section .h-full.justify-center {
+  flex-direction: column;
+  gap: 18px;
+  color: #64779e !important;
+  text-align: center;
+  font-size: 14px !important;
+  font-weight: 500;
+}
+
+#root .edu-mensajeria > section .h-full.justify-center::before {
+  content: '';
+  width: 65px;
+  height: 65px;
+  border-radius: 22px;
+
+  background-color: #dce5ff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%235a79cb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 10h25a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H18L8 40v-7a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5Z'/%3E%3Cpath d='M12 18h17M12 25h12M39 5v8M35 9h8'/%3E%3C/svg%3E");
+
+  background-size: 36px;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 5px 20px #8495d525;
+}
+
+/* MENSAJES ENVIADOS */
+
+#root .edu-mensajeria .justify-end > div.bg-eduai-primary {
+  background: linear-gradient(
+    120deg,
+    #337fce,
+    #6750c7
+  ) !important;
+
+  color: #ffffff !important;
+  border: 1px solid #91caff70 !important;
+  border-radius: 18px 18px 4px 18px !important;
+  box-shadow: 0 5px 14px #4565b52b;
+  padding: 13px 16px !important;
+  overflow-wrap: anywhere;
+}
+
+/* MENSAJES RECIBIDOS */
+
+#root .edu-mensajeria .justify-start > div.bg-white {
+  background: #ffffff !important;
+  color: #263d68 !important;
+  border: 1px solid #cfddf6 !important;
+  border-radius: 18px 18px 18px 4px !important;
+  box-shadow: 0 4px 14px #344c8012;
+  padding: 13px 16px !important;
+  overflow-wrap: anywhere;
+}
+
+/* BARRA PARA ESCRIBIR */
+
+#root .edu-mensajeria > section > div:nth-child(3) {
+  background: linear-gradient(
+    110deg,
+    #ffffff,
+    #e9efff
+  ) !important;
+
+  border-top: 1px solid #c5d7f7 !important;
+  padding: 16px 20px !important;
+}
+
+/* CAMPO DE MENSAJE */
+
+#root .edu-mensajeria > section input:not([type="file"]) {
+  min-width: 0;
+  background: #f3f6ff !important;
+  color: #263b65 !important;
+  border: 1px solid #c7d7f3 !important;
+  border-radius: 14px !important;
+  transition: 0.25s ease;
+}
+
+#root .edu-mensajeria > section input:focus {
+  border-color: #729de7 !important;
+  box-shadow: 0 0 12px #76a7ff40 !important;
+  outline: none !important;
+}
+
+/* ADJUNTAR ARCHIVO */
+
+#root .edu-mensajeria > section button.border-gray-200 {
+  background: #edf2ff !important;
+  color: #5579c5 !important;
+  border: 1px solid #c6d8f7 !important;
+  border-radius: 14px !important;
+}
+
+#root .edu-mensajeria > section button.border-gray-200:not(:disabled):hover {
+  background: #dbe8ff !important;
+  color: #3c65bf !important;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px #7196df35;
+}
+
+/* BOTÓN ENVIAR */
+
+#root .edu-mensajeria > section button.bg-eduai-primary {
+  background: linear-gradient(
+    135deg,
+    #328edc,
+    #7850d8
+  ) !important;
+
+  border-radius: 14px !important;
+  border: 1px solid #a0caff !important;
+  color: white !important;
+}
+
+#root .edu-mensajeria > section button.bg-eduai-primary:not(:disabled):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px #8068ef65 !important;
+}
+
+#root .edu-mensajeria > section button.bg-eduai-primary:not(:disabled):hover svg {
+  transform: translate(2px, -2px);
+}
+
+#root .edu-mensajeria button svg {
+  transition: transform 0.25s ease;
+}
+
+#root .edu-mensajeria button:disabled {
+  cursor: not-allowed !important;
+}
+
+/* VENTANA CREAR GRUPO */
+
+#root .edu-mensajeria > div.fixed {
+  background: #101b3a90 !important;
+  backdrop-filter: blur(8px);
+}
+
+#root .edu-mensajeria form[role="dialog"] {
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #e8edff
+  ) !important;
+
+  border: 1px solid #a7dcff !important;
+  box-shadow:
+    0 0 30px #74c9ff45,
+    0 20px 50px #101b3a55 !important;
+}
+
+#root .eduai-cosmic .edu-mensajeria form h2 {
+  color: #263d72 !important;
+  font-size: 21px !important;
+}
+
+#root .edu-mensajeria form input:not([type="checkbox"]) {
+  background: white !important;
+  color: #263d72 !important;
+  border: 1px solid #bfd3f4 !important;
+}
+
+#root .edu-mensajeria form input[type="checkbox"] {
+  accent-color: #6b56ce;
+}
+
+#root .edu-mensajeria form button[type="submit"] {
+  background: linear-gradient(
+    115deg,
+    #367ecb,
+    #7950d3
+  ) !important;
+}
+
+#root .edu-mensajeria form button[type="submit"]:not(:disabled):hover {
+  box-shadow: 0 0 18px #8064e65c;
+  transform: translateY(-2px);
+}
+
+/* SCROLL PERSONALIZADO */
+
+#root .edu-mensajeria *::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+#root .edu-mensajeria *::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    #78cfff,
+    #8871d8
+  );
+
+  border-radius: 10px;
+}
+
+#root .edu-mensajeria *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+
+@media (max-width: 767px) {
+  #root .edu-mensajeria > aside {
+    border-right: none !important;
+    border-bottom: 1px solid #9cddff !important;
+  }
+
+  #root .edu-mensajeria > section {
+    min-height: 420px;
+  }
+
+  #root .edu-mensajeria > section > div:nth-child(3) {
+    padding: 12px !important;
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  #root .edu-mensajeria *,
+  #root .edu-mensajeria *::before,
+  #root .edu-mensajeria *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

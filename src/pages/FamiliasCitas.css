@@ -1,0 +1,592 @@
+/* ========================================
+   EDUAI - FAMILIAS Y CITAS
+======================================== */
+
+.edu-familias {
+  font-family: 'Sora', sans-serif;
+}
+
+/* BANNER */
+
+#root .eduai-cosmic .edu-familias .fc-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-height: 115px;
+  padding: 25px 32px;
+
+  display: flex;
+  align-items: center;
+  gap: 22px;
+
+  background:
+    radial-gradient(
+      ellipse at 70% 0%,
+      #67e8f966,
+      transparent 65%
+    ),
+    linear-gradient(
+      115deg,
+      #142344,
+      #30588e,
+      #6844b0
+    ) !important;
+
+  border: 1px solid #a4eaff;
+  border-radius: 24px;
+
+  box-shadow:
+    0 0 18px #83eaff88,
+    0 8px 25px #243c8055;
+}
+
+.fc-banner-content {
+  position: relative;
+  z-index: 2;
+}
+
+.fc-banner-icon {
+  width: 65px;
+  height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 19px;
+  border: 1px solid #a4eaff66;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff33,
+    #67e8f922
+  );
+
+  box-shadow: 0 0 18px #67e8f944;
+}
+
+.fc-banner-icon svg {
+  width: 34px;
+  height: 34px;
+  color: #b5f6ff;
+
+  filter: drop-shadow(0 0 6px #67e8f9);
+}
+
+/* TITULO */
+
+#root .eduai-cosmic .edu-familias h1.fc-title,
+#root .eduai-cosmic .edu-familias h1.fc-title span {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(25px, 3vw, 39px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -1.3px !important;
+  line-height: 1.2 !important;
+}
+
+#root .eduai-cosmic .edu-familias h1.fc-title {
+  color: white !important;
+  margin: 0;
+}
+
+#root .eduai-cosmic .edu-familias h1.fc-title span {
+  background: linear-gradient(
+    90deg,
+    #e5ffff,
+    #67e8f9,
+    #a7dfff
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.fc-line {
+  width: 155px;
+  height: 4px;
+
+  margin-top: 10px;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    90deg,
+    #67e8f9,
+    #c6aaff,
+    transparent
+  );
+
+  box-shadow: 0 0 10px #83eaff;
+}
+
+/* ESTRELLAS */
+
+.fc-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fc-stars span {
+  position: absolute;
+
+  color: #d9faff;
+
+  text-shadow:
+    0 0 8px white,
+    0 0 15px #67e8f9;
+
+  animation: fcTwinkle 3s ease-in-out infinite;
+}
+
+.fc-stars span:nth-child(1) {
+  right: 8%;
+  top: 20%;
+  font-size: 28px;
+}
+
+.fc-stars span:nth-child(2) {
+  right: 17%;
+  bottom: 15%;
+  font-size: 19px;
+  animation-delay: .5s;
+}
+
+.fc-stars span:nth-child(3) {
+  right: 25%;
+  top: 15%;
+  font-size: 14px;
+  animation-delay: 1s;
+}
+
+.fc-stars span:nth-child(4) {
+  right: 3%;
+  bottom: 15%;
+  font-size: 14px;
+  animation-delay: 1.5s;
+}
+
+@keyframes fcTwinkle {
+  0%, 100% {
+    opacity: .4;
+    transform: scale(.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* ========================================
+   FORMULARIOS
+======================================== */
+
+#root .eduai-cosmic .edu-familias
+> section:not(.space-y-3) {
+  padding: 26px;
+
+  background: linear-gradient(
+    125deg,
+    #ffffff,
+    #e9e8fc,
+    #d5e8ff
+  ) !important;
+
+  border: 1px solid #bceaff !important;
+  border-radius: 24px !important;
+
+  box-shadow:
+    0 8px 25px #213d8033,
+    inset 0 1px 0 white;
+}
+
+/* TITULOS DE FORMULARIOS */
+
+#root .eduai-cosmic .edu-familias section h2 {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 750 !important;
+  letter-spacing: -.5px !important;
+  color: #24365c !important;
+}
+
+#root .eduai-cosmic .edu-familias section h2 svg {
+  width: 25px;
+  height: 25px;
+
+  color: #6556dc !important;
+}
+
+/* ETIQUETAS */
+
+#root .eduai-cosmic .edu-familias label {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 14px;
+  font-weight: 600;
+
+  color: #26385c !important;
+}
+
+/* CAMPOS */
+
+#root .eduai-cosmic .edu-familias
+:is(input, select, textarea) {
+  min-height: 46px;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #f5f7ff
+  ) !important;
+
+  color: #26385c !important;
+
+  border: 1px solid #cbd9ef !important;
+  border-radius: 12px !important;
+
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease,
+    background .3s ease;
+}
+
+#root .eduai-cosmic .edu-familias
+:is(input, select, textarea):hover:not(:disabled) {
+  border-color: #79dfff !important;
+
+  box-shadow:
+    0 0 12px #79dfff66,
+    0 0 20px #9b80ff33;
+}
+
+#root .eduai-cosmic .edu-familias
+:is(input, select, textarea):focus {
+  outline: none !important;
+
+  border-color: #6597ec !important;
+
+  box-shadow:
+    0 0 0 3px #8edfff55,
+    0 0 15px #83eaff66;
+}
+
+/* ========================================
+   BOTONES ANIMADOS
+======================================== */
+
+#root .eduai-cosmic .edu-familias button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  border-radius: 12px !important;
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    background-position .5s ease;
+}
+
+/* GUARDAR CONTACTO Y CITA */
+
+#root .eduai-cosmic .edu-familias form button {
+  background: linear-gradient(
+    115deg,
+    #356edb,
+    #6254dc,
+    #9858df
+  ) !important;
+
+  background-size: 200% 200% !important;
+
+  color: white !important;
+
+  border: 1px solid #a8dfff !important;
+
+  padding: 12px 20px;
+
+  box-shadow: 0 5px 15px #6755cb44;
+}
+
+/* REFLEJO */
+
+.edu-familias button::after {
+  content: "";
+
+  position: absolute;
+  top: -50%;
+  left: -80%;
+
+  width: 45%;
+  height: 200%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff88,
+    transparent
+  );
+
+  transform: skewX(-25deg);
+  pointer-events: none;
+
+  transition: left .65s ease;
+}
+
+#root .eduai-cosmic .edu-familias
+button:not(:disabled):hover {
+  transform: translateY(-3px);
+
+  background-position: 100% 100% !important;
+
+  box-shadow:
+    0 0 12px #83eaffaa,
+    0 0 22px #9b80ff66;
+}
+
+.edu-familias button:not(:disabled):hover::after {
+  left: 150%;
+}
+
+.edu-familias button:not(:disabled):active {
+  transform: scale(.97);
+}
+
+.edu-familias button:focus-visible {
+  outline: 3px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+.edu-familias button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ========================================
+   CONTACTOS Y CITAS REGISTRADAS
+======================================== */
+
+#root .eduai-cosmic .edu-familias
+> section.space-y-3 {
+  padding: 25px;
+
+  background: linear-gradient(
+    135deg,
+    #18284c,
+    #304a80,
+    #50377f
+  ) !important;
+
+  border: 1px solid #a4dcff;
+  border-radius: 24px;
+
+  box-shadow:
+    0 0 15px #83eaff44,
+    0 8px 25px #263d8055;
+}
+
+#root .eduai-cosmic .edu-familias
+> section.space-y-3 > h2 {
+  color: white !important;
+  font-size: 21px !important;
+
+  margin-bottom: 16px;
+}
+
+/* MENSAJES CUANDO NO HAY REGISTROS */
+
+#root .eduai-cosmic .edu-familias
+> section.space-y-3 > p {
+  padding: 30px 20px;
+
+  background: linear-gradient(
+    125deg,
+    #ffffff,
+    #e8e9fc,
+    #d5e8ff
+  ) !important;
+
+  color: #526582 !important;
+
+  border: 1px solid #c3eaff !important;
+  border-radius: 17px !important;
+
+  text-align: center;
+}
+
+/* ========================================
+   TARJETAS DE FAMILIAS Y CITAS
+======================================== */
+
+#root .eduai-cosmic .edu-familias article {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 22px;
+
+  background: linear-gradient(
+    125deg,
+    #ffffff,
+    #e7e9fc,
+    #d5e8ff
+  ) !important;
+
+  background-size: 200% 200% !important;
+
+  border: 1px solid #bceaff !important;
+  border-radius: 20px !important;
+
+  box-shadow: 0 5px 15px #15234433;
+
+  transition:
+    transform .35s ease,
+    background-position .5s ease,
+    box-shadow .35s ease;
+}
+
+/* CURVA DECORATIVA */
+
+.edu-familias article::before {
+  content: "";
+
+  position: absolute;
+  right: -65px;
+  bottom: -100px;
+
+  width: 180px;
+  height: 180px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #b4a1ff66,
+    #76caff66
+  );
+
+  z-index: -1;
+  pointer-events: none;
+
+  transition: transform .5s ease;
+}
+
+/* HOVER DE TARJETAS */
+
+#root .eduai-cosmic .edu-familias article:hover {
+  transform: translateY(-4px);
+
+  background-position: 100% 100% !important;
+
+  box-shadow:
+    0 0 15px #83eaff99,
+    0 0 25px #9b80ff66;
+}
+
+.edu-familias article:hover::before {
+  transform: scale(1.5);
+}
+
+/* LETRAS OSCURAS INCLUSO EN HOVER */
+
+#root .eduai-cosmic .edu-familias article h3,
+#root .eduai-cosmic .edu-familias article:hover h3 {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 750 !important;
+
+  color: #24365c !important;
+}
+
+#root .eduai-cosmic .edu-familias article p,
+#root .eduai-cosmic .edu-familias article:hover p {
+  color: #526582 !important;
+}
+
+/* BOTONES DE LAS TARJETAS */
+
+#root .eduai-cosmic .edu-familias
+article button.text-eduai-primary {
+  background: linear-gradient(
+    120deg,
+    #dbeafe,
+    #e5dcff
+  ) !important;
+
+  color: #394db2 !important;
+  border: 1px solid #b3c8ff !important;
+}
+
+#root .eduai-cosmic .edu-familias
+article button.text-green-700 {
+  background: #e5f8ef !important;
+  color: #16834b !important;
+  border: 1px solid #a4dfc0 !important;
+}
+
+#root .eduai-cosmic .edu-familias
+article button.text-gray-600 {
+  background: #f0edf8 !important;
+  color: #625675 !important;
+  border: 1px solid #d8cfea !important;
+}
+
+/* AVISO DE CONEXION */
+
+#root .eduai-cosmic .edu-familias
+> p[role="alert"] {
+  border-radius: 14px !important;
+  background: #fff9e8 !important;
+  color: #98501b !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 640px) {
+
+  #root .eduai-cosmic .edu-familias .fc-banner {
+    min-height: 100px;
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .fc-banner-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .fc-banner-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .fc-stars {
+    opacity: .4;
+  }
+
+  #root .eduai-cosmic .edu-familias > section {
+    padding: 18px;
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .fc-stars span {
+    animation: none !important;
+  }
+
+  .edu-familias *,
+  .edu-familias *::before,
+  .edu-familias *::after {
+    transition: none !important;
+  }
+}

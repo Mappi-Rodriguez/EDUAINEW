@@ -1,0 +1,608 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap');
+/* ========================================
+   EDUAI - BANNER MIS CLASES
+======================================== */
+
+.mc-banner {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 300px;
+  padding: 35px 40px;
+  margin-bottom: 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1.5px solid #a4efff;
+
+  background:
+    radial-gradient(
+      ellipse at 65% 0%,
+      #429fbd80,
+      transparent 65%
+    ),
+    linear-gradient(
+      115deg,
+      #142343 0%,
+      #203963 35%,
+      #34538c 65%,
+      #7048b8 100%
+    );
+
+  box-shadow:
+    0 0 18px #83eaff70,
+    inset 0 0 25px #8edfff20;
+}
+
+/* ========================================
+   CONTENIDO DEL BANNER
+======================================== */
+
+.mc-banner-content {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+}
+
+/* TÍTULO MIS CLASES */
+
+.mc-banner .mc-title {
+  font-family: inherit;
+  font-size: clamp(42px, 5.5vw, 76px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+
+  color: #f1faff;
+  margin: 0;
+
+  text-shadow:
+    0 0 15px #c5edff50,
+    0 0 35px #7bdfff30;
+}
+
+/* DEGRADADO DE LA PALABRA CLASES */
+
+.mc-banner .mc-title span {
+  display: inline-block;
+
+  background: linear-gradient(
+    110deg,
+    #d1ffff 0%,
+    #9cf4ff 35%,
+    #55d9f5 70%,
+    #83c9ff 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 0 12px #65eaff60);
+}
+
+/* TRAZO LUMINOSO DEBAJO DEL TÍTULO */
+
+.mc-title-line {
+  width: 230px;
+  height: 4px;
+  margin-top: 15px;
+  margin-bottom: 23px;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    #c9ffff,
+    #60e7ff,
+    #a69aff,
+    transparent
+  );
+
+  box-shadow: 0 0 12px #70eaff90;
+}
+
+/* SUBTÍTULO */
+
+.mc-banner .mc-subtitle {
+  font-size: 23px;
+  font-weight: 600;
+  color: #f3f8ff;
+  margin: 0 0 8px;
+  letter-spacing: -0.4px;
+}
+
+/* DESCRIPCIÓN */
+
+.mc-banner .mc-description {
+  font-size: 15px;
+  font-weight: 400;
+  color: #d6e7ff;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ========================================
+   ILUSTRACIÓN PNG
+======================================== */
+
+.mc-illustration {
+  position: relative;
+  width: 40%;
+  height: 245px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  flex-shrink: 0;
+}
+
+.mc-banner-image {
+  position: relative;
+  z-index: 4;
+
+  width: 100%;
+  height: 290px;
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 18px #8feaff60);
+
+  animation: mc-float 5s ease-in-out infinite;
+  transition: filter 0.4s ease;
+}
+
+/* HALO DETRÁS DE LA ILUSTRACIÓN */
+
+.mc-halo {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    #8defff55,
+    #63a9ff25 45%,
+    transparent 72%
+  );
+
+  animation: mc-halo-pulse 5s ease-in-out infinite;
+}
+
+/* ÓRBITAS LUMINOSAS */
+
+.mc-orbit {
+  position: absolute;
+  width: 95%;
+  height: 125px;
+
+  border: 1px solid #b5f5ff80;
+  border-radius: 50%;
+
+  box-shadow: 0 0 12px #8defff30;
+}
+
+.mc-orbit-1 {
+  transform: rotate(-25deg);
+}
+
+.mc-orbit-2 {
+  transform: rotate(25deg);
+  border-color: #d3baff80;
+}
+
+/* ========================================
+   AURORAS DEL FONDO
+======================================== */
+
+.mc-aurora {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(45px);
+}
+
+.mc-aurora-1 {
+  width: 65%;
+  height: 160px;
+  top: -100px;
+  left: 25%;
+  background: #62eaff80;
+}
+
+.mc-aurora-2 {
+  width: 50%;
+  height: 100px;
+  bottom: -65px;
+  right: 0;
+  background: #a28aff90;
+}
+
+/* ========================================
+   ESTRELLAS DECORATIVAS
+======================================== */
+
+.mc-star {
+  position: absolute;
+  color: #d4ffff;
+  pointer-events: none;
+
+  text-shadow:
+    0 0 8px #80edff,
+    0 0 18px #80edff;
+
+  animation: mc-twinkle 3s ease-in-out infinite;
+}
+
+.mc-star-1 {
+  top: 12%;
+  left: 52%;
+  font-size: 26px;
+}
+
+.mc-star-2 {
+  top: 24%;
+  right: 5%;
+  font-size: 20px;
+  animation-delay: 0.5s;
+}
+
+.mc-star-3 {
+  bottom: 10%;
+  right: 8%;
+  font-size: 30px;
+  animation-delay: 1s;
+}
+
+.mc-star-4 {
+  bottom: 14%;
+  left: 55%;
+  font-size: 22px;
+  animation-delay: 1.5s;
+}
+
+.mc-star-5 {
+  top: 8%;
+  right: 25%;
+  font-size: 12px;
+  animation-delay: 2s;
+}
+
+/* ========================================
+   ANIMACIONES
+======================================== */
+
+@keyframes mc-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes mc-twinkle {
+  0%, 100% {
+    opacity: 0.5;
+    scale: 0.85;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.1;
+  }
+}
+
+@keyframes mc-halo-pulse {
+  0%, 100% {
+    opacity: 0.6;
+    scale: 0.95;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+
+/* ========================================
+   EFECTOS HOVER
+======================================== */
+
+.mc-banner:hover .mc-banner-image {
+  filter: drop-shadow(0 0 25px #8feaff90);
+}
+
+/* ========================================
+   ADAPTACIÓN A PANTALLAS PEQUEÑAS
+======================================== */
+
+@media (max-width: 768px) {
+  .mc-banner {
+    padding: 25px;
+    min-height: 260px;
+  }
+
+  .mc-banner .mc-title {
+    font-size: 45px;
+    letter-spacing: -1.5px;
+  }
+
+  .mc-banner .mc-subtitle {
+    font-size: 18px;
+  }
+
+  .mc-banner .mc-description {
+    font-size: 13px;
+  }
+
+  .mc-illustration {
+    width: 35%;
+    height: 180px;
+  }
+
+  .mc-banner-image {
+    height: 200px;
+  }
+
+  .mc-title-line {
+    width: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mc-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .mc-title-line {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .mc-illustration {
+    width: 90%;
+    margin-top: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-banner-image,
+  .mc-star,
+  .mc-halo {
+    animation: none;
+  }
+}
+
+/* ========================================
+   AJUSTE FINAL - BANNER COMPACTO
+======================================== */
+
+.mc-banner {
+  min-height: 0 !important;
+  height: 220px !important;
+  padding: 20px 35px !important;
+  margin-bottom: 15px !important;
+  border-radius: 18px !important;
+  box-sizing: border-box;
+}
+
+/* MISMA TIPOGRAFÍA EN TODO EL TÍTULO */
+
+.mc-banner h1.mc-title,
+.mc-banner h1.mc-title span {
+  font-family: inherit !important;
+  font-size: 58px !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  letter-spacing: -1.8px !important;
+  line-height: 1.1 !important;
+}
+
+.mc-banner h1.mc-title {
+  margin: 0 !important;
+  color: #f1faff !important;
+}
+
+/* DEGRADADO DE CLASES */
+
+.mc-banner h1.mc-title span {
+  background: linear-gradient(
+    110deg,
+    #c5ffff,
+    #80eaff,
+    #50c8ee
+  ) !important;
+
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+
+  text-shadow: none !important;
+  filter: drop-shadow(0 0 10px #65eaff50);
+}
+
+/* TRAZO MÁS PEQUEÑO */
+
+.mc-title-line {
+  width: 190px !important;
+  height: 3px !important;
+  margin-top: 10px !important;
+  margin-bottom: 15px !important;
+}
+
+/* SUBTÍTULOS */
+
+.mc-banner .mc-subtitle {
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  margin-bottom: 5px !important;
+}
+
+.mc-banner .mc-description {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+}
+
+/* ILUSTRACIÓN */
+
+.mc-illustration {
+  width: 38% !important;
+  height: 180px !important;
+}
+
+.mc-banner-image {
+  width: 100% !important;
+  height: 205px !important;
+  object-fit: contain !important;
+}
+
+.mc-halo {
+  width: 200px !important;
+  height: 200px !important;
+}
+
+.mc-orbit {
+  height: 85px !important;
+  width: 85% !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .mc-banner {
+    height: 190px !important;
+    padding: 18px !important;
+  }
+
+  .mc-banner h1.mc-title,
+  .mc-banner h1.mc-title span {
+    font-size: 38px !important;
+  }
+
+  .mc-banner-image {
+    height: 160px !important;
+  }
+
+  .mc-banner .mc-subtitle {
+    font-size: 15px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .mc-banner {
+    height: auto !important;
+    min-height: 300px !important;
+  }
+
+  .mc-illustration {
+    width: 90% !important;
+  }
+}
+
+/* ========================================
+   TIPOGRAFÍA OFICIAL EDUAI - SORA
+======================================== */
+
+.mc-banner h1.mc-title,
+.mc-banner h1.mc-title strong.mc-title-accent,
+.mc-banner h1.mc-title span {
+  font-family: 'Sora', sans-serif !important;
+  font-size: clamp(32px, 4vw, 56px) !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  letter-spacing: -2px !important;
+  line-height: 1.3 !important;
+}
+
+/* PALABRA MIS */
+
+.mc-banner h1.mc-title {
+  color: #f1faff !important;
+
+  text-shadow:
+    0 0 10px #a6ddff70,
+    0 0 20px #a6ddff40 !important;
+}
+
+/* PALABRA CLASES */
+
+.mc-banner h1.mc-title strong.mc-title-accent,
+.mc-banner h1.mc-title span {
+  display: inline-block !important;
+
+  background: linear-gradient(
+    110deg,
+    #ffffff,
+    #6ef2ff,
+    #a6baff,
+    #d6aaff
+  ) !important;
+
+  background-size: 250% auto !important;
+
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+
+  text-shadow: none !important;
+
+  filter: drop-shadow(0 0 9px #58dfff80);
+
+  animation: mc-title-glow 5s ease-in-out infinite;
+}
+
+/* ANIMACIÓN DEL DEGRADADO */
+
+@keyframes mc-title-glow {
+  0%, 100% {
+    background-position: 0% center;
+  }
+
+  50% {
+    background-position: 100% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-banner .mc-title-accent,
+  .mc-banner .mc-title span {
+    animation: none !important;
+  }
+}
+
+/* CORRECCIÓN DEFINITIVA DE TIPOGRAFÍA */
+
+#root .eduai-cosmic .mc-banner h1.mc-title,
+#root .eduai-cosmic .mc-banner h1.mc-title * {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 56px !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  letter-spacing: -2px !important;
+  line-height: 1.2 !important;
+}
+
+#root .eduai-cosmic .mc-banner h1.mc-title {
+  color: #f1faff !important;
+}
+
+#root .eduai-cosmic .mc-banner h1.mc-title * {
+  background: linear-gradient(
+    110deg,
+    #c5ffff,
+    #80eaff,
+    #50c8ee
+  ) !important;
+
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}

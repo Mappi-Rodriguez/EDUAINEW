@@ -1,0 +1,3184 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap');
+/* ======================================
+   EDUAI - NUEVA BIENVENIDA
+   ====================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* DISTRIBUCION DE LA BIENVENIDA */
+
+.edu-student-home > header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 35px;
+  min-height: 235px;
+  padding: 32px 36px;
+
+  background: linear-gradient(
+    115deg,
+    #172d50 0%,
+    #294b89 48%,
+    #6478c5 100%
+  );
+}
+
+/* BLOQUE DEL SALUDO */
+
+.edu-student-home > header > div:first-child {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.edu-student-home > header > div:first-child > div {
+  width: 100%;
+  min-width: 0;
+}
+
+/* SALUDO PRINCIPAL */
+
+.edu-student-home > header .edu-saludo {
+  position: relative;
+  display: inline-block;
+
+  font-family: 'Outfit', 'Segoe UI', sans-serif;
+  font-size: clamp(32px, 3.4vw, 58px);
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  line-height: 1.15;
+
+  margin: 8px 0 12px;
+  padding-right: 20px;
+
+  background: linear-gradient(
+    110deg,
+    #ffffff 0%,
+    #b7edff 35%,
+    #a9d5ff 60%,
+    #e1d5ff 85%,
+    #ffffff 100%
+  );
+
+  background-size: 220% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow: none;
+
+  filter: drop-shadow(
+    0 0 13px rgba(160, 211, 255, 0.35)
+  );
+
+  animation: edu-saludo-brillo 7s ease infinite;
+}
+
+/* ANIMACION DEL DEGRADADO */
+
+@keyframes edu-saludo-brillo {
+  0%, 100% {
+    background-position: 0% center;
+  }
+
+  50% {
+    background-position: 100% center;
+  }
+}
+
+/* ESTRELLA DECORATIVA */
+
+.edu-student-home > header .edu-saludo::after {
+  content: "✦";
+
+  position: absolute;
+  top: -5px;
+  right: -7px;
+
+  font-size: 22px;
+
+  color: #c6eaff;
+  -webkit-text-fill-color: #c6eaff;
+
+  text-shadow:
+    0 0 10px #a8dfff,
+    0 0 20px #a8dfff80;
+
+  animation: edu-estrella 3s ease-in-out infinite;
+}
+
+@keyframes edu-estrella {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* BIENVENIDA SECUNDARIA */
+
+.edu-student-home > header .edu-bienvenida {
+  font-family: 'Outfit', 'Segoe UI', sans-serif;
+  font-size: 23px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 5px;
+}
+
+/* DESCRIPCION */
+
+.edu-student-home > header p {
+  color: #e4efff !important;
+  line-height: 1.6;
+  max-width: none;
+}
+
+/* PROXIMA ACTIVIDAD */
+
+.edu-student-home > header > div:last-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  margin-left: 0;
+}
+
+.edu-student-home > header a {
+  padding: 24px;
+  min-height: 120px;
+
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  border-radius: 18px;
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 8px 25px rgba(12, 30, 66, 0.12);
+}
+
+/* TEXTOS LEGIBLES EN EL BANNER */
+
+.edu-student-home > header a span,
+.edu-student-home > header a svg {
+  color: #f1f6ff !important;
+}
+
+.edu-student-home > header .text-blue-100,
+.edu-student-home > header .text-blue-200,
+.edu-student-home > header .text-blue-50 {
+  color: #e6efff !important;
+}
+
+/* ======================================
+   TARJETA DE AVANCE INDEPENDIENTE
+   ====================================== */
+
+.edu-avance-card {
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #e7efff
+  );
+
+  padding: 18px;
+  border-radius: 17px;
+  border: 1px solid #d2e0f3;
+
+  color: #172c4d;
+
+  box-shadow:
+    0 5px 18px rgba(36, 64, 112, 0.06);
+}
+
+.edu-avance-card h2,
+.edu-avance-card h3,
+.edu-avance-card p,
+.edu-avance-card span,
+.edu-avance-card strong {
+  color: #203858 !important;
+}
+
+.edu-avance-card svg {
+  color: #426bc4;
+}
+
+/* ======================================
+   MODO OSCURO
+   ====================================== */
+
+.dark .edu-student-home > header {
+  background: linear-gradient(
+    115deg,
+    #10213e,
+    #203c70,
+    #484c90
+  );
+}
+
+.dark .edu-avance-card {
+  background: linear-gradient(
+    120deg,
+    #172944,
+    #24395a
+  );
+
+  border-color: #354d70;
+}
+
+.dark .edu-avance-card h2,
+.dark .edu-avance-card h3,
+.dark .edu-avance-card p,
+.dark .edu-avance-card span,
+.dark .edu-avance-card strong {
+  color: #e5efff !important;
+}
+
+.dark .edu-avance-card svg {
+  color: #a9ccff;
+}
+
+/* ======================================
+   PANTALLAS PEQUENAS
+   ====================================== */
+
+@media (max-width: 1000px) {
+  .edu-student-home > header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 26px;
+  }
+
+  .edu-student-home > header .edu-saludo {
+    font-size: clamp(30px, 5vw, 48px);
+  }
+}
+
+@media (max-width: 500px) {
+  .edu-student-home > header {
+    padding: 20px;
+  }
+
+  .edu-student-home > header .edu-saludo {
+    font-size: 32px;
+  }
+
+  .edu-student-home > header .edu-bienvenida {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-saludo,
+  .edu-saludo::after {
+    animation: none !important;
+  }
+}
+
+/* ==========================================
+   EDUAI — AURORA LEARNING EXPERIENCE
+   ========================================== */
+
+/* FONDO GENERAL LILA */
+
+body:has(.edu-student-home):not(:has(.dark)) {
+  background: #eae5fa;
+}
+
+body:has(.edu-student-home) main {
+  background:
+    radial-gradient(
+      ellipse at 90% 5%,
+      #dcd6ff 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 5% 45%,
+      #d9eaff 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 90% 90%,
+      #e1d5fc 0%,
+      transparent 50%
+    ),
+    linear-gradient(
+      135deg,
+      #f1edfc,
+      #e9e5fa,
+      #e5edff
+    ) !important;
+}
+
+.edu-student-home {
+  background: transparent;
+}
+
+/* ==========================================
+   BANNER PRINCIPAL
+   ========================================== */
+
+.edu-student-home > header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 48% 80%,
+      #8075e280,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 60% 0%,
+      #67c8e75c,
+      transparent 45%
+    ),
+    linear-gradient(
+      115deg,
+      #172b50 0%,
+      #304b91 40%,
+      #5554a9 75%,
+      #7777ce 100%
+    );
+
+  box-shadow:
+    0 12px 35px #424b9626,
+    inset 0 1px 0 #ffffff25;
+}
+
+/* AURORA SUPERIOR */
+
+.edu-student-home > header::before {
+  content: "";
+  position: absolute;
+
+  width: 85%;
+  height: 160px;
+
+  top: -105px;
+  right: -5%;
+  bottom: auto;
+
+  border-radius: 50%;
+  transform: rotate(-12deg);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #70e2ff,
+    #b8a3ff,
+    transparent
+  );
+
+  filter: blur(24px);
+  opacity: 0.65;
+
+  animation: edu-aurora 10s ease-in-out infinite;
+}
+
+/* AURORA INFERIOR */
+
+.edu-student-home > header::after {
+  content: "";
+  position: absolute;
+
+  width: 95%;
+  height: 180px;
+
+  right: -15%;
+  bottom: -130px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    90deg,
+    #67d8ef,
+    #8a9fff,
+    #c2a4ff
+  );
+
+  filter: blur(18px);
+  opacity: 0.65;
+
+  animation: edu-aurora 13s ease-in-out infinite;
+}
+
+@keyframes edu-aurora {
+  0%, 100% {
+    transform: rotate(-8deg) translateX(0);
+  }
+
+  50% {
+    transform: rotate(5deg) translateX(-35px);
+  }
+}
+
+/* ==========================================
+   BIENVENIDA CON IDENTIDAD
+   ========================================== */
+
+.edu-student-home > header .edu-bienvenida {
+  position: relative;
+
+  font-family: 'Outfit', 'Segoe UI', sans-serif;
+  font-size: clamp(20px, 2vw, 29px);
+  font-weight: 400;
+
+  letter-spacing: 0.5px;
+  color: #edf1ff;
+
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.edu-bienvenida span {
+  position: relative;
+  display: inline-block;
+
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.8px;
+
+  background: linear-gradient(
+    100deg,
+    #a7eaff,
+    #ffffff,
+    #d6c1ff,
+    #9fdfff
+  );
+
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 0 10px #b8d5ff80);
+
+  animation: edu-saludo-brillo 6s ease infinite;
+}
+
+/* TRAZO LUMINOSO DE EDUAI */
+
+.edu-bienvenida span::after {
+  content: "";
+  position: absolute;
+
+  left: 0;
+  bottom: -5px;
+
+  width: 100%;
+  height: 3px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a8e8ff,
+    #d1b9ff,
+    transparent
+  );
+
+  box-shadow: 0 0 10px #a6dfff;
+}
+
+/* ==========================================
+   UNIVERSO DECORATIVO CENTRAL
+   ========================================== */
+
+.edu-universo {
+  position: absolute;
+
+  left: 48%;
+  top: 50%;
+
+  width: 230px;
+  height: 230px;
+
+  transform: translate(-50%, -50%);
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* HALOS DE LUZ */
+
+.edu-halo {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+.halo-uno {
+  width: 220px;
+  height: 220px;
+
+  background: radial-gradient(
+    circle,
+    #b4b4ff50,
+    transparent 70%
+  );
+
+  filter: blur(15px);
+}
+
+.halo-dos {
+  width: 175px;
+  height: 175px;
+
+  border: 1px solid #c4d9ff65;
+
+  box-shadow:
+    0 0 18px #b8caff30,
+    inset 0 0 18px #b8caff20;
+}
+
+.halo-tres {
+  width: 210px;
+  height: 210px;
+
+  border: 1px dashed #b6d6ff40;
+
+  animation: edu-girar 40s linear infinite;
+}
+
+@keyframes edu-girar {
+  from {
+    transform: translate(-50%, -50%) rotate(0);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* ANILLOS ORBITALES */
+
+.edu-orbita {
+  position: absolute;
+
+  left: 5px;
+  top: 75px;
+
+  width: 220px;
+  height: 80px;
+
+  border: 2px solid #b2eaff80;
+  border-radius: 50%;
+
+  box-shadow: 0 0 14px #9ce4ff50;
+}
+
+.orbita-uno {
+  transform: rotate(-30deg);
+}
+
+.orbita-dos {
+  transform: rotate(30deg);
+
+  border-color: #d5bfff65;
+  box-shadow: 0 0 14px #c4aaff50;
+}
+
+/* ==========================================
+   LIBROS FLOTANTES HECHOS CON CSS
+   ========================================== */
+
+.edu-libros {
+  position: absolute;
+
+  top: 60px;
+  left: 45px;
+
+  width: 140px;
+  height: 120px;
+
+  transform: rotate(-10deg);
+
+  animation: edu-flotar 5s ease-in-out infinite;
+}
+
+.edu-libro {
+  position: absolute;
+
+  width: 120px;
+  height: 29px;
+
+  border-radius: 5px 9px 9px 5px;
+
+  border: 1px solid #ffffff60;
+
+  box-shadow:
+    0 7px 12px #12214e50,
+    inset 0 1px 0 #ffffff70;
+}
+
+/* PAGINAS DE LOS LIBROS */
+
+.edu-libro::before {
+  content: "";
+  position: absolute;
+
+  right: 3px;
+  top: 5px;
+  bottom: 5px;
+
+  width: 80%;
+
+  border-radius: 2px 5px 5px 2px;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    #e8efff 0px,
+    #e8efff 3px,
+    #c7d4ed 4px,
+    #e8efff 5px
+  );
+}
+
+/* LOMO */
+
+.edu-libro::after {
+  content: "";
+  position: absolute;
+
+  left: 8px;
+  top: 4px;
+
+  height: 19px;
+  width: 3px;
+
+  border-radius: 4px;
+
+  background: #ffffff65;
+}
+
+.libro-uno {
+  bottom: 8px;
+  left: 8px;
+
+  background: linear-gradient(
+    135deg,
+    #4169c4,
+    #8097ed
+  );
+}
+
+.libro-dos {
+  bottom: 38px;
+  left: 0;
+
+  transform: rotate(7deg);
+
+  background: linear-gradient(
+    135deg,
+    #7962c4,
+    #b7a3ef
+  );
+}
+
+.libro-tres {
+  bottom: 70px;
+  left: 14px;
+
+  transform: rotate(-8deg);
+
+  background: linear-gradient(
+    135deg,
+    #3195c0,
+    #8ad6ef
+  );
+}
+
+@keyframes edu-flotar {
+  0%, 100% {
+    transform: translateY(0) rotate(-10deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(-6deg);
+  }
+}
+
+/* ==========================================
+   ESTRELLAS Y PARTICULAS
+   ========================================== */
+
+.edu-estrella {
+  position: absolute;
+
+  color: #d4edff;
+
+  text-shadow:
+    0 0 8px #b9e6ff,
+    0 0 20px #c4b9ff;
+
+  animation: edu-destello 3s ease-in-out infinite;
+}
+
+.estrella-uno {
+  top: 18px;
+  left: 35px;
+  font-size: 25px;
+}
+
+.estrella-dos {
+  top: 35px;
+  right: 15px;
+  font-size: 18px;
+  animation-delay: 0.8s;
+}
+
+.estrella-tres {
+  bottom: 20px;
+  right: 30px;
+  font-size: 27px;
+  animation-delay: 1.2s;
+}
+
+.estrella-cuatro {
+  bottom: 40px;
+  left: 10px;
+  font-size: 16px;
+  animation-delay: 1.7s;
+}
+
+.estrella-cinco {
+  top: 5px;
+  right: 65px;
+  font-size: 13px;
+  animation-delay: 0.4s;
+}
+
+.edu-particula {
+  position: absolute;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: #d8efff;
+
+  box-shadow:
+    0 0 8px #a7e7ff,
+    0 0 15px #a7e7ff;
+
+  animation: edu-destello 4s infinite;
+}
+
+.particula-uno {
+  top: 65px;
+  left: 12px;
+}
+
+.particula-dos {
+  top: 110px;
+  right: 0;
+  animation-delay: 1s;
+}
+
+.particula-tres {
+  bottom: 10px;
+  left: 90px;
+  animation-delay: 2s;
+}
+
+@keyframes edu-destello {
+  0%, 100% {
+    opacity: 0.4;
+    scale: 0.85;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.15;
+  }
+}
+
+/* ==========================================
+   TARJETA DE PROXIMA ACTIVIDAD
+   ========================================== */
+
+.edu-student-home > header a {
+  position: relative;
+  z-index: 5;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff20,
+    #c3c5ff25
+  );
+
+  border: 1px solid #ffffff40;
+
+  backdrop-filter: blur(15px);
+
+  box-shadow:
+    0 8px 25px #192b5520,
+    inset 0 1px 0 #ffffff30;
+}
+
+/* ==========================================
+   TARJETAS INFERIORES
+   ========================================== */
+
+.edu-avance-card {
+  background: linear-gradient(
+    120deg,
+    #ffffffcc,
+    #eeeaffcc,
+    #e4edffcc
+  );
+
+  border: 1px solid #d5cdef;
+
+  backdrop-filter: blur(15px);
+
+  box-shadow: 0 5px 20px #665ca410;
+}
+
+.edu-student-home > nav > a {
+  background: linear-gradient(
+    135deg,
+    #ffffffee,
+    #e7e9ff
+  );
+
+  border: 1px solid #dcd7f4;
+}
+
+.edu-student-home > nav > a:nth-child(2n) {
+  background: linear-gradient(
+    135deg,
+    #ffffffee,
+    #e0effc
+  );
+}
+
+.edu-student-home > nav > a:nth-child(3n) {
+  background: linear-gradient(
+    135deg,
+    #ffffffee,
+    #e9dffc
+  );
+}
+
+.edu-student-home > nav > a svg {
+  color: #526bc2 !important;
+}
+
+/* ==========================================
+   MODO OSCURO
+   ========================================== */
+
+.dark main:has(.edu-student-home),
+.dark body main:has(.edu-student-home) {
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      #332c60,
+      transparent 50%
+    ),
+    linear-gradient(
+      135deg,
+      #101b30,
+      #1c2342,
+      #222340
+    ) !important;
+}
+
+.dark .edu-student-home > header {
+  background:
+    radial-gradient(
+      ellipse at 50% 80%,
+      #6655bb70,
+      transparent 50%
+    ),
+    linear-gradient(
+      120deg,
+      #14233f,
+      #26396e,
+      #49417f
+    );
+}
+
+.dark .edu-avance-card {
+  background: linear-gradient(
+    135deg,
+    #1b2946,
+    #302d52
+  );
+
+  border-color: #45456c;
+}
+
+.dark .edu-student-home > nav > a {
+  background: linear-gradient(
+    135deg,
+    #1b2c49,
+    #302e52
+  );
+
+  border-color: #3b466b;
+}
+
+.dark .edu-student-home > nav > a svg {
+  color: #b2caff !important;
+}
+
+/* ==========================================
+   ADAPTACION A PANTALLAS PEQUENAS
+   ========================================== */
+
+@media (max-width: 1450px) {
+  .edu-universo {
+    width: 230px;
+    height: 230px;
+
+    transform: translate(-50%, -50%) scale(0.8);
+    left: 48%;
+  }
+}
+
+@media (max-width: 1200px) {
+  .edu-universo {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-universo *,
+  .edu-bienvenida span,
+  .edu-student-home > header::before,
+  .edu-student-home > header::after {
+    animation: none !important;
+  }
+}
+
+/* =====================================
+   CORRECCION DE LIBROS Y BIENVENIDA
+   ===================================== */
+
+/* CONTENEDOR DEL UNIVERSO */
+
+.edu-student-home > header > .edu-universo {
+  position: absolute !important;
+  display: block;
+  left: 48% !important;
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+
+  width: 230px !important;
+  height: 230px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* LIBROS CENTRADOS DENTRO DEL HALO */
+
+.edu-universo .edu-libros {
+  position: absolute !important;
+
+  top: 60px !important;
+  left: 45px !important;
+  right: auto !important;
+
+  width: 140px !important;
+  height: 120px !important;
+
+  z-index: 4;
+
+  animation: edu-flotar 5s ease-in-out infinite;
+}
+
+/* ORBITAS ALREDEDOR DE LOS LIBROS */
+
+.edu-universo .edu-orbita {
+  position: absolute !important;
+  left: 5px !important;
+  top: 75px !important;
+
+  width: 220px !important;
+  height: 80px !important;
+}
+
+/* CORREGIR EL RECORTE DE EDUAI */
+
+.edu-student-home > header .edu-bienvenida {
+  overflow: visible !important;
+  width: fit-content;
+  max-width: 100%;
+  line-height: 1.5;
+  padding: 2px 12px 8px 0;
+}
+
+.edu-student-home > header .edu-bienvenida span {
+  display: inline-block;
+  overflow: visible !important;
+
+  padding: 0 12px 5px 3px;
+  line-height: 1.4;
+
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.5px;
+
+  background-image: linear-gradient(
+    110deg,
+    #a7eaff,
+    #ffffff,
+    #d6c1ff,
+    #9fdfff
+  );
+
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 0 8px #b8d5ff80);
+}
+
+/* MANTENER LOS TEXTOS POR ENCIMA */
+
+.edu-student-home > header > div:first-child {
+  position: relative;
+  z-index: 10;
+}
+
+/* MANTENER LA PROXIMA ACTIVIDAD */
+
+.edu-student-home > header a {
+  position: relative;
+  z-index: 10;
+}
+
+/* ADAPTACION A OTRAS PANTALLAS */
+
+@media (max-width: 1450px) {
+  .edu-student-home > header > .edu-universo {
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+}
+
+@media (max-width: 1200px) {
+  .edu-student-home > header > .edu-universo {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-universo .edu-libros {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   EDUAI — AURORA GLOW EXPERIENCE
+   ========================================= */
+
+/* FONDO GENERAL CON AURORAS */
+
+body:has(.edu-student-home) main {
+  background:
+    radial-gradient(
+      ellipse at 15% 20%,
+      #c6c1fa 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 85% 15%,
+      #b9e6fc 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 65% 70%,
+      #d2bdf7 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 5% 90%,
+      #b9d9fc 0%,
+      transparent 45%
+    ),
+    linear-gradient(
+      125deg,
+      #f3efff,
+      #e2dafa,
+      #e0ebff,
+      #eee3ff
+    ) !important;
+
+  background-size: 160% 160% !important;
+
+  animation: edu-fondo-aurora 16s ease-in-out infinite;
+}
+
+@keyframes edu-fondo-aurora {
+  0%, 100% {
+    background-position: 0% 0%;
+  }
+
+  50% {
+    background-position: 100% 70%;
+  }
+}
+
+/* AURORAS DECORATIVAS DETRAS DEL CONTENIDO */
+
+.edu-student-home {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+
+.edu-student-home::before {
+  content: "";
+  position: absolute;
+
+  top: 30px;
+  left: 0;
+
+  width: 65%;
+  height: 420px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    120deg,
+    #b4b5ff,
+    #a7e5ff,
+    #d5b9ff
+  );
+
+  filter: blur(85px);
+  opacity: 0.45;
+
+  pointer-events: none;
+  z-index: -1;
+
+  animation: edu-aurora-fondo 12s ease-in-out infinite;
+}
+
+.edu-student-home::after {
+  content: "";
+  position: absolute;
+
+  top: 420px;
+  right: 0;
+
+  width: 55%;
+  height: 500px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    130deg,
+    #b7dcff,
+    #c9b1ff,
+    #e5c8ff
+  );
+
+  filter: blur(100px);
+  opacity: 0.5;
+
+  pointer-events: none;
+  z-index: -1;
+
+  animation: edu-aurora-fondo 15s ease-in-out infinite reverse;
+}
+
+@keyframes edu-aurora-fondo {
+  0%, 100% {
+    transform: translate(0, 0) rotate(-10deg);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: translate(25px, 30px) rotate(8deg);
+    opacity: 0.7;
+  }
+}
+
+/* =========================================
+   RESPLANDOR EXTERIOR DEL BANNER
+   ========================================= */
+
+.edu-student-home > header {
+  border: 1px solid #c2d6ff;
+
+  box-shadow:
+    0 0 12px #b9caff,
+    0 0 30px #9eafff90,
+    0 0 65px #b6a0ff70,
+    0 12px 35px #5c54a330,
+    inset 0 1px 1px #ffffff50;
+
+  animation: edu-banner-glow 6s ease-in-out infinite;
+}
+
+@keyframes edu-banner-glow {
+  0%, 100% {
+    border-color: #b7d7ff;
+
+    box-shadow:
+      0 0 10px #b7d7ff,
+      0 0 30px #a6b5ff90,
+      0 0 55px #b6a0ff60,
+      0 12px 30px #5c54a330;
+  }
+
+  50% {
+    border-color: #e0caff;
+
+    box-shadow:
+      0 0 18px #c4eaff,
+      0 0 40px #a9c9ffb0,
+      0 0 75px #c4a5ff90,
+      0 12px 35px #5c54a340;
+  }
+}
+
+/* =========================================
+   SALUDO CON TIPOGRAFIA COMBINADA
+   ========================================= */
+
+.edu-student-home > header .edu-saludo {
+  display: inline-block;
+
+  font-size: clamp(30px, 3.3vw, 56px);
+  line-height: 1.5;
+  letter-spacing: -1.5px;
+
+  background: none;
+  color: #ffffff;
+  -webkit-text-fill-color: initial;
+
+  filter: none;
+  animation: none;
+
+  padding: 0 15px 6px 0;
+  overflow: visible;
+}
+
+/* HOLA — TIPOGRAFIA ORIGINAL */
+
+.edu-hola {
+  font-family: 'Outfit', 'Segoe UI', sans-serif;
+  font-weight: 800;
+
+  color: #f1faff;
+
+  text-shadow:
+    0 0 10px #a6ddff70,
+    0 0 20px #a6ddff40;
+}
+
+/* NOMBRE — LETRA LIGADA LUMINOSA */
+
+.edu-nombre {
+  display: inline-block;
+
+  font-family: 'Pacifico', cursive;
+  font-size: 1.05em;
+  font-weight: 400;
+
+  letter-spacing: 0;
+  line-height: 1.65;
+
+  padding: 0 10px 5px 4px;
+
+  background: linear-gradient(
+    110deg,
+    #ffffff,
+    #a9eaff,
+    #e1caff,
+    #ffffff
+  );
+
+  background-size: 250% auto;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 0 10px #a9dfff70);
+
+  animation: edu-nombre-luz 5s ease-in-out infinite;
+}
+
+@keyframes edu-nombre-luz {
+  0%, 100% {
+    background-position: 0% center;
+
+    filter: drop-shadow(
+      0 0 8px #a9dfff70
+    );
+  }
+
+  50% {
+    background-position: 100% center;
+
+    filter: drop-shadow(
+      0 0 15px #d4baff90
+    );
+  }
+}
+
+/* =========================================
+   MAYOR CONTRASTE EN LOS TEXTOS
+   ========================================= */
+
+.edu-student-home > header p {
+  color: #f1f5ff !important;
+}
+
+.edu-student-home > header a span {
+  color: #ffffff !important;
+}
+
+/* =========================================
+   VERSION OSCURA
+   ========================================= */
+
+.dark main:has(.edu-student-home),
+.dark body main:has(.edu-student-home),
+body.dark main:has(.edu-student-home) {
+  background:
+    radial-gradient(
+      ellipse at 10% 20%,
+      #343365,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 90% 10%,
+      #254b69,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 60% 80%,
+      #49376b,
+      transparent 50%
+    ),
+    linear-gradient(
+      130deg,
+      #10192f,
+      #20233f,
+      #282442
+    ) !important;
+
+  background-size: 160% 160% !important;
+}
+
+.dark .edu-student-home::before {
+  background: linear-gradient(
+    120deg,
+    #364b9c,
+    #286a92,
+    #6345a0
+  );
+
+  opacity: 0.25;
+}
+
+.dark .edu-student-home::after {
+  background: linear-gradient(
+    120deg,
+    #315887,
+    #6945a1
+  );
+
+  opacity: 0.25;
+}
+
+/* =========================================
+   PANTALLAS PEQUENAS
+   ========================================= */
+
+@media (max-width: 1200px) {
+  .edu-student-home > header .edu-saludo {
+    font-size: clamp(30px, 4vw, 46px);
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.edu-student-home) main,
+  .edu-student-home::before,
+  .edu-student-home::after,
+  .edu-student-home > header,
+  .edu-nombre {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   EDUAI — PASTEL GALAXY
+   ========================================= */
+
+/* FONDO GALACTICO */
+
+body:has(.edu-student-home) main {
+  background-color: #e9e0fa !important;
+
+  background-image:
+
+    /* Estrellas pequeñas */
+    radial-gradient(2px 2px at 20px 30px, #fff 95%, transparent),
+    radial-gradient(1px 1px at 65px 90px, #fff 95%, transparent),
+    radial-gradient(2px 2px at 110px 45px, #fff 95%, transparent),
+    radial-gradient(1px 1px at 150px 130px, #fff 95%, transparent),
+    radial-gradient(2px 2px at 190px 70px, #fff 95%, transparent),
+    radial-gradient(1px 1px at 230px 160px, #fff 95%, transparent),
+
+    /* Nebulosas */
+    radial-gradient(
+      ellipse at 10% 15%,
+      #b7a0ef 0%,
+      transparent 45%
+    ),
+
+    radial-gradient(
+      ellipse at 85% 10%,
+      #a5d9fa 0%,
+      transparent 45%
+    ),
+
+    radial-gradient(
+      ellipse at 55% 45%,
+      #f4d5ff 0%,
+      transparent 50%
+    ),
+
+    radial-gradient(
+      ellipse at 90% 80%,
+      #aeb9f5 0%,
+      transparent 45%
+    ),
+
+    radial-gradient(
+      ellipse at 5% 90%,
+      #b9e6f8 0%,
+      transparent 50%
+    ),
+
+    linear-gradient(
+      125deg,
+      #ded3fa,
+      #f0e6ff,
+      #cbd8fa,
+      #e4cafa
+    ) !important;
+
+  background-size:
+    250px 250px,
+    190px 190px,
+    310px 310px,
+    210px 210px,
+    350px 350px,
+    280px 280px,
+    180% 180%,
+    180% 180%,
+    160% 160%,
+    180% 180%,
+    160% 160%,
+    200% 200% !important;
+
+  animation: edu-galaxia 22s ease-in-out infinite;
+}
+
+/* MOVIMIENTO DE LA GALAXIA */
+
+@keyframes edu-galaxia {
+  0%, 100% {
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0% 0%,
+      100% 0%,
+      50% 50%,
+      100% 100%,
+      0% 100%,
+      0% 50%;
+  }
+
+  50% {
+    background-position:
+      15px 25px,
+      -20px 10px,
+      10px -15px,
+      25px 10px,
+      -10px 20px,
+      15px -20px,
+      50% 30%,
+      60% 40%,
+      80% 20%,
+      60% 70%,
+      40% 60%,
+      100% 50%;
+  }
+}
+
+/* =========================================
+   NEBULOSA LUMINOSA SUPERIOR
+   ========================================= */
+
+.edu-student-home::before {
+  content: "";
+
+  position: absolute;
+  top: 10px;
+  left: 0;
+
+  width: 85%;
+  height: 450px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 30%,
+      #ffffffbb,
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 60% 50%,
+      #b0e9ff,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 80% 30%,
+      #e8b8ff,
+      transparent 50%
+    );
+
+  filter: blur(65px);
+  opacity: 0.65;
+
+  pointer-events: none;
+  z-index: -1;
+
+  animation: edu-nebulosa 14s ease-in-out infinite;
+}
+
+/* NEBULOSA INFERIOR */
+
+.edu-student-home::after {
+  content: "";
+
+  position: absolute;
+
+  top: 400px;
+  right: 0;
+
+  width: 75%;
+  height: 550px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 50%,
+      #d4b5ff,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 80% 30%,
+      #b2e7ff,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 50% 80%,
+      #f5d6ff,
+      transparent 50%
+    );
+
+  filter: blur(80px);
+  opacity: 0.7;
+
+  pointer-events: none;
+  z-index: -1;
+
+  animation: edu-nebulosa 18s ease-in-out infinite reverse;
+}
+
+@keyframes edu-nebulosa {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: translateY(25px) rotate(8deg);
+    opacity: 0.8;
+  }
+}
+
+/* =========================================
+   RESPLANDOR GALACTICO DEL BANNER
+   ========================================= */
+
+.edu-student-home > header {
+  border: 1px solid #e4e9ff;
+
+  animation: edu-galaxy-glow 7s ease-in-out infinite;
+}
+
+@keyframes edu-galaxy-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 8px #ffffff90,
+      0 0 20px #c6b7ff,
+      0 0 45px #a99bf680,
+      0 0 70px #a6d8ff60;
+  }
+
+  50% {
+    box-shadow:
+      0 0 15px #ffffffbb,
+      0 0 35px #a8e4ff,
+      0 0 65px #b9a4ff90,
+      0 0 90px #d8b5ff70;
+  }
+}
+
+/* =========================================
+   MODO OSCURO — GALAXIA NOCTURNA
+   ========================================= */
+
+.dark main:has(.edu-student-home),
+body.dark main:has(.edu-student-home) {
+  background-color: #11182f !important;
+
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 80px 120px, #b9dfff, transparent),
+    radial-gradient(1px 1px at 140px 60px, #fff, transparent),
+    radial-gradient(1px 1px at 190px 160px, #d6baff, transparent),
+
+    radial-gradient(
+      ellipse at 15% 20%,
+      #403472,
+      transparent 45%
+    ),
+
+    radial-gradient(
+      ellipse at 85% 15%,
+      #24536d,
+      transparent 45%
+    ),
+
+    radial-gradient(
+      ellipse at 70% 80%,
+      #49316e,
+      transparent 50%
+    ),
+
+    linear-gradient(
+      135deg,
+      #10182f,
+      #211c40,
+      #182a46
+    ) !important;
+
+  background-size:
+    180px 180px,
+    280px 280px,
+    220px 220px,
+    310px 310px,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100% !important;
+
+  animation: none;
+}
+
+.dark .edu-student-home::before,
+.dark .edu-student-home::after {
+  opacity: 0.15;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.edu-student-home) main,
+  .edu-student-home::before,
+  .edu-student-home::after,
+  .edu-student-home > header {
+    animation: none !important;
+  }
+}
+ 
+/* =====================================
+   EDUAI — COSMIC ELECTRIC
+   ===================================== */
+
+/* GALAXIA DE COLORES INTENSOS */
+
+body:has(.edu-student-home) main {
+  background-color: #4059d8 !important;
+
+  background-image:
+    radial-gradient(2px 2px at 20px 35px, #fff, transparent),
+    radial-gradient(1px 1px at 75px 100px, #fff, transparent),
+    radial-gradient(2px 2px at 140px 65px, #c7faff, transparent),
+    radial-gradient(1px 1px at 190px 140px, #fff, transparent),
+    radial-gradient(2px 2px at 230px 180px, #e4caff, transparent),
+
+    radial-gradient(
+      ellipse at 90% 10%,
+      #35dce9 0%,
+      transparent 48%
+    ),
+
+    radial-gradient(
+      ellipse at 5% 40%,
+      #9054ed 0%,
+      transparent 50%
+    ),
+
+    radial-gradient(
+      ellipse at 80% 90%,
+      #268cde 0%,
+      transparent 50%
+    ),
+
+    linear-gradient(
+      135deg,
+      #7044dc 0%,
+      #5155d9 30%,
+      #327edc 65%,
+      #36dce4 100%
+    ) !important;
+
+  background-size:
+    140px 140px,
+    190px 190px,
+    260px 260px,
+    220px 220px,
+    310px 310px,
+    150% 150%,
+    150% 150%,
+    150% 150%,
+    180% 180% !important;
+
+  animation: edu-electric-galaxy 18s ease infinite;
+}
+
+@keyframes edu-electric-galaxy {
+  0%, 100% {
+    background-position: 0% 0%;
+  }
+
+  50% {
+    background-position: 100% 80%;
+  }
+}
+
+/* AURORAS INTENSAS */
+
+.edu-student-home::before {
+  background: linear-gradient(
+    120deg,
+    #a45cff,
+    #43c8ff,
+    #64ffef
+  ) !important;
+
+  filter: blur(65px);
+  opacity: 0.65;
+}
+
+.edu-student-home::after {
+  background: linear-gradient(
+    140deg,
+    #527aff,
+    #ac64ff,
+    #37dbe8
+  ) !important;
+
+  filter: blur(80px);
+  opacity: 0.65;
+}
+
+/* BANNER DE BIENVENIDA */
+
+.edu-student-home > header {
+  background:
+    radial-gradient(
+      ellipse at 48% 0%,
+      #26bde780,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      #8854ed90,
+      transparent 60%
+    ),
+    linear-gradient(
+      115deg,
+      #111f43,
+      #284785,
+      #5136a6
+    ) !important;
+
+  border: 1px solid #9ceaff !important;
+
+  animation: edu-electric-glow 5s ease-in-out infinite;
+}
+
+@keyframes edu-electric-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 12px #a2eaff,
+      0 0 30px #43d5ff80,
+      0 0 55px #8459ef80;
+  }
+
+  50% {
+    box-shadow:
+      0 0 20px #c2faff,
+      0 0 40px #51dfff,
+      0 0 70px #a270ff90;
+  }
+}
+
+/* NUEVA TIPOGRAFIA DEL SALUDO */
+
+.edu-student-home .edu-saludo {
+  font-family: 'Sora', sans-serif !important;
+  font-weight: 800;
+  line-height: 1.3 !important;
+  letter-spacing: -2px;
+}
+
+.edu-student-home .edu-hola {
+  font-family: 'Sora', sans-serif !important;
+  font-weight: 800;
+}
+
+.edu-student-home .edu-nombre {
+  font-family: 'Sora', sans-serif !important;
+  font-weight: 800 !important;
+  font-style: italic;
+  font-size: 1em;
+  line-height: 1.4;
+  letter-spacing: -2px;
+
+  padding: 0 10px 4px 0;
+
+  background: linear-gradient(
+    110deg,
+    #ffffff,
+    #6ef2ff,
+    #a6baff,
+    #d6aaff
+  );
+
+  background-size: 250% auto;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 0 9px #58dfff80);
+}
+
+/* =====================================
+   FRANJAS Y TARJETAS INFERIORES
+   ===================================== */
+
+.edu-student-home > section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  border: 1px solid #b7d8ff !important;
+  border-radius: 22px;
+
+  background: linear-gradient(
+    115deg,
+    #ffffff,
+    #e6eaff,
+    #d5e9ff
+  ) !important;
+
+  box-shadow:
+    0 8px 25px #17265030,
+    0 0 16px #96dfff45;
+
+  transition: box-shadow 0.3s ease;
+}
+
+/* DECORACION DE LAS FRANJAS */
+
+.edu-student-home > section::before {
+  content: "";
+  position: absolute;
+
+  right: -50px;
+  bottom: -85px;
+
+  width: 310px;
+  height: 180px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    120deg,
+    #4467ed,
+    #8957e9,
+    #42dce8
+  );
+
+  opacity: 0.18;
+  transform: rotate(-25deg);
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+.edu-student-home > section::after {
+  content: "✦";
+
+  position: absolute;
+  right: 20px;
+  top: 12px;
+
+  color: #6553d8;
+  font-size: 22px;
+
+  text-shadow: 0 0 12px #826cff;
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* TITULOS CON MAYOR PERSONALIDAD */
+
+.edu-student-home > section h2,
+.edu-student-home > section h3 {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  color: #172650 !important;
+  letter-spacing: -0.5px;
+}
+
+/* ACCESOS RAPIDOS */
+
+.edu-student-home > .grid > a,
+.edu-student-home > .grid > button {
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #dbe8ff
+  ) !important;
+
+  border: 1px solid #b4d6ff !important;
+  border-radius: 18px;
+
+  box-shadow: 0 5px 15px #17265025;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.edu-student-home > .grid > a:hover,
+.edu-student-home > .grid > button:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 8px 20px #17265030,
+    0 0 18px #64e8ff90;
+
+  border-color: #50d6f4 !important;
+}
+
+/* ICONOS DE ACCESOS RAPIDOS */
+
+.edu-student-home > .grid > a > div:first-child,
+.edu-student-home > .grid > button > div:first-child {
+  background: linear-gradient(
+    135deg,
+    #5267e4,
+    #7845d9
+  ) !important;
+
+  color: white !important;
+
+  box-shadow: 0 0 12px #6856db50;
+}
+
+.edu-student-home > .grid > a > div:first-child svg,
+.edu-student-home > .grid > button > div:first-child svg {
+  color: white !important;
+}
+
+/* TEXTO LEGIBLE */
+
+.edu-student-home > .grid > a,
+.edu-student-home > .grid > button {
+  color: #172650 !important;
+}
+
+/* MODO OSCURO */
+
+.dark main:has(.edu-student-home),
+body.dark main:has(.edu-student-home) {
+  background-image:
+    radial-gradient(
+      ellipse at 10% 20%,
+      #48318e,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 90% 30%,
+      #135e85,
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #10152f,
+      #202352,
+      #182e50
+    ) !important;
+
+  background-size: 100% 100% !important;
+}
+
+.dark .edu-student-home > section,
+.dark .edu-student-home > .grid > a,
+.dark .edu-student-home > .grid > button {
+  background: linear-gradient(
+    135deg,
+    #1b294b,
+    #292752
+  ) !important;
+
+  border-color: #5267a5 !important;
+  color: #edf4ff !important;
+}
+
+.dark .edu-student-home > section h2,
+.dark .edu-student-home > section h3 {
+  color: #edf4ff !important;
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.edu-student-home) main,
+  .edu-student-home > header,
+  .edu-student-home::before,
+  .edu-student-home::after,
+  .edu-nombre {
+    animation: none !important;
+  }
+}
+
+/* =====================================
+   EDUAI — UNIVERSO DE APRENDIZAJE
+   ===================================== */
+
+.edu-student-home .edu-explora {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 28px !important;
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      #237dbb90,
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #19274e,
+      #303578,
+      #48338e
+    ) !important;
+
+  border: 1px solid #9deaff !important;
+  border-radius: 24px !important;
+
+  box-shadow:
+    0 10px 30px #14246050,
+    0 0 22px #80dfff50,
+    inset 0 0 25px #9ca5ff20;
+}
+
+/* TITULO */
+
+.edu-student-home .edu-explora h2 {
+  position: relative;
+
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+
+  margin-bottom: 24px !important;
+  padding-bottom: 14px;
+
+  text-shadow: 0 0 14px #69dcff50;
+}
+
+.edu-explora h2::after {
+  content: "";
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 130px;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    #63f5ff,
+    #9c7aff,
+    transparent
+  );
+
+  border-radius: 10px;
+  box-shadow: 0 0 12px #64eaff;
+}
+
+/* SEPARACION ENTRE TARJETAS */
+
+.edu-explora .grid {
+  gap: 18px !important;
+}
+
+/* TARJETAS CON PROFUNDIDAD */
+
+.edu-student-home .edu-explora .grid > a,
+.edu-student-home .edu-explora .grid > button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 22px !important;
+  min-height: 145px;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #e2eaff,
+    #cfe2ff
+  ) !important;
+
+  border: 1px solid #c5eaff !important;
+  border-radius: 18px !important;
+
+  color: #192d60 !important;
+
+  box-shadow:
+    0 7px 18px #10194345,
+    inset 0 2px 2px #ffffff;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* ORBITAS DECORATIVAS */
+
+.edu-explora .grid > a::after,
+.edu-explora .grid > button::after {
+  content: "";
+
+  position: absolute;
+  right: -35px;
+  bottom: -45px;
+
+  width: 180px;
+  height: 110px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    130deg,
+    #7866ef55,
+    #2ac7e455
+  );
+
+  border: 1px solid #7766ef50;
+
+  transform: rotate(-25deg);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ICONOS */
+
+.edu-explora .grid > a > svg:first-child,
+.edu-explora .grid > button > svg:first-child {
+  box-sizing: content-box;
+
+  width: 24px;
+  height: 24px;
+  padding: 12px;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #4564dc,
+    #8248d9
+  ) !important;
+
+  color: #ffffff !important;
+
+  box-shadow:
+    0 4px 12px #5044b650,
+    inset 0 1px 2px #ffffff50;
+}
+
+/* TEXTOS LEGIBLES */
+
+.edu-student-home .edu-explora .grid h3,
+.edu-student-home .edu-explora .grid p,
+.edu-student-home .edu-explora .grid span {
+  color: #192d60 !important;
+}
+
+/* INTERACCION */
+
+.edu-explora .grid > a:hover,
+.edu-explora .grid > button:hover {
+  transform: translateY(-5px);
+
+  border-color: #64efff !important;
+
+  box-shadow:
+    0 12px 24px #14276b50,
+    0 0 22px #64efff80;
+}
+
+/* MODO OSCURO */
+
+.dark .edu-student-home .edu-explora .grid > a,
+.dark .edu-student-home .edu-explora .grid > button {
+  background: linear-gradient(
+    135deg,
+    #1a294d,
+    #30265c
+  ) !important;
+
+  color: #ffffff !important;
+  border-color: #647ac5 !important;
+}
+
+.dark .edu-student-home .edu-explora .grid h3,
+.dark .edu-student-home .edu-explora .grid p,
+.dark .edu-student-home .edu-explora .grid span {
+  color: #e6efff !important;
+}
+
+@media (max-width: 640px) {
+  .edu-student-home .edu-explora {
+    padding: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-explora .grid > a,
+  .edu-explora .grid > button {
+    transition: none;
+  }
+}
+
+/* =========================================
+   EDUAI — CALENDARIO COSMIC AURORA
+   ========================================= */
+
+.edu-calendario-cosmic {
+  position: relative;
+
+  border-radius: 26px;
+  border: 1px solid #9ceaff;
+
+  background: linear-gradient(
+    120deg,
+    #eee8ff,
+    #d8e7fc
+  );
+
+  box-shadow:
+    0 0 12px #a2eaff90,
+    0 0 30px #9eafff80,
+    0 12px 35px #26397540;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.edu-calendario-cosmic > div,
+.edu-calendario-cosmic > section {
+  border-radius: 25px !important;
+  overflow: hidden;
+
+  background: linear-gradient(
+    120deg,
+    #f5f1ff,
+    #d7e5fc
+  ) !important;
+}
+
+/* ENCABEZADO CON AURORAS */
+
+.edu-calendario-cosmic .bg-gradient-to-r {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 30px !important;
+
+  background:
+    radial-gradient(
+      ellipse at 45% 0%,
+      #45d7ef90,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 95% 100%,
+      #a48aff90,
+      transparent 60%
+    ),
+    linear-gradient(
+      115deg,
+      #142343,
+      #284c88,
+      #5436a5
+    ) !important;
+
+  border-bottom: 1px solid #a2eaff80;
+
+  box-shadow:
+    inset 0 0 25px #a6eaff20,
+    0 5px 20px #354c9630;
+}
+
+/* AURORA LUMINOSA */
+
+.edu-calendario-cosmic .bg-gradient-to-r::before {
+  content: "";
+
+  position: absolute;
+  top: -80px;
+  left: 20%;
+
+  width: 70%;
+  height: 130px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    90deg,
+    #65eaff,
+    #79a7ff,
+    #c1a3ff
+  );
+
+  filter: blur(30px);
+  opacity: 0.65;
+
+  pointer-events: none;
+  z-index: -1;
+
+  animation: edu-calendario-aurora 9s ease-in-out infinite;
+}
+
+@keyframes edu-calendario-aurora {
+  0%, 100% {
+    transform: translateX(0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translateX(40px) rotate(5deg);
+  }
+}
+
+/* TITULO BLANCO Y LUMINOSO */
+
+.edu-student-home .edu-calendario-cosmic
+.bg-gradient-to-r :is(h1, h2, h3) {
+  font-family: 'Outfit', sans-serif !important;
+
+  font-size: clamp(23px, 2.5vw, 34px) !important;
+  font-weight: 800 !important;
+
+  color: #ffffff !important;
+
+  text-shadow:
+    0 0 10px #a7eaff70,
+    0 0 20px #a7eaff40;
+}
+
+.edu-student-home .edu-calendario-cosmic
+.bg-gradient-to-r :is(h1, h2, h3) svg {
+  color: #a2f3ff !important;
+
+  filter: drop-shadow(0 0 6px #65eaff);
+}
+
+.edu-student-home .edu-calendario-cosmic
+.bg-gradient-to-r p {
+  color: #e4efff !important;
+}
+
+/* BOTONES DEL ENCABEZADO */
+
+.edu-calendario-cosmic .bg-gradient-to-r
+:is(button, a) {
+  border-radius: 14px !important;
+
+  box-shadow:
+    0 4px 12px #14234330,
+    inset 0 1px 1px #ffffff30;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.edu-calendario-cosmic .bg-gradient-to-r
+:is(button, a):hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 0 18px #9ceaff90;
+}
+
+/* DIAS DEL CALENDARIO */
+
+.edu-calendario-cosmic
+.grid-cols-7 > button {
+  border-radius: 12px !important;
+
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.edu-calendario-cosmic
+.grid-cols-7 > button:hover {
+  background: #b7ccff !important;
+  color: #142343 !important;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 0 12px #879bff60;
+}
+
+/* DIA SELECCIONADO */
+
+.edu-calendario-cosmic
+.grid-cols-7 > button.bg-eduai-primary,
+.edu-calendario-cosmic
+.grid-cols-7 > button[aria-selected="true"] {
+  background: linear-gradient(
+    135deg,
+    #4268d9,
+    #8855e8
+  ) !important;
+
+  color: #ffffff !important;
+
+  box-shadow:
+    0 0 12px #8875ff80,
+    0 5px 12px #526bc240;
+}
+
+/* MODO OSCURO */
+
+.dark .edu-calendario-cosmic,
+.dark .edu-calendario-cosmic > div,
+.dark .edu-calendario-cosmic > section {
+  background: linear-gradient(
+    135deg,
+    #172541,
+    #292952
+  ) !important;
+
+  border-color: #647ac5;
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-calendario-cosmic .bg-gradient-to-r::before {
+    animation: none !important;
+  }
+
+  .edu-calendario-cosmic button,
+  .edu-calendario-cosmic a {
+    transition: none !important;
+  }
+}
+/* KORA EN EL BANNER PRINCIPAL */
+
+.edu-student-home .edu-kora-banner {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+
+  width: 280px !important;
+  max-width: none !important;
+  height: 280px !important;
+
+  object-fit: contain;
+  z-index: 5;
+
+  transform: translate(-50%, -50%);
+
+  filter:
+    drop-shadow(0 0 15px #65eaff)
+    drop-shadow(0 0 30px #9575ff80);
+
+  animation: kora-banner-float 4s ease-in-out infinite;
+}
+
+@keyframes kora-banner-float {
+  0%, 100% {
+    transform: translate(-50%, -50%);
+  }
+
+  50% {
+    transform: translate(-50%, -55%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-kora-banner {
+    animation: none !important;
+  }
+}/* KORA MÁS GRANDE Y HACIA LA IZQUIERDA */
+
+#root .edu-student-home .edu-kora-banner {
+  width: 350px !important;
+  height: 350px !important;
+
+  left: calc(50% - 35px) !important;
+  top: 50% !important;
+
+  max-width: none !important;
+  object-fit: contain !important;
+
+  filter:
+    drop-shadow(0 0 18px #65eaff90)
+    drop-shadow(0 0 35px #9575ff80);
+}
+
+@media (max-width: 768px) {
+  #root .edu-student-home .edu-kora-banner {
+    width: 240px !important;
+    height: 240px !important;
+    left: 50% !important;
+  }
+}
+/* =========================================
+   EDUAI — ACCESOS RÁPIDOS COSMIC PREMIUM
+   ========================================= */
+
+.edu-student-home > .grid > a,
+.edu-student-home > .grid > button {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #edf2ff 45%,
+    #d3dfff 100%
+  ) !important;
+
+  border: 1px solid #b9e9ff !important;
+  border-radius: 20px !important;
+
+  box-shadow:
+    0 7px 18px #192b6530,
+    inset 0 1px 3px #ffffff !important;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease !important;
+}
+
+/* Decoración inferior */
+
+.edu-student-home > .grid > a::before,
+.edu-student-home > .grid > button::before {
+  content: "";
+  position: absolute;
+
+  width: 140px;
+  height: 140px;
+
+  right: -65px;
+  bottom: -95px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #9475f555,
+    #42d8ef88
+  );
+
+  border: 1px solid #9dcbff80;
+
+  pointer-events: none;
+  z-index: -1;
+
+  transition: transform 0.4s ease;
+}
+
+/* Reflejo luminoso */
+
+.edu-student-home > .grid > a::after,
+.edu-student-home > .grid > button::after {
+  content: "";
+  position: absolute;
+
+  top: 0;
+  left: -120%;
+
+  width: 65%;
+  height: 100%;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    #ffffff65,
+    transparent
+  );
+
+  transform: skewX(-25deg);
+  pointer-events: none;
+
+  transition: left 0.65s ease;
+}
+
+/* HOVER — transformación cósmica */
+
+.edu-student-home > .grid > a:hover,
+.edu-student-home > .grid > button:hover {
+  transform: translateY(-7px) scale(1.015);
+
+  background: linear-gradient(
+    125deg,
+    #1b3969,
+    #386cb1,
+    #7350c9
+  ) !important;
+
+  color: white !important;
+
+  border-color: #a4f6ff !important;
+
+  box-shadow:
+    0 0 12px #67eaff,
+    0 0 25px #9b80ff80,
+    0 12px 25px #172d6960 !important;
+}
+
+.edu-student-home > .grid > a:hover::before,
+.edu-student-home > .grid > button:hover::before {
+  transform: scale(1.6);
+}
+
+.edu-student-home > .grid > a:hover::after,
+.edu-student-home > .grid > button:hover::after {
+  left: 150%;
+}
+
+/* Texto blanco al pasar el mouse */
+
+.edu-student-home > .grid > a:hover :is(span, p, h3, h4),
+.edu-student-home > .grid > button:hover :is(span, p, h3, h4) {
+  color: #ffffff !important;
+}
+
+/* Iconos */
+
+.edu-student-home > .grid > a svg,
+.edu-student-home > .grid > button svg {
+  transition: transform 0.3s ease,
+              color 0.3s ease,
+              filter 0.3s ease;
+}
+
+.edu-student-home > .grid > a:hover svg,
+.edu-student-home > .grid > button:hover svg {
+  color: #b5f7ff !important;
+
+  transform: scale(1.15);
+
+  filter: drop-shadow(0 0 5px #69eaff);
+}
+
+/* Movimiento de la flecha */
+
+.edu-student-home > .grid > a:hover > svg:last-child,
+.edu-student-home > .grid > button:hover > svg:last-child {
+  transform: translateX(5px);
+}
+
+/* Efecto al presionar */
+
+.edu-student-home > .grid > a:active,
+.edu-student-home > .grid > button:active {
+  transform: translateY(-1px) scale(0.97);
+}
+/* EDUAI — BOTONES DE EMOCIONES */
+
+.edu-student-home button.rounded-full {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease !important;
+}
+
+.edu-student-home button.rounded-full:hover {
+  background: linear-gradient(
+    120deg,
+    #398acb,
+    #8051d9
+  ) !important;
+
+  color: #ffffff !important;
+
+  border-color: #a0eaff !important;
+
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 0 12px #8ceaff80,
+    0 6px 15px #7355ce50 !important;
+}
+
+.edu-student-home button.rounded-full:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-student-home > .grid > a,
+  .edu-student-home > .grid > button,
+  .edu-student-home button.rounded-full {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+/* HOVERS INTENSOS — CONTINÚA APRENDIENDO */
+
+#root .edu-explora a {
+  cursor: pointer !important;
+  transition: all 0.35s ease !important;
+}
+
+/* Elevación, degradado y brillo */
+
+#root .edu-explora a:hover {
+  transform: translateY(-8px) scale(1.035) !important;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #b6eaff,
+    #c9b4ff
+  ) !important;
+
+  border-color: #8ef5ff !important;
+
+  box-shadow:
+    0 0 15px #67e8ff,
+    0 0 30px #67e8ff80,
+    0 15px 25px #121d4860 !important;
+
+  z-index: 10 !important;
+}
+
+/* Icono animado */
+
+#root .edu-explora a > svg:first-child {
+  transition: all 0.35s ease !important;
+}
+
+#root .edu-explora a:hover > svg:first-child {
+  transform: rotate(-12deg) scale(1.2) !important;
+
+  background: linear-gradient(
+    135deg,
+    #16cce8,
+    #7543ed
+  ) !important;
+
+  box-shadow: 0 0 20px #29d9ff !important;
+}
+
+/* Movimiento de la decoración */
+
+#root .edu-explora a::before,
+#root .edu-explora a::after {
+  transition: transform 0.4s ease !important;
+  pointer-events: none !important;
+}
+
+#root .edu-explora a:hover::before,
+#root .edu-explora a:hover::after {
+  transform: scale(1.2) !important;
+}
+
+/* Flecha animada */
+
+#root .edu-explora a:hover > svg:last-child {
+  transform: translateX(15px) scale(1.2) !important;
+  color: #563bdb !important;
+}
+
+/* Al hacer clic */
+
+#root .edu-explora a:active {
+  transform: scale(0.97) !important;
+}
+/* =========================================
+   CIRCUITO TECNOLÓGICO DE KORA
+========================================= */
+
+.edu-kora-columna {
+  position: relative;
+  min-width: 0;
+  align-self: start;
+}
+
+.edu-circuito-kora {
+  position: relative;
+  width: 100%;
+  height: 125px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.edu-circuito-kora svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.edu-circuito-kora path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Circuitos turquesa */
+
+.circuito-cyan path {
+  stroke: #85ffff;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 5px #00eaff)
+          drop-shadow(0 0 10px #00eaff);
+}
+
+.circuito-cyan circle {
+  fill: #eaffff;
+  filter: drop-shadow(0 0 7px #00ffff);
+}
+
+/* Circuitos violetas */
+
+.circuito-lila path {
+  stroke: #edbdff;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 5px #c77dff)
+          drop-shadow(0 0 10px #a855ff);
+}
+
+.circuito-lila circle {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 8px #dba4ff);
+}
+
+/* Estrellas luminosas */
+
+.circuito-estrellas text {
+  fill: #ffffff;
+  font-size: 23px;
+  filter: drop-shadow(0 0 8px #7dfaff);
+  animation: circuito-destello 3s ease-in-out infinite;
+}
+
+.circuito-estrellas text:nth-child(even) {
+  animation-delay: 1.5s;
+}
+
+/* Energía recorriendo las líneas */
+
+.circuito-energia {
+  stroke: #ffffff;
+  stroke-width: 4;
+  stroke-dasharray: 45 900;
+  filter: drop-shadow(0 0 6px #ffffff)
+          drop-shadow(0 0 12px #00ffff);
+  animation: circuito-recorrido 4s linear infinite;
+}
+
+@keyframes circuito-recorrido {
+  from {
+    stroke-dashoffset: 950;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes circuito-destello {
+  0%, 100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circuito-energia,
+  .circuito-estrellas text {
+    animation: none;
+  }
+}
+/* CORREGIR EXTREMOS DEL CIRCUITO */
+
+.edu-circuito-kora {
+  overflow: visible !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+}
+
+.edu-circuito-kora svg {
+  width: 100% !important;
+  overflow: visible !important;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+}/* DEGRADADOS TIPOGRÁFICOS DEL CALENDARIO */
+
+.edu-student-home .edu-calendario h2 {
+  background: linear-gradient(
+    100deg,
+    #ffffff 0%,
+    #8cffff 35%,
+    #a9c7ff 65%,
+    #e7b5ff 100%
+  ) !important;
+
+  background-size: 200% auto !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+
+  font-style: normal !important;
+  letter-spacing: 0.5px !important;
+
+  filter: drop-shadow(0 0 8px #75eaff50);
+
+  animation: calendario-brillo 6s ease infinite;
+}
+
+/* SUBTÍTULOS */
+
+.edu-student-home .edu-calendario h3,
+.edu-student-home .edu-calendario h4 {
+  background: linear-gradient(
+    100deg,
+    #174c91,
+    #385bc9,
+    #803dc7
+  ) !important;
+
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* ANIMACIÓN DEL DEGRADADO */
+
+@keyframes calendario-brillo {
+  0%, 100% {
+    background-position: 0% center;
+  }
+
+  50% {
+    background-position: 100% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-calendario h2 {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   EDUAI - NUEVA DISTRIBUCIÓN DEL BANNER
+========================================= */
+
+/* PRÓXIMA ACTIVIDAD COMPACTA */
+
+#root .edu-student-home > header .edu-proxima-actividad {
+  position: absolute !important;
+  bottom: 22px !important;
+  right: 25px !important;
+  top: auto !important;
+  left: auto !important;
+
+  width: 300px !important;
+  max-width: 42% !important;
+  margin: 0 !important;
+  z-index: 20 !important;
+  transform: none !important;
+}
+
+/* TARJETA PEQUEÑA */
+
+#root .edu-student-home > header .edu-proxima-actividad > a {
+  padding: 9px 12px !important;
+  min-height: 0 !important;
+  height: auto !important;
+  gap: 10px !important;
+
+  border-radius: 12px !important;
+  background: rgba(210, 225, 255, 0.12) !important;
+  border: 1px solid rgba(190, 235, 255, 0.35) !important;
+
+  transition: all 0.3s ease !important;
+}
+
+/* ICONO DEL RELOJ */
+
+#root .edu-proxima-actividad > a > span:first-child {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 8px !important;
+}
+
+#root .edu-proxima-actividad svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* TEXTOS DE LA ACTIVIDAD */
+
+#root .edu-proxima-actividad span {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+}
+
+#root .edu-proxima-actividad > a:hover {
+  background: rgba(180, 230, 255, 0.22) !important;
+  box-shadow: 0 0 15px #80eaff50 !important;
+  transform: translateY(-3px);
+}
+
+/* ESPACIO PARA EL APRETÓN DE MANOS */
+
+#root .edu-student-home > header .edu-universo {
+  position: absolute !important;
+  left: auto !important;
+  right: 13% !important;
+  top: 49% !important;
+
+  width: 49% !important;
+  height: 85% !important;
+
+  transform: translateY(-50%) !important;
+  pointer-events: none !important;
+}
+
+/* AGRANDAR LA ILUSTRACIÓN */
+
+#root .edu-student-home > header .edu-kora-banner {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+
+  filter: drop-shadow(0 0 18px #70dfff50);
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 768px) {
+
+  #root .edu-student-home > header .edu-universo {
+    right: 0 !important;
+    width: 42% !important;
+    opacity: 0.8;
+  }
+
+  #root .edu-student-home > header .edu-proxima-actividad {
+    position: relative !important;
+    bottom: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: 20px !important;
+  }
+}

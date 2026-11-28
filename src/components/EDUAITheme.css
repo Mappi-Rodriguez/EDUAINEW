@@ -1,0 +1,1187 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+/* =========================================
+   EDUAI — COSMIC ELECTRIC GLOBAL
+   ========================================= */
+
+.eduai-cosmic {
+  --cosmic-blue: #419fd3;
+  --cosmic-violet: #7543d8;
+  --cosmic-cyan: #9ceaff;
+  --cosmic-deep: #142343;
+
+  --cosmic-card: linear-gradient(
+    120deg,
+    #ffffff,
+    #e6eaff,
+    #d5e9ff
+  );
+
+  --cosmic-banner:
+    radial-gradient(
+      ellipse at 48% 0%,
+      #26bde780,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      #8854ed90,
+      transparent 60%
+    ),
+    linear-gradient(
+      115deg,
+      #111f43,
+      #284785,
+      #5136a6
+    );
+}
+
+/* =========================================
+   FONDO GALACTICO EN TODAS LAS PAGINAS
+   ========================================= */
+
+main.eduai-cosmic:not(:has(.edu-student-home)) {
+  background-color: #4059d8 !important;
+
+  background-image:
+    radial-gradient(2px 2px at 20px 35px, #fff, transparent),
+    radial-gradient(1px 1px at 75px 100px, #fff, transparent),
+    radial-gradient(2px 2px at 140px 65px, #c7faff, transparent),
+    radial-gradient(1px 1px at 190px 140px, #fff, transparent),
+    radial-gradient(2px 2px at 230px 180px, #e4caff, transparent),
+
+    radial-gradient(
+      ellipse at 90% 10%,
+      #35dce9,
+      transparent 48%
+    ),
+
+    radial-gradient(
+      ellipse at 5% 40%,
+      #9054ed,
+      transparent 50%
+    ),
+
+    radial-gradient(
+      ellipse at 80% 90%,
+      #268cde,
+      transparent 50%
+    ),
+
+    linear-gradient(
+      135deg,
+      #7044dc,
+      #5155d9,
+      #327edc,
+      #36dce4
+    ) !important;
+
+  background-size:
+    140px 140px,
+    190px 190px,
+    260px 260px,
+    220px 220px,
+    310px 310px,
+    150% 150%,
+    150% 150%,
+    150% 150%,
+    180% 180% !important;
+
+  animation: eduai-global-galaxy 18s ease infinite;
+}
+
+@keyframes eduai-global-galaxy {
+  0%, 100% {
+    background-position: 0% 0%;
+  }
+
+  50% {
+    background-position: 100% 80%;
+  }
+}
+
+/* =========================================
+   TIPOGRAFIA GENERAL
+   ========================================= */
+
+.eduai-cosmic:not(:has(.edu-student-home)) h1,
+.eduai-cosmic:not(:has(.edu-student-home)) h2,
+.eduai-cosmic:not(:has(.edu-student-home)) h3 {
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.5px;
+}
+
+/* TITULOS PRINCIPALES */
+
+.eduai-cosmic:not(:has(.edu-student-home)) > div > h1,
+.eduai-cosmic:not(:has(.edu-student-home)) > h1 {
+  font-size: clamp(26px, 3vw, 42px);
+  font-weight: 800;
+  color: #ffffff !important;
+
+  text-shadow:
+    0 0 12px #a6ddff80,
+    0 3px 12px #17265060;
+}
+
+/* =========================================
+   TARJETAS CLARAS CON VOLUMEN
+   ========================================= */
+
+.eduai-cosmic:not(:has(.edu-student-home))
+:is(div, section, article, a).bg-white:is(
+  .rounded-xl,
+  .rounded-2xl,
+  .rounded-3xl
+) {
+  background: var(--cosmic-card) !important;
+
+  border-color: #c5ddff !important;
+
+  box-shadow:
+    0 6px 20px #17265025,
+    inset 0 1px 2px #ffffff90;
+}
+
+/* TARJETAS INTERACTIVAS */
+
+.eduai-cosmic:not(:has(.edu-student-home))
+a.bg-white:is(.rounded-xl, .rounded-2xl, .rounded-3xl) {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.eduai-cosmic:not(:has(.edu-student-home))
+a.bg-white:is(.rounded-xl, .rounded-2xl, .rounded-3xl):hover {
+  transform: translateY(-3px);
+
+  border-color: #72eaff !important;
+
+  box-shadow:
+    0 8px 20px #17265040,
+    0 0 18px #64e8ff80;
+}
+
+/* =========================================
+   ENCABEZADOS GALACTICOS
+   ========================================= */
+
+.eduai-cosmic:not(:has(.edu-student-home))
+:is(header, div, section).bg-gradient-to-r.from-eduai-deep,
+
+.eduai-cosmic:not(:has(.edu-student-home))
+:is(header, div, section).bg-gradient-to-r.from-eduai-primary {
+  background: var(--cosmic-banner) !important;
+
+  border: 1px solid #9ceaff !important;
+
+  box-shadow:
+    0 0 12px #a2eaff80,
+    0 0 30px #43d5ff40,
+    0 8px 25px #17265030;
+}
+
+/* =========================================
+   BOTONES PRINCIPALES
+   ========================================= */
+
+.eduai-cosmic:not(:has(.edu-student-home))
+:is(button, a).bg-eduai-primary {
+  background: linear-gradient(
+    115deg,
+    #365ecb,
+    #5557d9,
+    #7045cf
+  ) !important;
+
+  color: white !important;
+
+  box-shadow:
+    0 4px 12px #293d9a35,
+    inset 0 1px 1px #ffffff30;
+
+  transition:
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.eduai-cosmic:not(:has(.edu-student-home))
+:is(button, a).bg-eduai-primary:hover {
+  filter: brightness(1.1);
+
+  box-shadow:
+    0 0 16px #8deaff80,
+    0 5px 15px #293d9a40;
+}
+
+/* =========================================
+   CAMPOS DE TEXTO
+   ========================================= */
+
+.eduai-cosmic:not(:has(.edu-student-home))
+:is(
+  input[type="text"],
+  input[type="search"],
+  input[type="email"],
+  textarea,
+  select
+):focus {
+  outline: 2px solid #759bff;
+  outline-offset: 1px;
+
+  box-shadow: 0 0 12px #759bff50;
+}
+
+/* =========================================
+   MODO OSCURO GALACTICO
+   ========================================= */
+
+.dark main.eduai-cosmic:not(:has(.edu-student-home)) {
+  --cosmic-card: linear-gradient(
+    135deg,
+    #1b294b,
+    #292752
+  );
+
+  background-color: #10152f !important;
+
+  background-image:
+    radial-gradient(1px 1px at 20px 35px, #b7d7ff, transparent),
+    radial-gradient(1px 1px at 75px 100px, #ffffff, transparent),
+
+    radial-gradient(
+      ellipse at 10% 20%,
+      #48318e,
+      transparent 45%
+    ),
+
+    radial-gradient(
+      ellipse at 90% 30%,
+      #135e85,
+      transparent 45%
+    ),
+
+    linear-gradient(
+      135deg,
+      #10152f,
+      #202352,
+      #182e50
+    ) !important;
+
+  background-size:
+    140px 140px,
+    190px 190px,
+    100% 100%,
+    100% 100%,
+    100% 100% !important;
+
+  animation: none;
+}
+
+.dark .eduai-cosmic:not(:has(.edu-student-home))
+:is(div, section, article, a).bg-white:is(
+  .rounded-xl,
+  .rounded-2xl,
+  .rounded-3xl
+) {
+  border-color: #5267a5 !important;
+
+  box-shadow:
+    0 5px 18px #080f3050,
+    inset 0 1px 1px #ffffff10;
+}
+
+/* =========================================
+   ACCESIBILIDAD
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  main.eduai-cosmic {
+    animation: none !important;
+  }
+
+  .eduai-cosmic a,
+  .eduai-cosmic button {
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   EDUAI — TIPOGRAFIA GLOBAL DEFINITIVA
+   ========================================= */
+
+.eduai-cosmic {
+  font-family: 'Sora', sans-serif !important;
+}
+
+/* TITULOS */
+
+.eduai-cosmic h1,
+.eduai-cosmic h2,
+.eduai-cosmic h3,
+.eduai-cosmic h4 {
+  font-family: 'Sora', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.7px !important;
+}
+
+/* TEXTOS Y BOTONES */
+
+.eduai-cosmic p,
+.eduai-cosmic button,
+.eduai-cosmic input,
+.eduai-cosmic textarea,
+.eduai-cosmic select,
+.eduai-cosmic a,
+.eduai-cosmic label {
+  font-family: 'Sora', sans-serif !important;
+}
+
+/* TITULOS DE INICIO */
+
+.edu-student-home .edu-explora h2,
+.edu-student-home .edu-calendario-cosmic h2,
+.edu-student-home section h2,
+.edu-student-home section h3 {
+  font-family: 'Sora', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.8px !important;
+}
+
+/* SALUDO PRINCIPAL */
+
+.edu-student-home .edu-saludo {
+  font-family: 'Sora', sans-serif !important;
+  font-weight: 800 !important;
+}
+
+/* NOMBRE DEL USUARIO */
+
+.edu-student-home .edu-nombre {
+  font-family: 'Sora', sans-serif !important;
+  font-style: italic !important;
+  font-weight: 800 !important;
+}
+
+/* IDENTIDAD EDUAI */
+
+.edu-student-home .edu-bienvenida,
+.edu-student-home .edu-brand,
+.edu-student-home .edu-bienvenida span,
+.edu-student-home .edu-bienvenida strong {
+  font-family: 'Sora', sans-serif !important;
+}
+
+/* MENU LATERAL Y BARRA SUPERIOR */
+
+#root aside,
+#root aside a,
+#root aside button,
+#root header {
+  font-family: 'Sora', sans-serif !important;
+}
+/* EDUAI — TITULOS NEW ROMANTICS */
+
+/* Titulos fuera del banner de bienvenida */
+
+#root .eduai-cosmic :is(h1, h2, h3)
+:not(.edu-student-home > header *) {
+  font-family: 'Bodoni Moda', Georgia, serif !important;
+  font-weight: 500 !important;
+letter-spacing: 0.6px !important;
+  line-height: 1.3 !important;
+}
+
+/* Titulos principales */
+
+#root .eduai-cosmic :is(h1, h2)
+:not(.edu-student-home > header *) {
+  font-size: clamp(26px, 2.5vw, 36px) !important;
+}/* EDUAI — SUBTITULOS MODERNOS */
+
+#root .eduai-cosmic :is(h1, h2, h3, h4):not(.edu-student-home > header *) {
+  font-family: 'DM Sans', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  line-height: 1.35 !important;
+}
+
+#root .edu-student-home .edu-explora h2,
+#root .edu-student-home .edu-calendario-cosmic h2 {
+  font-family: 'DM Sans', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+}
+/* EDUAI — SUBTITULOS MODERNOS */
+
+#root .eduai-cosmic :is(h1, h2, h3, h4):not(.edu-student-home > header *) {
+  font-family: 'DM Sans', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  line-height: 1.35 !important;
+}
+
+#root .edu-student-home .edu-explora h2,
+#root .edu-student-home .edu-calendario-cosmic h2 {
+  font-family: 'DM Sans', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* =========================================
+   EDUAI — COSMIC AURORA TOPBAR
+   ========================================= */
+
+#root header:has(+ main.eduai-cosmic) {
+  position: relative;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      ellipse at 45% -60%,
+      #54dff5b0,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse at 95% 100%,
+      #a082ed80,
+      transparent 55%
+    ),
+    linear-gradient(
+      110deg,
+      #142343,
+      #254b85,
+      #49358e
+    ) !important;
+
+  color: #ffffff !important;
+
+  border-bottom: 2px solid #9ceaff !important;
+
+  box-shadow:
+    0 4px 18px #79dfff70,
+    inset 0 -1px 10px #9ceaff30;
+
+  z-index: 20;
+}
+
+/* ESTRELLAS DECORATIVAS */
+
+#root header:has(+ main.eduai-cosmic)::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    radial-gradient(
+      1px 1px at 20px 15px,
+      #ffffff,
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 65px 40px,
+      #bcefff,
+      transparent
+    );
+
+  background-size:
+    130px 65px,
+    210px 85px;
+
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* LINEA INFERIOR LUMINOSA */
+
+#root header:has(+ main.eduai-cosmic)::after {
+  content: "";
+
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    #9775ff,
+    #a2efff,
+    #ffffff,
+    #a2efff,
+    #9775ff
+  );
+
+  background-size: 200% 100%;
+
+  box-shadow:
+    0 0 8px #a2efff,
+    0 0 18px #79dfff;
+
+  animation: edu-topbar-light 7s linear infinite;
+
+  pointer-events: none;
+}
+
+@keyframes edu-topbar-light {
+  from {
+    background-position: 0% center;
+  }
+
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* NOMBRE Y ROL DEL USUARIO */
+
+#root header:has(+ main.eduai-cosmic)
+:is(p, span, h2, h3) {
+  color: #edf7ff !important;
+
+  font-family: 'DM Sans', sans-serif !important;
+
+  letter-spacing: 0.5px !important;
+}
+
+/* ICONOS Y BOTONES */
+
+#root header:has(+ main.eduai-cosmic) button {
+  color: #e1f7ff !important;
+
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+#root header:has(+ main.eduai-cosmic) button:hover {
+  background-color: #ffffff20 !important;
+
+  box-shadow: 0 0 15px #8ceaff60;
+}
+
+#root header:has(+ main.eduai-cosmic) button svg {
+  color: #c5f4ff !important;
+
+  filter: drop-shadow(0 0 4px #74eaff60);
+}
+
+/* AVATAR DEL USUARIO */
+
+#root header:has(+ main.eduai-cosmic)
+.rounded-full.bg-eduai-primary {
+  background: linear-gradient(
+    135deg,
+    #337dce,
+    #7952d9
+  ) !important;
+
+  border: 1px solid #b8f6ff;
+
+  box-shadow:
+    0 0 12px #74eaff80,
+    inset 0 0 6px #ffffff30;
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  #root header:has(+ main.eduai-cosmic)::after {
+    animation: none;
+  }
+}
+/* EDUAI — PERFIL A LA IZQUIERDA */
+
+#root header:has(+ main.eduai-cosmic)
+> :nth-child(2) {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  transform: none !important;
+  margin-left: 15px !important;
+  margin-right: auto !important;
+}
+
+#root header:has(+ main.eduai-cosmic)
+> :last-child {
+  margin-left: auto !important;
+}
+#root header:has(+ main.eduai-cosmic) {
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  padding-left: 12px !important;
+}
+
+#root header:has(+ main.eduai-cosmic)
+> :nth-child(2) {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+#root header:has(+ main.eduai-cosmic)
+> :last-child {
+  margin-left: auto !important;
+}
+/* EDUAI — FORZAR PERFIL A LA DERECHA */
+
+#root header:has(+ main.eduai-cosmic) {
+  position: relative !important;
+}
+
+/* PERFIL DEL USUARIO */
+
+#root header:has(+ main.eduai-cosmic)
+> :nth-child(2) {
+  position: absolute !important;
+
+  left: auto !important;
+  right: 85px !important;
+  top: 50% !important;
+  bottom: auto !important;
+
+  transform: translateY(-50%) !important;
+  translate: none !important;
+
+  margin: 0 !important;
+  width: max-content !important;
+
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+/* NOTIFICACIONES */
+
+#root header:has(+ main.eduai-cosmic)
+> :last-child {
+  margin-left: auto !important;
+  margin-right: 0 !important;
+}
+
+/* ==========================================
+   EDUAI — EXTREME COSMIC AURORA
+   ========================================== */
+
+/* NOMBRE SIN CURSIVA */
+
+.edu-student-home .edu-nombre {
+  font-family: 'Outfit', sans-serif !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  letter-spacing: 0px !important;
+
+  background: linear-gradient(
+    110deg,
+    #ffffff,
+    #a5faff,
+    #50eaff,
+    #b5c8ff
+  ) !important;
+
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+
+  filter:
+    drop-shadow(0 0 8px #62eaff90)
+    drop-shadow(0 0 18px #62eaff60);
+}
+
+/* FONDO GALACTICO GLOBAL */
+
+main.eduai-cosmic {
+  position: relative !important;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      1.5px 1.5px at 25px 35px,
+      #ffffff,
+      transparent
+    ) 0 0 / 155px 155px,
+
+    radial-gradient(
+      1px 1px at 85px 65px,
+      #b8faff,
+      transparent
+    ) 0 0 / 210px 210px,
+
+    radial-gradient(
+      ellipse at 0% 15%,
+      #a54dff 0%,
+      transparent 45%
+    ),
+
+    radial-gradient(
+      ellipse at 100% 35%,
+      #00d9ff 0%,
+      transparent 50%
+    ),
+
+    radial-gradient(
+      ellipse at 45% 100%,
+      #854dff 0%,
+      transparent 55%
+    ),
+
+    linear-gradient(
+      125deg,
+      #5123be,
+      #3736bc,
+      #1466d0,
+      #149fd3
+    ) !important;
+
+  background-attachment: fixed !important;
+}
+
+/* PRIMERA AURORA — TURQUESA ELECTRICO */
+
+main.eduai-cosmic::before {
+  content: "" !important;
+
+  position: fixed !important;
+  top: 12%;
+  left: 12%;
+
+  width: 95vw;
+  height: 65vh;
+
+  border-radius: 50%;
+
+  background: transparent !important;
+
+  border-top: 45px solid #62fff5;
+  border-left: 25px solid #38dfff;
+  border-right: 12px solid transparent;
+  border-bottom: 18px solid transparent;
+
+  box-shadow:
+    0 -18px 35px #42fff5,
+    0 -40px 80px #00d9ff,
+    inset 0 20px 45px #6efff580;
+
+  filter: blur(12px);
+
+  opacity: 0.95;
+
+  transform: rotate(-22deg);
+
+  animation: edu-aurora-one 12s
+    ease-in-out infinite alternate;
+
+  pointer-events: none;
+  z-index: -1 !important;
+}
+
+/* SEGUNDA AURORA — VIOLETA INTENSO */
+
+main.eduai-cosmic::after {
+  content: "" !important;
+
+  position: fixed !important;
+
+  bottom: -18%;
+  right: -15%;
+
+  width: 110vw;
+  height: 70vh;
+
+  border-radius: 50%;
+
+  background: transparent !important;
+
+  border-top: 50px solid #bd72ff;
+  border-left: 25px solid #9855ff;
+  border-right: 20px solid #6cafff;
+  border-bottom: 10px solid transparent;
+
+  box-shadow:
+    0 -15px 35px #cf8aff,
+    0 -40px 90px #9345ff,
+    inset 0 15px 45px #e5a5ff80;
+
+  filter: blur(14px);
+
+  opacity: 0.95;
+
+  transform: rotate(18deg);
+
+  animation: edu-aurora-two 15s
+    ease-in-out infinite alternate;
+
+  pointer-events: none;
+  z-index: -1 !important;
+}
+
+/* MOVIMIENTO DE LAS AURORAS */
+
+@keyframes edu-aurora-one {
+  0% {
+    transform:
+      translate(-5%, -8%)
+      rotate(-22deg)
+      scale(1);
+  }
+
+  100% {
+    transform:
+      translate(8%, 12%)
+      rotate(-10deg)
+      scale(1.15);
+  }
+}
+
+@keyframes edu-aurora-two {
+  0% {
+    transform:
+      translate(0%, 0%)
+      rotate(18deg);
+  }
+
+  100% {
+    transform:
+      translate(-12%, -15%)
+      rotate(30deg)
+      scale(1.12);
+  }
+}
+
+/* ILUMINACION DEL BANNER */
+
+.edu-student-home > header {
+  box-shadow:
+    0 0 15px #9ceaff,
+    0 0 35px #64dfff80,
+    0 0 65px #9c7aff60,
+    inset 0 0 20px #ffffff15 !important;
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  main.eduai-cosmic::before,
+  main.eduai-cosmic::after {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   EDUAI — AURORA SIDEBAR CARDS
+   ========================================= */
+
+#root aside {
+  background:
+    radial-gradient(
+      ellipse at 0% 20%,
+      #348ed5a0,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 100% 65%,
+      #8b4df5a0,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 0% 100%,
+      #28c5e580,
+      transparent 45%
+    ),
+    linear-gradient(
+      160deg,
+      #142343,
+      #293d7c,
+      #443080
+    ) !important;
+
+  border-right: 1px solid #9ceaff !important;
+
+  box-shadow:
+    4px 0 20px #75dfff40,
+    inset -1px 0 12px #a5eaff30;
+}
+
+/* TARJETAS INDIVIDUALES DEL MENU */
+
+#root aside nav a,
+#root aside nav button {
+  position: relative;
+
+  background: linear-gradient(
+    120deg,
+    #83c8ff24,
+    #a08cff30
+  ) !important;
+
+  border: 1px solid #b3d5ff45 !important;
+  border-radius: 13px !important;
+
+  margin-top: 5px !important;
+  margin-bottom: 5px !important;
+
+  padding: 11px 13px !important;
+
+  color: #f0f6ff !important;
+
+  font-family: 'DM Sans', sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.2px !important;
+
+  box-shadow:
+    inset 0 1px 1px #ffffff25,
+    0 4px 10px #101c3d30;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* ICONOS */
+
+#root aside nav a svg,
+#root aside nav button svg {
+  color: #c0f1ff !important;
+
+  filter:
+    drop-shadow(0 0 5px #69eaff60);
+}
+
+/* EFECTO HOVER */
+
+#root aside nav a:hover,
+#root aside nav button:hover {
+  background: linear-gradient(
+    120deg,
+    #388fc6,
+    #7560d8
+  ) !important;
+
+  border-color: #a5efff !important;
+
+  box-shadow:
+    0 0 14px #69eaff60,
+    inset 0 1px 3px #ffffff40;
+
+  transform: translateX(3px);
+}
+
+/* TARJETA SELECCIONADA */
+
+#root aside nav a[aria-current="page"] {
+  background:
+    radial-gradient(
+      ellipse at 10% 0%,
+      #6cefff70,
+      transparent 70%
+    ),
+    linear-gradient(
+      115deg,
+      #307fb9,
+      #536cda,
+      #8a51df
+    ) !important;
+
+  border: 1px solid #a5faff !important;
+  border-radius: 13px !important;
+
+  box-shadow:
+    0 0 8px #8ceaff80,
+    0 0 18px #8ceaff40,
+    inset 0 1px 4px #ffffff50;
+}
+
+/* ESTRELLA EN LA OPCION ACTIVA */
+
+#root aside nav a[aria-current="page"]::after {
+  content: "✦";
+
+  position: absolute;
+  right: 12px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #c5ffff;
+  font-size: 13px;
+
+  text-shadow: 0 0 10px #69ffff;
+}
+
+/* BOTON DE CERRAR SESION */
+
+#root aside button:not(nav button) {
+  background: linear-gradient(
+    120deg,
+    #4578b060,
+    #9165df60
+  ) !important;
+
+  border: 1px solid #b0d5ff50 !important;
+  border-radius: 13px !important;
+}
+
+/* SCROLL PERSONALIZADO */
+
+#root aside * {
+  scrollbar-width: thin;
+  scrollbar-color: #8ba9ef transparent;
+}
+
+#root aside *::-webkit-scrollbar {
+  width: 4px !important;
+}
+
+#root aside *::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+#root aside *::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #7cefff,
+    #a17aff
+  ) !important;
+
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root aside nav a,
+  #root aside nav button {
+    transition: none !important;
+  }
+}
+/* LOGO CLEMENTE — BARRA SUPERIOR */
+
+#root .edu-clemente-logo {
+  width: 55px !important;
+  height: 55px !important;
+  max-width: none !important;
+
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 8px #8ceaff80);
+
+  transition: transform 0.3s ease,
+              filter 0.3s ease;
+}
+
+#root .edu-clemente-logo:hover {
+  transform: scale(1.08);
+
+  filter: drop-shadow(0 0 15px #8ceaff);
+}
+/* LOGO CLEMENTE XL */
+
+#root .edu-clemente-logo {
+  width: 110px !important;
+  height: 110px !important;
+  max-width: none !important;
+  object-fit: contain !important;
+
+  transform: scale(1.1);
+
+  filter: drop-shadow(0 0 12px #8ceaff90);
+}
+
+#root .edu-clemente-logo:hover {
+  transform: scale(1.15);
+}
+/* AGRANDAR SOLO EL LOGO */
+
+#root .edu-clemente-logo {
+  width: 55px !important;
+  height: 55px !important;
+
+  object-fit: contain !important;
+
+  transform: scale(1.8) !important;
+  transform-origin: center center;
+
+  filter: drop-shadow(0 0 10px #8ceaff80);
+}
+
+#root .edu-clemente-logo:hover {
+  transform: scale(1.9) !important;
+}
+/* CIRCUITOS TECNOLÓGICOS EDUAI */
+
+#root header:has(.edu-tech-circuits) {
+  position: relative !important;
+}
+
+#root .edu-tech-circuits {
+  position: absolute !important;
+
+  left: 90px !important;
+  right: 330px !important;
+  top: 8px !important;
+  bottom: 8px !important;
+
+  display: block !important;
+  pointer-events: none !important;
+
+  z-index: 5 !important;
+  opacity: 1 !important;
+}
+
+#root .edu-tech-circuits svg {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  display: block !important;
+  overflow: visible !important;
+}
+
+.edu-circuit-cyan {
+  fill: none;
+  stroke: #69f5ff;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 5px #00d9ff);
+}
+
+.edu-circuit-purple {
+  fill: none;
+  stroke: #d5a5ff;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 5px #ad65ff);
+}
+
+.edu-circuit-nodes {
+  fill: #e2fcff;
+  filter: drop-shadow(0 0 7px #00eaff);
+  animation: edu-nodes-glow 2s ease-in-out infinite;
+}
+
+@keyframes edu-nodes-glow {
+  0%, 100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px #00eaff);
+  }
+}
+
+@media (max-width: 900px) {
+  #root .edu-tech-circuits {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-circuit-nodes {
+    animation: none !important;
+  }
+}
+/* Separar el perfil del logo del colegio */
+
+#root .edu-clemente-logo {
+  margin-left: 25px !important;
+}
