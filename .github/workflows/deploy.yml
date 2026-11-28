@@ -33,6 +33,13 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://flagfecllgrmhahwabiu.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_C9CTl395bImIiOrlgHVqTg_pBWSLsR1
+          VITE_GROQ_API_KEY: ${{ secrets.VITE_GROQ_API_KEY }}
+
+      - name: SPA fallback (404.html)
+        run: cp dist/index.html dist/404.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
