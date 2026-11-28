@@ -1,6 +1,6 @@
 import { 
   Home, BookOpen, ClipboardList, FolderOpen, Bot, User, Moon, Sun, Users,
-  MessageCircle, Beaker, Gamepad2, Video, Globe, Palette, CalendarDays,
+  MessageCircle, Beaker, Gamepad2, Video, Globe, CalendarDays,
   ClipboardCheck, BarChart3, Award, Headphones, Settings, LogOut, X, CircleDot, Timer,
   History, Megaphone,
 } from 'lucide-react'
@@ -59,7 +59,6 @@ export default function Sidebar({ role, isDarkMode, toggleDarkMode, onLogout, on
       { name: t('sidebar.families'), icon: CalendarDays, path: '/familias-citas', key: 'families' },
       { name: t('sidebar.chats'), icon: MessageCircle, path: '/chats', key: 'chats' },
       { name: t('sidebar.calificaciones'), icon: ClipboardList, path: '/calificaciones', key: 'calificaciones' },
-      { name: t('slide_studio.title'), icon: Palette, path: '/presentaciones', key: 'presentaciones' },
       { name: t('sidebar.simuladores'), icon: Beaker, path: '/simuladores', key: 'simuladores' },
       { name: 'Edunix', icon: Gamepad2, path: '/kahoot', key: 'kahoot' },
       { name: t('sidebar.youtube'), icon: Video, path: '/youtube', key: 'youtube' },
@@ -80,7 +79,7 @@ export default function Sidebar({ role, isDarkMode, toggleDarkMode, onLogout, on
   const sections = [
     { key: 'general', items: ['inicio', 'admin-home'] },
     { key: role === 'student' ? 'study' : 'management', items: ['mis_clases', 'mi_horario', 'mis_calificaciones', 'actividades', 'trabajos', 'mis_estudiantes', 'asistencia', 'calificaciones', 'analytics', 'usuarios', 'admin-cursos', 'registros'] },
-    { key: 'resources', items: ['materiales', 'youtube', 'simuladores', 'presentaciones', 'kahoot', 'roulette', 'stopwatch', 'config-ia'] },
+    { key: 'resources', items: ['materiales', 'youtube', 'simuladores', 'kahoot', 'roulette', 'stopwatch', 'config-ia'] },
     { key: 'community', items: ['chats', 'families', 'asistente', 'asistente-kora', 'comunicados'] },
     { key: 'personal', items: ['sound-space'] },
   ]

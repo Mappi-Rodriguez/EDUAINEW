@@ -4,7 +4,6 @@ import Actividades from './pages/Actividades'
 import MisClases from './pages/MisClases'
 import Mensajeria from './pages/MensajeriaNueva'
 import Entregas from './pages/Entregas'
-import Presentaciones from './pages/Presentaciones'
 import DetalleCarpeta from './pages/DetalleCarpeta'
 import SimuladoresPage from './pages/SimuladoresPage' // O el nombre que le hayas puesto
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
@@ -153,10 +152,6 @@ function AppContent() {
           <Route path="/pausa-sonora" element={<PausaSonora />} />
           <Route path="/clases/:idClase/carpeta/:idCarpeta" element={<DetalleCarpeta />} />
           <Route path="/simuladores" element={<SimuladoresPage />} />
-          <Route path="/presentaciones" element={<Presentaciones />} />
-          <Route path="/plus-ai" element={<Navigate to="/presentaciones" replace />} />
-          <Route path="/gamma" element={<Navigate to="/presentaciones" replace />} />
-          <Route path="/canva-ia" element={<Navigate to="/presentaciones" replace />} />
           <Route path="/entregas" element={<Entregas />} />
           <Route path="/publicaciones" element={<Publicaciones />} /> {/* 👈 AGREGADO */}
           <Route path="/mis-trabajos" element={<MisTrabajos />} /> {/* Nueva ruta para Mis Trabajos */}
